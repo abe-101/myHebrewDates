@@ -11,7 +11,7 @@ def main(ctx=None):
     redis_db = database(
         "Redis",
         "redis",
-        image="railwayapp/redis:7.2.5",
+        image="ghcr.io/railwayapp-templates/redis-ha/redis-sentinel:7.2",
         region="us-west2",
     )
     redis_db = redis_db.with_fields(
@@ -49,7 +49,7 @@ def main(ctx=None):
         source=github("abe-101/myHebrewDates", branch="main", checkSuites=True),
         build={
             "builder": "RAILPACK",
-            "buildCommand": "python manage.py collectstatic --noinput && python manage.py compress --force",
+            "buildCommand": "python manage.py compilemessages --ignore=.venv && python manage.py collectstatic --noinput && python manage.py compress --force",
         },
         start="gunicorn config.wsgi:application",
         preDeploy="python manage.py migrate",

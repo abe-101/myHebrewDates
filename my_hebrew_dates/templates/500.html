@@ -1,8 +1,12 @@
 {% extends "base.html" %}
 
+{% load i18n %}
+
 {% block title %}
-  Server Error
+  {% translate "Server Error" %}
 {% endblock title %}
 {% block content %}
-  {% include "_error_page.html" with title="Something went wrong" message="We track these errors automatically, but if the problem persists feel free to contact us. In the meantime, try refreshing." %}
+  {% translate "Something went wrong" as title %}
+  {% translate "We track these errors automatically, but if the problem persists feel free to contact us. In the meantime, try refreshing." as message %}
+  {% include "_error_page.html" with title=title message=message %}
 {% endblock content %}

@@ -183,16 +183,25 @@ LOGGING = {
             "json_ensure_ascii": False,
         },
     },
+    "filters": {
+        "request_context": {
+            "()": "my_hebrew_dates.core.request_context.RequestContextFilter",
+        },
+    },
     "handlers": {
         "console": {
             "level": "DEBUG",
             "class": "logging.StreamHandler",
+            "filters": ["request_context"],
             "stream": "ext://sys.stdout",
             "formatter": "json",
         },
     },
     "root": {"level": "INFO", "handlers": ["console"]},
     "loggers": {
+        # Named so that disable_existing_loggers spares app loggers created
+        # while this config is applied, such as the request context filter's.
+        "my_hebrew_dates": {"level": "INFO"},
         "django.db.backends": {
             "level": "ERROR",
             "handlers": ["console"],
@@ -203,11 +212,6 @@ LOGGING = {
         "django.security.DisallowedHost": {
             "level": "ERROR",
             "handlers": ["console"],
-            "propagate": False,
-        },
-        "compressor": {
-            "handlers": ["console"],
-            "level": "DEBUG",  # Set to DEBUG for more information
             "propagate": False,
         },
     },
@@ -249,6 +253,7 @@ SPECTACULAR_SETTINGS["SERVERS"] = [
 MIDDLEWARE += ["posthog.integrations.django.PosthogContextMiddleware"]
 
 POSTHOG_API_KEY = env("POSTHOG_API_KEY", default="")
+POSTHOG_IDENTITY_SECRET = env("POSTHOG_IDENTITY_SECRET", default="")
 
 
 def add_request_context(request):
@@ -266,4 +271,4 @@ def add_request_context(request):
 
 
 POSTHOG_MW_EXTRA_TAGS = add_request_context
-POSTHOG_MW_CAPTURE_EXCEPTIONS = True
+POSTHOG_MW_CAPTURE_EXCEPTIONS = False

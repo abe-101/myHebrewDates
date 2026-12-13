@@ -1,4 +1,4 @@
-# ruff: noqa: ERA001, E501
+# ruff: noqa: E501
 """Base settings to build other settings files upon."""
 
 import ssl
@@ -6,6 +6,7 @@ from pathlib import Path
 
 import environ
 from django.contrib import messages
+from django.utils.translation import gettext_lazy as _
 
 BASE_DIR = Path(__file__).resolve(strict=True).parent.parent.parent
 # my_hebrew_dates/
@@ -27,14 +28,13 @@ DEBUG = env.bool("DJANGO_DEBUG", False)
 # In Windows, this must be set to your system time zone.
 TIME_ZONE = "UTC"
 # https://docs.djangoproject.com/en/dev/ref/settings/#language-code
-LANGUAGE_CODE = "en-us"
+LANGUAGE_CODE = "en"
 # https://docs.djangoproject.com/en/dev/ref/settings/#languages
-# from django.utils.translation import gettext_lazy as _
-# LANGUAGES = [
-#     ('en', _('English')),
-#     ('fr-fr', _('French')),
-#     ('pt-br', _('Portuguese')),
-# ]
+LANGUAGES = [("en", _("English"))]
+# Hebrew switches on once the build has compiled a Hebrew catalog, so the
+# site never shows a half-translated Hebrew page. See locale/README.md.
+if (BASE_DIR / "locale" / "he" / "LC_MESSAGES" / "django.mo").exists():
+    LANGUAGES.append(("he", _("Hebrew")))
 # https://docs.djangoproject.com/en/dev/ref/settings/#site-id
 SITE_ID = 1
 # https://docs.djangoproject.com/en/dev/ref/settings/#use-i18n
@@ -166,6 +166,7 @@ MIDDLEWARE = [
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "my_hebrew_dates.core.request_context.RequestContextMiddleware",
     "my_hebrew_dates.core.middleware.CustomLoginRequiredMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
@@ -218,6 +219,7 @@ TEMPLATES = [
                 "django.template.context_processors.tz",
                 "django.contrib.messages.context_processors.messages",
                 "my_hebrew_dates.users.context_processors.allauth_settings",
+                "my_hebrew_dates.users.context_processors.posthog_support_identity",
             ],
         },
     },
@@ -284,10 +286,16 @@ LOGGING = {
             "format": "%(asctime)s %(name)s %(levelname)s %(funcName)s %(lineno)d %(message)s",
         },
     },
+    "filters": {
+        "request_context": {
+            "()": "my_hebrew_dates.core.request_context.RequestContextFilter",
+        },
+    },
     "handlers": {
         "console": {
             "level": "DEBUG",
             "class": "rich.logging.RichHandler",
+            "filters": ["request_context"],
             "formatter": "rich",
             "rich_tracebacks": True,
             "tracebacks_show_locals": True,
@@ -411,3 +419,4 @@ COMPRESS_PRECOMPILERS = (("text/x-scss", "django_libsass.SassCompiler"),)
 # posthog
 # Read in core.apps.CoreConfig.ready, which loads under every settings module.
 POSTHOG_API_KEY = ""
+POSTHOG_IDENTITY_SECRET = ""

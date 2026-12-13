@@ -1,32 +1,57 @@
 # Translations
 
-Start by configuring the `LANGUAGES` settings in `base.py`, by uncommenting languages you are willing to support. Then, translation strings will be placed in this folder when running:
+The site is in English. Hebrew is set up so a translator only has to add one file:
+`locale/he/LC_MESSAGES/django.po`. The build turns it into the `.mo` file the site reads, so `.mo` files are never
+committed. Until that file exists, the site offers no Hebrew at all. Once it is compiled, Hebrew and the language
+switcher appear on every page that is translated, so commit the file when the pages read well in Hebrew.
+
+You need GNU gettext (`msgfmt`). On Fedora: `sudo dnf install gettext`. On Debian or Ubuntu: `sudo apt install gettext`.
+
+## Translate
+
+1. Collect the strings into `django.po`. Run this again whenever the English text changes; your translations are kept.
+
+   ```bash
+   uv run python manage.py makemessages -l he --ignore=.venv --ignore=staticfiles --add-location file --no-obsolete
+   ```
+
+2. Fill in each `msgstr` in `locale/he/LC_MESSAGES/django.po`.
+   - Keep every placeholder, such as `%(name)s`, exactly as written. Move it wherever Hebrew needs it.
+   - An entry with `msgctxt "date format"` is a Django date format, such as `l, j בF Y`. See the `date` filter in the
+     Django docs.
+   - An entry with `msgctxt "Hebrew month"` must be exactly the Hebrew month as the site shows it, such as `אדר א׳`
+     (with `׳`, not an apostrophe). Then the month shows once instead of twice.
+   - Read the `#.` comments above an entry. They explain where the text appears.
+
+3. Compile and look at the result:
+
+   ```bash
+   uv run python manage.py compilemessages --ignore=.venv
+   uv run python manage.py runserver
+   ```
+
+   Then switch the language to עברית with the switcher in the navbar.
+
+4. Commit only `django.po`.
+
+## Find text that is not marked for translation
+
+Fill a throwaway copy with bracketed English, compile it and look at the site. Any text without `⟦ ⟧` is not marked:
 
 ```bash
-python manage.py makemessages --all --no-location
+cd locale/he/LC_MESSAGES
+cp django.po django.po.bak
+msgen django.po.bak | msgfilter -o django.po sed -e 's/^/⟦/' -e 's/$/⟧/'
 ```
 
-This should generate `django.po` (stands for Portable Object) files under each locale `<locale name>/LC_MESSAGES/django.po`. Each translatable string in the codebase is collected with its `msgid` and need to be translated as `msgstr`, for example:
+Put your real file back with `mv django.po.bak django.po` when you are done.
 
-```po
-msgid "users"
-msgstr "utilisateurs"
-```
+## What stays in English
 
-Once all translations are done, they need to be compiled into `.mo` files (stands for Machine Object), which are the actual binary files used by the application:
+- The `.ics` calendar feed. Cloudflare caches it by URL alone, so it must be the same for every subscriber. See
+  `docs/feed-caching.md`.
+- Hebrew dates such as `כ״ג אייר`. They are already Hebrew, and they are part of each event's ID.
+- The `Close` button labels in pop-up messages and dialogs. They come from libraries that have no Hebrew.
 
-```bash
-python manage.py compilemessages
-```
-
-Note that the `.po` files are NOT used by the application directly, so if the `.mo` files are out of date, the content won't appear as translated even if the `.po` files are up-to-date.
-
-## Production
-
-The production image runs `compilemessages` automatically at build time, so as long as your translated source files (PO) are up-to-date, you're good to go.
-
-## Add a new language
-
-1. Update the [`LANGUAGES` setting](https://docs.djangoproject.com/en/stable/ref/settings/#std-setting-LANGUAGES) to your project's base settings.
-2. Create the locale folder for the language next to this file, e.g. `fr_FR` for French. Make sure the case is correct.
-3. Run `makemessages` (as instructed above) to generate the PO files for the new language.
+Login, signup, password and email pages, and form errors, come from Django and django-allauth, which already include
+Hebrew.

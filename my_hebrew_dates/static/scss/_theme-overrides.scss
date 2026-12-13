@@ -1,0 +1,31 @@
+[data-bs-theme="dark"] {
+  --bs-primary: #8c9ae0;
+  --bs-primary-rgb: 140, 154, 224;
+  --bs-link-color-rgb: 140, 154, 224;
+  --bs-link-hover-color-rgb: 175, 185, 235;
+
+  .btn-primary {
+    --bs-btn-bg: #4656b0;
+    --bs-btn-border-color: #4656b0;
+    --bs-btn-hover-bg: #5464bd;
+    --bs-btn-hover-border-color: #5464bd;
+    --bs-btn-active-bg: #3d4c9f;
+    --bs-btn-active-border-color: #3d4c9f;
+  }
+
+  .btn-outline-primary {
+    --bs-btn-color: #8c9ae0;
+    --bs-btn-border-color: #8c9ae0;
+    --bs-btn-hover-bg: #4656b0;
+    --bs-btn-hover-border-color: #4656b0;
+    --bs-btn-active-bg: #3d4c9f;
+  }
+}
+
+.site-nav {
+  border-bottom: 1px solid var(--bs-border-color);
+}
+
+.site-footer {
+  border-top: 1px solid var(--bs-border-color);
+}

@@ -4,6 +4,8 @@ from datetime import timedelta
 from typing import TYPE_CHECKING
 from typing import cast
 
+import posthog
+from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.messages.views import SuccessMessageMixin
@@ -14,6 +16,10 @@ from django.shortcuts import redirect
 from django.shortcuts import render
 from django.urls import reverse_lazy
 from django.utils import timezone
+from django.utils import translation
+from django.utils.http import content_disposition_header
+from django.utils.translation import gettext
+from django.utils.translation import gettext_lazy as _
 from django.views.decorators.cache import cache_control
 from django.views.decorators.http import conditional_page
 from django.views.decorators.http import require_POST
@@ -46,11 +52,6 @@ def calendar_list_view(request):
     if not user_owned_calendars.exists():
         return redirect("hebcal:calendar_new")
 
-    logger.info(
-        "Calendar list view called for user: %s with calendars: %s",
-        request.user,
-        user_owned_calendars,
-    )
     context = {
         "calendar_list": user_owned_calendars,
         "domain_name": Site.objects.get_current().domain,
@@ -67,13 +68,6 @@ def calendar_detail_view(request: HttpRequest, uuid: UUID):
         "domain_name": Site.objects.get_current().domain,
         "alarm_time": 9,
     }
-    logger.info(
-        "user: %s accessed Calendar_detail_view for calendar: %s (%s)",
-        request.user,
-        calendar.name,
-        calendar.uuid,
-    )
-
     return render(request, "hebcal/calendar_detail.html", context)
 
 
@@ -84,15 +78,23 @@ def create_calendar_view(request: HttpRequest):
             calendar = form.save(commit=False)
             calendar.owner = request.user
             calendar.save()
-            messages.success(request, f"{calendar.name} created successfully.")
+            messages.success(
+                request,
+                gettext("%(name)s created successfully.") % {"name": calendar.name},
+            )
             logger.info(
                 "user: %s created Calendar: %s (%s)",
                 request.user,
                 calendar.name,
                 calendar.uuid,
             )
+            posthog.capture(
+                "calendar_created",
+                distinct_id=str(request.user.pk),
+                properties={"calendar_uuid": str(calendar.uuid)},
+            )
             return redirect("hebcal:calendar_edit", uuid=calendar.uuid)
-        messages.error(request, "Please correct the errors in the form.")
+        messages.error(request, gettext("Please correct the errors in the form."))
         logger.warning(
             "user: %s attempted to create a calendar with invalid form data. "
             "Errors: %s",
@@ -105,11 +107,6 @@ def create_calendar_view(request: HttpRequest):
     context = {
         "form": form,
     }
-    logger.info(
-        "user: %s accessed create_calendar_view",
-        request.user,
-    )
-
     return render(request, "hebcal/calendar_new.html", context)
 
 
@@ -122,12 +119,26 @@ class CalendarUpdateModalView(  # type: ignore[misc]
     modal_size = "md"
     form_class = CalendarForm
     detail_template_name = "hebcal/_calendar_name.html"
-    modal_title = "Calendar settings"
-    success_message = "Calendar settings saved"
+    success_message = _("Calendar settings saved")
     login_url = reverse_lazy("users:redirect")
+
+    def get_modal_title(self):
+        return gettext("Calendar settings")
 
     def get_queryset(self):
         return Calendar.objects.filter(owner=cast("User", self.request.user))
+
+    def form_valid(self, form):
+        response = super().form_valid(form)
+        posthog.capture(
+            "calendar_updated",
+            distinct_id=str(self.request.user.pk),
+            properties={
+                "calendar_uuid": str(self.object.uuid),
+                "changed_fields": form.changed_data,
+            },
+        )
+        return response
 
 
 def calendar_edit_view(request: HttpRequest, uuid: UUID):
@@ -154,12 +165,6 @@ def calendar_edit_view(request: HttpRequest, uuid: UUID):
         "hebrew_dates": upcoming,
         "search_query": search_query,
     }
-    logger.info(
-        "user: %s accessed calendar_edit_view for calendar: %s (%s)",
-        request.user,
-        calendar.name,
-        calendar.uuid,
-    )
     return render(request, "hebcal/calendar_edit.html", context)
 
 
@@ -181,10 +186,24 @@ def hebrew_date_form_view(request: HttpRequest, uuid: UUID, pk: int | None = Non
                 saved.name,
                 saved.pk,
             )
+            posthog.capture(
+                "hebrew_date_added" if hebrew_date is None else "hebrew_date_edited",
+                distinct_id=str(request.user.pk),
+                properties={
+                    "calendar_uuid": str(calendar.uuid),
+                    "event_type": saved.get_event_type_display(),
+                },
+            )
             if hebrew_date is None:
-                messages.success(request, f"Added {saved.get_formatted_name()}.")
+                messages.success(
+                    request,
+                    gettext("Added %(name)s.") % {"name": saved.get_formatted_name()},
+                )
             else:
-                messages.success(request, f"Saved {saved.get_formatted_name()}.")
+                messages.success(
+                    request,
+                    gettext("Saved %(name)s.") % {"name": saved.get_formatted_name()},
+                )
             if "add_another" in request.POST:
                 return redirect("hebcal:hebrew_date_new", uuid=calendar.uuid)
             return redirect("hebcal:calendar_edit", uuid=calendar.uuid)
@@ -226,7 +245,15 @@ def delete_hebrew_date_htmx(request: HttpRequest, uuid: UUID, pk: int):
         hebrew_date.name,
         pk,
     )
-    messages.success(request, f"Removed {formatted_name}.")
+    posthog.capture(
+        "hebrew_date_deleted",
+        distinct_id=str(request.user.pk),
+        properties={
+            "calendar_uuid": str(calendar.uuid),
+            "event_type": hebrew_date.get_event_type_display(),
+        },
+    )
+    messages.success(request, gettext("Removed %(name)s.") % {"name": formatted_name})
     return HttpResponse()
 
 
@@ -241,6 +268,15 @@ class CalendarDeleteView(LoginRequiredMixin, DeleteView):
 
     def get_queryset(self):
         return Calendar.objects.filter(owner=cast("User", self.request.user))
+
+    def form_valid(self, form):
+        response = super().form_valid(form)
+        posthog.capture(
+            "calendar_deleted",
+            distinct_id=str(self.request.user.pk),
+            properties={"calendar_uuid": str(self.object.uuid)},
+        )
+        return response
 
 
 @conditional_page
@@ -264,20 +300,50 @@ def calendar_file(request, uuid: UUID):
         user_agent,
         alarm_trigger,
     )
-    experimental = request.GET.get("experimental", "").lower()
-    if experimental not in {"", "0", "false"}:
-        calendar_str = generate_ical_experimental(
-            model_calendar=calendar,
-            alarm_trigger=alarm_trigger,
-        )
-    else:
-        calendar_str = generate_ical(
-            model_calendar=calendar,
-            alarm_trigger=alarm_trigger,
-        )
+    experimental = request.GET.get("experimental", "").lower() not in {"", "0", "false"}
+
+    client = "other"
+    if user_agent.startswith("Google-Calendar-Importer"):
+        client = "google"
+    elif "dataaccessd" in user_agent or "CalendarAgent" in user_agent:
+        client = "apple"
+    elif user_agent.startswith("Microsoft"):
+        client = "outlook"
+    elif user_agent.startswith("Mozilla"):
+        client = "browser"
+    posthog.capture(
+        "feed_fetched",
+        distinct_id=str(calendar.uuid),
+        properties={
+            "$process_person_profile": False,
+            "calendar_uuid": str(calendar.uuid),
+            "client": client,
+            "alarm_hours": int(alarm_trigger.total_seconds() // 3600),
+            "experimental": experimental,
+            "date_count": len(calendar.calendarOf.all()),
+        },
+        disable_geoip=True,
+    )
+
+    with translation.override(settings.LANGUAGE_CODE):
+        if experimental:
+            calendar_str = generate_ical_experimental(
+                model_calendar=calendar,
+                alarm_trigger=alarm_trigger,
+            )
+        else:
+            calendar_str = generate_ical(
+                model_calendar=calendar,
+                alarm_trigger=alarm_trigger,
+            )
 
     response = HttpResponse(calendar_str, content_type="text/calendar")
-    response["Content-Disposition"] = f'attachment; filename="{uuid}.ics"'
+    # LocaleMiddleware only sets this when the view has not.
+    response.headers["Content-Language"] = settings.LANGUAGE_CODE
+    response["Content-Disposition"] = content_disposition_header(
+        as_attachment=True,
+        filename=f"{calendar.name}.ics",
+    )
 
     return response
 
@@ -295,11 +361,4 @@ def update_calendar_links_htmx(request: HttpRequest, uuid: UUID):
         "domain_name": domain_name,
         "alarm_time": alarm_time,
     }
-    logger.info(
-        "update_calendar_links_htmx: %s for calendar: %s (%s)",
-        request.user,
-        calendar.name,
-        calendar.uuid,
-    )
-
     return render(request, "hebcal/_calendar_links.html", context)

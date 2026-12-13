@@ -13,7 +13,9 @@ from http import HTTPStatus
 
 import pytest
 from django.urls import reverse
+from django.utils import translation
 
+from my_hebrew_dates.hebcal import views
 from my_hebrew_dates.hebcal.models import Calendar
 from my_hebrew_dates.hebcal.tests.conftest import LATER
 from my_hebrew_dates.hebcal.utils import generate_ical
@@ -144,9 +146,26 @@ class TestSubscriptionEndpoints:
 
         assert response.status_code == HTTPStatus.OK
         assert response["Content-Type"] == "text/calendar"
-        assert f'filename="{calendar.uuid}.ics"' in response["Content-Disposition"]
+        assert response["Content-Disposition"] == (
+            'attachment; filename="Golden Calendar.ics"'
+        )
         assert response.content.startswith(b"BEGIN:VCALENDAR")
         assert response["Cache-Control"] == "max-age=3600"
+
+    def test_hebrew_calendar_name_is_the_download_filename(
+        self,
+        client,
+        make_calendar,
+    ):
+        calendar = make_calendar(name="ימים משמחים")
+        url = reverse("hebcal:calendar_file", args=[calendar.uuid])
+
+        response = client.get(url)
+
+        assert response["Content-Disposition"] == (
+            "attachment; filename*=utf-8''"
+            "%D7%99%D7%9E%D7%99%D7%9D%20%D7%9E%D7%A9%D7%9E%D7%97%D7%99%D7%9D.ics"
+        )
 
     def test_legacy_ical_url_serves_same_body(self, client, calendar):
         modern = client.get(
@@ -172,6 +191,49 @@ class TestSubscriptionEndpoints:
         apple = client.get(url, headers={"user-agent": "CalendarAgent/950.11"})
 
         assert google.content == apple.content
+
+    @pytest.mark.usefixtures("hebrew")
+    def test_body_is_the_same_in_every_language(self, client, calendar, settings):
+        """
+        Cloudflare caches the feed by URL alone, so a body or header that
+        followed the browser's language would reach every subscriber.
+        """
+        url = reverse("hebcal:calendar_file", args=[calendar.uuid])
+        plain = client.get(url)
+        by_header = client.get(url, headers={"accept-language": "he"})
+        client.cookies[settings.LANGUAGE_COOKIE_NAME] = "he"
+        by_cookie = client.get(url)
+
+        assert by_header.content == plain.content
+        assert by_cookie.content == plain.content
+        assert by_header["Content-Language"] == settings.LANGUAGE_CODE
+        assert by_cookie["Content-Language"] == settings.LANGUAGE_CODE
+
+    @pytest.mark.usefixtures("hebrew")
+    def test_feed_is_built_in_the_default_language(
+        self,
+        client,
+        calendar,
+        settings,
+        monkeypatch,
+    ):
+        """
+        Until a Hebrew catalog exists, the body test above would pass anyway.
+        This one fails as soon as the feed is built in the request's language.
+        """
+        languages = []
+        build = views.generate_ical
+
+        def spy(**kwargs):
+            languages.append(translation.get_language())
+            return build(**kwargs)
+
+        monkeypatch.setattr(views, "generate_ical", spy)
+        url = reverse("hebcal:calendar_file", args=[calendar.uuid])
+
+        client.get(url, headers={"accept-language": "he"})
+
+        assert languages == [settings.LANGUAGE_CODE]
 
     def test_edit_shows_up_on_the_next_request(self, client, calendar):
         url = reverse("hebcal:calendar_file", args=[calendar.uuid])

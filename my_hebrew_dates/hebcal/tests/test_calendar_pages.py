@@ -41,3 +41,17 @@ def test_list_copies_the_page_family_should_open(client, user):
     share_url = reverse("hebcal:calendar_detail", args=[calendar.uuid])
     assert f'data-copy="https://{domain}{share_url}"' in content
     assert 'data-share-title="Family"' in content
+
+
+HEBREW_CALENDAR_LOCALE = "fullcalendar@7.1.5/locales/he/global.min.js"
+
+
+def test_preview_loads_the_hebrew_calendar_locale_in_hebrew(client, user, hebrew):
+    calendar = Calendar.objects.create(name="Family", owner=user)
+    url = reverse("hebcal:calendar_detail", args=[calendar.uuid])
+
+    hebrew_page = client.get(url, headers={"accept-language": "he"})
+    english_page = client.get(url)
+
+    assert HEBREW_CALENDAR_LOCALE in hebrew_page.content.decode()
+    assert HEBREW_CALENDAR_LOCALE not in english_page.content.decode()
