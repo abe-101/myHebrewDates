@@ -23,7 +23,7 @@ def create_hebrew_to_english_dict(
     ``start_year`` pins the window to a fixed Hebrew year instead of the
     current one, which keeps generated iCalendar output reproducible.
     """
-    logger.info("Creating hebrew_to_english_dict")
+    logger.debug("Creating hebrew_to_english_dict")
     hebrew_to_english_dict: dict[str, list[object]] = {}
     today_year = start_year or dates.HebrewDate.today().year
 
@@ -42,7 +42,7 @@ def create_hebrew_to_english_dict(
                     english_date,
                 )
 
-    logger.info("Finished creating hebrew_to_english_dict")
+    logger.debug("Finished creating hebrew_to_english_dict")
     return hebrew_to_english_dict
 
 
