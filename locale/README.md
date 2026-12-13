@@ -1,57 +1,93 @@
 # Translations
 
-The site is in English. Hebrew is set up so a translator only has to add one file:
-`locale/he/LC_MESSAGES/django.po`. The build turns it into the `.mo` file the site reads, so `.mo` files are never
-committed. Until that file exists, the site offers no Hebrew at all. Once it is compiled, Hebrew and the language
-switcher appear on every page that is translated, so commit the file when the pages read well in Hebrew.
+The site is in English. To add Hebrew, you add one file: `locale/he/LC_MESSAGES/django.po`. In this guide, "the
+translation file" means that file.
 
-You need GNU gettext (`msgfmt`). On Fedora: `sudo dnf install gettext`. On Debian or Ubuntu: `sudo apt install gettext`.
+Do not change other files. If an English text is wrong or is not marked for translation, open an issue.
+
+## How the translation file goes live
+
+- The build on the server compiles the translation file into a `.mo` file. Do not commit `.mo` files.
+- While the translation file does not exist, the site shows no Hebrew and no language switcher.
+- When the translation file exists, the language switcher shows on all pages of the portal. The portal is the calendar
+  pages, the account pages and the profile page.
+- A text without a Hebrew translation shows in English. Thus, commit the translation file only when the pages read
+  well in Hebrew.
+
+## Before you start
+
+1. Do the first-time setup in `AGENTS.md`.
+2. Install GNU gettext. The commands below use its `msgfmt` program.
+   - Fedora: `sudo dnf install gettext`
+   - Debian or Ubuntu: `sudo apt install gettext`
+3. Run all commands in this guide from the root folder of the project, unless a step tells you to change folders.
 
 ## Translate
 
-1. Collect the strings into `django.po`. Run this again whenever the English text changes; your translations are kept.
+1. Collect the texts into the translation file:
 
    ```bash
    uv run python manage.py makemessages -l he --ignore=.venv --ignore=staticfiles --add-location file --no-obsolete
    ```
 
-2. Fill in each `msgstr` in `locale/he/LC_MESSAGES/django.po`.
-   - Keep every placeholder, such as `%(name)s`, exactly as written. Move it wherever Hebrew needs it.
-   - An entry with `msgctxt "date format"` is a Django date format, such as `l, j בF Y`. See the `date` filter in the
-     Django docs.
-   - An entry with `msgctxt "Hebrew month"` must be exactly the Hebrew month as the site shows it, such as `אדר א׳`
-     (with `׳`, not an apostrophe). Then the month shows once instead of twice.
-   - Read the `#.` comments above an entry. They explain where the text appears.
+   Run this command again each time the English text changes. The command keeps your translations.
 
-3. Compile and look at the result:
+2. In the translation file, write the Hebrew text in each `msgstr`. Obey these rules:
+   - Keep each placeholder, such as `%(name)s`, exactly as it is. You can move a placeholder to a different position
+     in the sentence.
+   - An entry with `msgctxt "date format"` is a Django date format, such as `l, j בF Y`. The letters are codes for
+     parts of the date. Look up the codes under the `date` filter in the Django documentation.
+   - An entry with `msgctxt "Hebrew month"` must be the Hebrew month name exactly as the site shows it, such as
+     `אדר א׳`. Use the geresh `׳`, not an apostrophe. If the two names are the same, the site shows the month one
+     time. If they are different, the site shows the month two times.
+   - Read the `#.` comment above an entry, if there is one. The comment tells you where the text shows on the site.
+
+3. Compile the translation file and start the site:
 
    ```bash
    uv run python manage.py compilemessages --ignore=.venv
    uv run python manage.py runserver
    ```
 
-   Then switch the language to עברית with the switcher in the navbar.
+   If `compilemessages` shows an error, correct the entry that the error names. A missing placeholder causes an
+   error.
 
-4. Commit only `django.po`.
+4. Open the site. Select עברית in the language switcher in the navigation bar. Read each page of the portal.
+
+5. Commit only the translation file. Then open a pull request.
 
 ## Find text that is not marked for translation
 
-Fill a throwaway copy with bracketed English, compile it and look at the site. Any text without `⟦ ⟧` is not marked:
+This check fills a copy of the translation file with the English text between `⟦` and `⟧`. On the site, a text
+without these brackets is not marked for translation.
 
-```bash
-cd locale/he/LC_MESSAGES
-cp django.po django.po.bak
-msgen django.po.bak | msgfilter -o django.po sed -e 's/^/⟦/' -e 's/$/⟧/'
-```
+1. Make the copy:
 
-Put your real file back with `mv django.po.bak django.po` when you are done.
+   ```bash
+   cd locale/he/LC_MESSAGES
+   cp django.po django.po.bak
+   msgen django.po.bak | msgfilter -o django.po sed -e 's/^/⟦/' -e 's/$/⟧/'
+   ```
 
-## What stays in English
+2. Compile it and look at the site, as in steps 3 and 4 of "Translate".
 
-- The `.ics` calendar feed. Cloudflare caches it by URL alone, so it must be the same for every subscriber. See
-  `docs/feed-caching.md`.
-- Hebrew dates such as `כ״ג אייר`. They are already Hebrew, and they are part of each event's ID.
-- The `Close` button labels in pop-up messages and dialogs. They come from libraries that have no Hebrew.
+3. Put your real translation file back:
 
-Login, signup, password and email pages, and form errors, come from Django and django-allauth, which already include
-Hebrew.
+   ```bash
+   mv django.po.bak django.po
+   ```
+
+## Text that stays in English
+
+- The `.ics` calendar feed. Cloudflare keeps one copy of the feed for each URL, so the feed must be the same for all
+  subscribers. For more information, see `docs/feed-caching.md`.
+- Hebrew dates, such as `כ״ג אייר`. They are already in Hebrew. The site makes each event ID from the event details,
+  which include the Hebrew date. A change to the date text changes the ID.
+- The `Close` labels in pop-up messages and dialogs. These labels come from libraries that do not have Hebrew.
+
+## Text that is already in Hebrew
+
+Django and django-allauth supply Hebrew for these texts. You do not translate them:
+
+- The login, sign-up, password and email pages.
+- The error messages on forms.
