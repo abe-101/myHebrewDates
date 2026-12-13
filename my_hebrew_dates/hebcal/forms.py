@@ -2,34 +2,61 @@ from typing import cast
 
 from crispy_forms.helper import FormHelper
 from django import forms
-from pyluach.utils import MONTH_NAMES
+from django.utils.translation import gettext
+from django.utils.translation import gettext_lazy as _
+from django.utils.translation import pgettext_lazy
 
 from .models import Calendar
 from .models import HebrewDate
 from .models import HebrewDayEnum
 from .models import HebrewMonthEnum
 
-# pyluach also names plain Adar, which is not one of this app's months.
-ENGLISH_MONTH_NAMES = [*MONTH_NAMES[:11], *MONTH_NAMES[12:]]
+# The names pyluach uses, in this app's month order. Translate each one to the
+# month as HebrewMonthEnum labels it, so the month then shows once.
+MONTH_NAMES = [
+    pgettext_lazy("Hebrew month", "Nissan"),
+    pgettext_lazy("Hebrew month", "Iyar"),
+    pgettext_lazy("Hebrew month", "Sivan"),
+    pgettext_lazy("Hebrew month", "Tammuz"),
+    pgettext_lazy("Hebrew month", "Av"),
+    pgettext_lazy("Hebrew month", "Elul"),
+    pgettext_lazy("Hebrew month", "Tishrei"),
+    pgettext_lazy("Hebrew month", "Cheshvan"),
+    pgettext_lazy("Hebrew month", "Kislev"),
+    pgettext_lazy("Hebrew month", "Teves"),
+    pgettext_lazy("Hebrew month", "Shevat"),
+    pgettext_lazy("Hebrew month", "Adar 1"),
+    pgettext_lazy("Hebrew month", "Adar 2"),
+]
+MONTH_HELP = _("Adar I and Adar II are the same month in years with one Adar.")
 
-DAY_CHOICES = [
-    ("", "Day"),
-    *[(day, f"{day} ({label})") for day, label in HebrewDayEnum.choices],
-]
-MONTH_CHOICES = [
-    ("", "Month"),
-    *[
-        (month, f"{ENGLISH_MONTH_NAMES[month - 1]} ({label})")
-        for month, label in HebrewMonthEnum.choices
-    ],
-]
-MONTH_HELP = "Adar I and Adar II are the same month in years with one Adar."
+
+def day_choices():
+    return [
+        ("", gettext("Day")),
+        *[(day, f"{day} ({label})") for day, label in HebrewDayEnum.choices],
+    ]
+
+
+def month_choices():
+    choices: list[tuple[int | str, str]] = [("", gettext("Month"))]
+    for month, label in HebrewMonthEnum.choices:
+        name = str(MONTH_NAMES[month - 1])
+        choices.append((month, label if name == label else f"{name} ({label})"))
+    return choices
 
 
 class CalendarForm(forms.ModelForm):
     class Meta:
         model = Calendar
         fields = ["name", "timezone"]
+        labels = {"name": _("Name"), "timezone": _("Timezone")}
+        help_texts = {
+            "timezone": _(
+                "Select the timezone that matches your local time. This ensures "
+                "your events show up at the correct times.",
+            ),
+        }
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -41,9 +68,14 @@ class HebrewDateForm(forms.ModelForm):
     class Meta:
         model = HebrewDate
         fields = ["name", "event_type", "day", "month"]
-        labels = {"event_type": "What is it?"}
+        labels = {
+            "name": _("Name"),
+            "event_type": _("What is it?"),
+            "day": _("Day"),
+            "month": _("Month"),
+        }
         help_texts = {
-            "name": "As it should appear in the calendar, like “Savta Rivka”.",
+            "name": _("As it should appear in the calendar, like “Savta Rivka”."),
             "event_type": "",
             "day": "",
             "month": MONTH_HELP,
@@ -53,21 +85,22 @@ class HebrewDateForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         cast("forms.ChoiceField", self.fields["event_type"]).choices = [
-            ("🎂", "🎂 Birthday"),
-            ("💍", "💍 Anniversary"),
-            ("🕯️", "🕯️ Yahrzeit"),
+            ("🎂", "🎂 " + gettext("Birthday")),
+            ("💍", "💍 " + gettext("Anniversary")),
+            ("🕯️", "🕯️ " + gettext("Yahrzeit")),
         ]
-        cast("forms.ChoiceField", self.fields["day"]).choices = DAY_CHOICES
-        cast("forms.ChoiceField", self.fields["month"]).choices = MONTH_CHOICES
+        cast("forms.ChoiceField", self.fields["day"]).choices = day_choices()
+        cast("forms.ChoiceField", self.fields["month"]).choices = month_choices()
 
 
 class HebrewDateLookupForm(forms.ModelForm):
     class Meta:
         model = HebrewDate
         fields = ["day", "month"]
+        labels = {"day": _("Day"), "month": _("Month")}
         help_texts = {"day": "", "month": MONTH_HELP}
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        cast("forms.ChoiceField", self.fields["day"]).choices = DAY_CHOICES
-        cast("forms.ChoiceField", self.fields["month"]).choices = MONTH_CHOICES
+        cast("forms.ChoiceField", self.fields["day"]).choices = day_choices()
+        cast("forms.ChoiceField", self.fields["month"]).choices = month_choices()

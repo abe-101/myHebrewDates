@@ -1,7 +1,9 @@
 {% extends "base.html" %}
 
+{% load i18n %}
+
 {% block title %}
-  {{ calendar.name }}: Hebrew dates calendar
+  {% blocktranslate with name=calendar.name %}{{ name }}: Hebrew dates calendar{% endblocktranslate %}
 {% endblock title %}
 {% block meta_description %}
   Hebrew birthdays, anniversaries, and yahrzeits. Add them to your Google, Apple, or Outlook calendar.
@@ -61,13 +63,13 @@
   <div class="row">
     <div class="col-lg-8">
       <section class="mb-5">
-        <h2 class="h5 mb-2">Add to your calendar</h2>
+        <h2 class="h5 mb-2">{% translate "Add to your calendar" %}</h2>
         <p class="text-body-secondary mb-4">
-          Subscribe once and every date shows up in your calendar app on the right day, every year. Dates added here later show up for you too.
+          {% translate "Subscribe once and every date shows up in your calendar app on the right day, every year. Dates added here later show up for you too." %}
         </p>
         <div class="mb-4">
           <h3 id="reminderStep" class="h6 mb-2">
-            <span class="badge rounded-pill bg-primary-subtle text-primary-emphasis me-1">1</span> Choose a reminder
+            <span class="badge rounded-pill bg-primary-subtle text-primary-emphasis me-1">1</span> {% translate "Choose a reminder" %}
           </h3>
           <select name="alarm"
                   id="alarmTime"
@@ -78,51 +80,51 @@
                   hx-target="#calendarLinks"
                   hx-swap="outerHTML"
                   hx-trigger="change from:#alarmTime">
-            <option value="-5">7 PM the evening before</option>
-            <option value="-4">8 PM the evening before</option>
-            <option value="-3">9 PM the evening before</option>
-            <option value="-2">10 PM the evening before</option>
-            <option value="-1">11 PM the evening before</option>
-            <option value="0">Midnight</option>
-            <option value="5">5 AM on the day</option>
-            <option value="6">6 AM on the day</option>
-            <option value="7">7 AM on the day</option>
-            <option value="8">8 AM on the day</option>
-            <option selected value="9">9 AM on the day</option>
-            <option value="10">10 AM on the day</option>
-            <option value="11">11 AM on the day</option>
-            <option value="12">Noon on the day</option>
+            <option value="-5">{% translate "7 PM the evening before" %}</option>
+            <option value="-4">{% translate "8 PM the evening before" %}</option>
+            <option value="-3">{% translate "9 PM the evening before" %}</option>
+            <option value="-2">{% translate "10 PM the evening before" %}</option>
+            <option value="-1">{% translate "11 PM the evening before" %}</option>
+            <option value="0">{% translate "Midnight" %}</option>
+            <option value="5">{% translate "5 AM on the day" %}</option>
+            <option value="6">{% translate "6 AM on the day" %}</option>
+            <option value="7">{% translate "7 AM on the day" %}</option>
+            <option value="8">{% translate "8 AM on the day" %}</option>
+            <option selected value="9">{% translate "9 AM on the day" %}</option>
+            <option value="10">{% translate "10 AM on the day" %}</option>
+            <option value="11">{% translate "11 AM on the day" %}</option>
+            <option value="12">{% translate "Noon on the day" %}</option>
           </select>
           <div id="alarmHelp"
-               class="form-text">To change it later, remove the calendar from your app and add it again.</div>
+               class="form-text">{% translate "To change it later, remove the calendar from your app and add it again." %}</div>
         </div>
         <h3 class="h6 mb-2">
-          <span class="badge rounded-pill bg-primary-subtle text-primary-emphasis me-1">2</span> Choose your calendar app
+          <span class="badge rounded-pill bg-primary-subtle text-primary-emphasis me-1">2</span> {% translate "Choose your calendar app" %}
         </h3>
         {% include "hebcal/_calendar_links.html" %}
       </section>
       {% if calendar.owner == request.user %}
         <section class="mb-5">
-          <h2 class="h5 mb-2">Share with your family</h2>
+          <h2 class="h5 mb-2">{% translate "Share with your family" %}</h2>
           <p class="text-body-secondary mb-3">
-            Send them the link to this page so they can add the calendar too. They can see the dates but can’t change them.
+            {% translate "Send them the link to this page so they can add the calendar too. They can see the dates but can’t change them." %}
           </p>
           <button type="button"
                   class="btn btn-outline-primary"
                   data-ph-capture-attribute-calendar-action="share_page"
                   data-copy="https://{{ domain_name|lower }}{% url 'hebcal:calendar_detail' calendar.uuid %}"
-                  data-share-label="Share this page"
+                  data-share-label="{% translate "Share this page" %}"
                   data-share-title="{{ calendar.name }}">
             <i class="bi bi-link-45deg me-1"
-               aria-hidden="true"></i><span class="copy-label">Copy link to this page</span>
+               aria-hidden="true"></i><span class="copy-label">{% translate "Copy link to this page" %}</span>
           </button>
         </section>
       {% endif %}
     </div>
   </div>
   <section class="mb-4">
-    <h2 class="h5 mb-3">Preview</h2>
-    <p id="calendarLoading" class="text-body-secondary" role="status">Loading dates…</p>
+    <h2 class="h5 mb-3">{% translate "Preview" %}</h2>
+    <p id="calendarLoading" class="text-body-secondary" role="status">{% translate "Loading dates…" %}</p>
     <div id="calendar"></div>
   </section>
   <div class="modal fade"
@@ -137,7 +139,7 @@
           <button type="button"
                   class="btn-close"
                   data-bs-dismiss="modal"
-                  aria-label="Close"></button>
+                  aria-label="{% translate "Close" %}"></button>
         </div>
         <div class="modal-body">
           <p id="eventTime" class="fw-semibold"></p>
@@ -146,13 +148,17 @@
         <div class="modal-footer">
           <button type="button"
                   class="btn btn-outline-secondary"
-                  data-bs-dismiss="modal">Close</button>
+                  data-bs-dismiss="modal">{% translate "Close" %}</button>
         </div>
       </div>
     </div>
   </div>
 {% endblock content %}
 {% block inline_javascript %}
+  {% translate "Next 12 months" as next_12_months %}
+  {% translate "Upcoming" as upcoming %}
+  {% translate "Month" context "calendar view" as month %}
+  {% translate "No dates in this period" as no_dates %}
   <script>
     document.addEventListener('DOMContentLoaded', function() {
       var loadingEl = document.getElementById('calendarLoading');
@@ -176,21 +182,21 @@
               days: 365
             },
             titleFormat: function() {
-              return 'Next 12 months';
+              return '{{ next_12_months|escapejs }}';
             },
           },
         },
         headerToolbar: upcomingToolbar,
         buttons: {
           listUpcoming: {
-            text: 'Upcoming',
+            text: '{{ upcoming|escapejs }}',
             click: function(event) {
               event.preventDefault();
               calendar.changeView('listUpcoming', new Date());
             },
           },
           dayGridMonth: {
-            text: 'Month',
+            text: '{{ month|escapejs }}',
           },
         },
         displayEventTime: false,
@@ -198,7 +204,7 @@
         headingLevel: 3,
         height: 'auto',
         aspectRatio: window.matchMedia('(min-width: 768px)').matches ? 2 : 1,
-        noEventsText: 'No dates in this period',
+        noEventsText: '{{ no_dates|escapejs }}',
         events: {
           url: "{% url 'hebcal:calendar_file' calendar.uuid %}",
           format: 'ics',

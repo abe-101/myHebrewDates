@@ -1,12 +1,12 @@
 {% extends "base.html" %}
 
-{% load crispy_forms_tags %}
+{% load i18n crispy_forms_tags %}
 
 {% block title %}
   {% if hebrew_date %}
-    Edit {{ hebrew_date.name }}
+    {% blocktranslate with name=hebrew_date.name %}Edit {{ name }}{% endblocktranslate %}
   {% else %}
-    Add a date
+    {% translate "Add a date" %}
   {% endif %}
 {% endblock title %}
 {% block content %}
@@ -18,9 +18,9 @@
       </a>
       <h1 class="h3 fw-semibold mb-4">
         {% if hebrew_date %}
-          Edit <bdi>{{ hebrew_date.name }}</bdi>
+          {% blocktranslate with name=hebrew_date.name %}Edit <bdi>{{ name }}</bdi>{% endblocktranslate %}
         {% else %}
-          Add a date
+          {% translate "Add a date" %}
         {% endif %}
       </h1>
       <form method="post" id="hebrew-date-form">
@@ -28,16 +28,16 @@
         {{ form.name|as_crispy_field }}
         {{ form.event_type|as_crispy_field }}
         <fieldset class="mb-3">
-          <legend class="form-label fs-6">Hebrew date</legend>
+          <legend class="form-label fs-6">{% translate "Hebrew date" %}</legend>
           <div id="hebrew-date-fields" class="row g-2">
             <div class="col-4">{{ form.day|as_crispy_field }}</div>
             <div class="col-8">{{ form.month|as_crispy_field }}</div>
           </div>
           <details class="small mt-1" {% if english_date %}open{% endif %}>
-            <summary>Only know the English date?</summary>
+            <summary>{% translate "Only know the English date?" %}</summary>
             <div class="d-flex flex-wrap align-items-end gap-2 mt-2">
               <div>
-                <label for="english_date" class="form-label">English date</label>
+                <label for="english_date" class="form-label">{% translate "English date" %}</label>
                 <input type="date"
                        id="english_date"
                        name="english_date"
@@ -50,7 +50,7 @@
                        id="after_sunset"
                        name="after_sunset"
                        {% if after_sunset %}checked{% endif %} />
-                <label class="form-check-label" for="after_sunset">After sunset</label>
+                <label class="form-check-label" for="after_sunset">{% translate "After sunset" %}</label>
               </div>
               <button type="submit"
                       formmethod="get"
@@ -59,20 +59,24 @@
                       hx-include="#hebrew-date-form"
                       hx-target="#hebrew-date-fields"
                       hx-select="#hebrew-date-fields"
-                      hx-swap="outerHTML">Fill in the Hebrew date</button>
+                      hx-swap="outerHTML">{% translate "Fill in the Hebrew date" %}</button>
             </div>
-            <p class="text-body-secondary mt-2 mb-0">The Hebrew day starts at sunset, so a birth in the evening falls on the next Hebrew date.</p>
+            <p class="text-body-secondary mt-2 mb-0">
+              {% translate "The Hebrew day starts at sunset, so a birth in the evening falls on the next Hebrew date." %}
+            </p>
           </details>
         </fieldset>
         <div class="d-flex flex-wrap gap-2">
           {% if hebrew_date %}
-            <button type="submit" class="btn btn-primary">Save changes</button>
+            <button type="submit" class="btn btn-primary">{% translate "Save changes" %}</button>
           {% else %}
-            <button type="submit" class="btn btn-primary">Save</button>
-            <button type="submit" name="add_another" class="btn btn-outline-primary">Save and add another</button>
+            <button type="submit" class="btn btn-primary">{% translate "Save" %}</button>
+            <button type="submit"
+                    name="add_another"
+                    class="btn btn-outline-primary">{% translate "Save and add another" %}</button>
           {% endif %}
           <a href="{% url 'hebcal:calendar_edit' calendar.uuid %}"
-             class="btn btn-link">Cancel</a>
+             class="btn btn-link">{% translate "Cancel" %}</a>
         </div>
       </form>
     </div>

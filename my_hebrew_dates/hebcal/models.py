@@ -10,6 +10,8 @@ from django.db.models.signals import post_delete
 from django.dispatch import receiver
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.translation import gettext
+from django.utils.translation import gettext_noop
 
 from my_hebrew_dates.core.models import TimeStampedModel
 
@@ -127,10 +129,12 @@ class HebrewDate(TimeStampedModel):
         help_text="Select the day of the event according to the Hebrew calendar.",
     )
 
+    # These labels stay English in the calendar feed and in analytics. The
+    # portal translates them where it shows them.
     EVENT_CHOICES = [
-        ("🎂", "Birthday"),
-        ("💍", "Anniversary"),
-        ("🕯️", "Yartzeit"),
+        ("🎂", gettext_noop("Birthday")),
+        ("💍", gettext_noop("Anniversary")),
+        ("🕯️", gettext_noop("Yartzeit")),
     ]
     event_type = models.CharField(
         max_length=20,
@@ -158,7 +162,7 @@ class HebrewDate(TimeStampedModel):
             return
         if not is_valid_hebrew_date(self.month, self.day):
             month_name = HebrewMonthEnum(self.month).label
-            msg = "There is no day %(day)s in %(month)s."
+            msg = gettext("There is no day %(day)s in %(month)s.")
             raise ValidationError(
                 {
                     "day": ValidationError(
@@ -182,13 +186,14 @@ class HebrewDate(TimeStampedModel):
         return hebrew_to_english_dict.get(hebrew_str)
 
     def get_formatted_name(self):
-        capitalized_date = (
-            " ".join(word.capitalize() for word in self.name.split()) + "'s"
-        )
+        name = " ".join(word.capitalize() for word in self.name.split())
         event_type = dict(self.EVENT_CHOICES).get(self.event_type)
-        if event_type is not None:
-            return capitalized_date + " " + event_type.capitalize()
-        return capitalized_date
+        if event_type is None:
+            return gettext("%(name)s's") % {"name": name}
+        return gettext("%(name)s's %(event_type)s") % {
+            "name": name,
+            "event_type": gettext(event_type),
+        }
 
     @staticmethod
     def _month_to_rfc(month: int) -> int | str:
