@@ -1,0 +1,17 @@
+// Our Bootstrap theme. Both custom-bootstrap.scss and rtl-theme.scss read it.
+$theme-colors: (
+  "primary": #324189,
+  "secondary": #6c757d,
+  "success": #198754,
+  "info": #0d6efd,
+  "warning": #ffc107,
+  "danger": #dc3545,
+  "light": #f8f9fa,
+  "dark": #212529,
+);
+
+$primary: #324189;
+$font-family-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$headings-font-weight: 600;
+$link-decoration: none;
+$link-hover-decoration: underline;
