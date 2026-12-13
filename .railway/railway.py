@@ -49,7 +49,7 @@ def main(ctx=None):
         source=github("abe-101/myHebrewDates", branch="main", checkSuites=True),
         build={
             "builder": "RAILPACK",
-            "buildCommand": "python manage.py collectstatic --noinput && python manage.py compress --force",
+            "buildCommand": "python manage.py compilemessages --ignore=.venv && python manage.py collectstatic --noinput && python manage.py compress --force",
         },
         start="gunicorn config.wsgi:application",
         preDeploy="python manage.py migrate",

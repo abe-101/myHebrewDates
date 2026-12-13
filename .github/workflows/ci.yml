@@ -84,6 +84,12 @@ jobs:
       - name: Install Dependencies
         run: uv sync --frozen
 
+      - name: Install gettext
+        run: sudo apt-get update && sudo apt-get install -y gettext
+
+      - name: Compile translations
+        run: uv run python manage.py compilemessages --ignore=.venv --settings=config.settings.test
+
       - name: Check DB Migrations
         run: uv run python manage.py makemigrations --check --settings=config.settings.test
 
