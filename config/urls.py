@@ -48,6 +48,13 @@ urlpatterns = [
         name="guides",
     ),
     path(
+        "guides/hebrew-birthday/",
+        login_not_required(
+            TemplateView.as_view(template_name="pages/guides/hebrew_birthday.html")
+        ),
+        name="guide_hebrew_birthday",
+    ),
+    path(
         "guides/google-calendar-hebrew-birthdays/",
         login_not_required(
             english_only(
@@ -62,6 +69,13 @@ urlpatterns = [
             english_only(TemplateView.as_view(template_name="pages/guides/iphone.html"))
         ),
         name="guide_iphone",
+    ),
+    path(
+        "guides/android-hebrew-birthdays/",
+        login_not_required(
+            TemplateView.as_view(template_name="pages/guides/android.html")
+        ),
+        name="guide_android",
     ),
     path(
         "guides/outlook-hebrew-birthdays/",
