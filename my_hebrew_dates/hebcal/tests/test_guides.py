@@ -9,6 +9,7 @@ GUIDES = [
     "guide_outlook",
     "guide_yahrzeit",
     "guide_anniversary",
+    "guide_hebrew_birthday",
 ]
 
 

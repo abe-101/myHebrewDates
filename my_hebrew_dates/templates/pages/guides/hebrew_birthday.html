@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}
+  What Is My Hebrew Birthday? How to Find It and Never Miss It | My Hebrew Dates
+{% endblock title %}
+{% block meta_description %}
+  Your Hebrew birthday is your date of birth on the Jewish calendar, so it falls on a different English date each year. Here's how to find it, when it falls this year, and how to get a reminder every year.
+{% endblock meta_description %}
+{% block page_header %}
+  {% include "_page_header.html" with breadcrumb="Hebrew birthday" title="What is my Hebrew birthday?" %}
+{% endblock page_header %}
+{% block content %}
+  <article class="row">
+    <div class="col-lg-8 col-xl-7">
+      <p>
+        Your Hebrew birthday is the date you were born on the Hebrew (Jewish) calendar, for example 12 Kislev. The Jewish calendar follows the moon, so your Hebrew birthday falls on a different English date each year, usually within a few weeks of your English birthday.
+      </p>
+      <h2 class="h4 fw-semibold mt-5 mb-3">How to find your Hebrew birthday</h2>
+      <p>
+        Enter your English date of birth in the <a href="{% url 'converter' %}">Hebrew date converter</a>. It shows your Hebrew birthday and the English date it falls on this year and in the years after.
+      </p>
+      <p>
+        If you were born after sunset, tick <strong>After sunset</strong>. The Hebrew day begins at sunset, so a baby born on the evening of March 3 was born on the Hebrew date of March 4. If you don't know the time, ask a parent or check your birth certificate.
+      </p>
+      <h2 class="h4 fw-semibold mt-5 mb-3">When is my Hebrew birthday this year?</h2>
+      <p>
+        The <a href="{% url 'converter' %}">converter</a> shows the next English date your Hebrew birthday falls on. Like every Hebrew day, it begins at sunset the evening before that date.
+      </p>
+      <h2 class="h4 fw-semibold mt-5 mb-3">Born in Adar</h2>
+      <p>
+        In a Hebrew leap year there are two months of Adar. If you were born in a year with one Adar, your birthday in a leap year is in Adar II. If you were born in Adar I or Adar II of a leap year, your birthday is in plain Adar in years with only one.
+      </p>
+      <h2 class="h4 fw-semibold mt-5 mb-3">Born on the 30th of Cheshvan or Kislev</h2>
+      <p>
+        Cheshvan and Kislev sometimes have only 29 days. In those years there is no 30th, and My Hebrew Dates shows the birthday on the 29th.
+      </p>
+      <h2 class="h4 fw-semibold mt-5 mb-3">Bar and bat mitzvah dates</h2>
+      <p>
+        A boy becomes bar mitzvah on his 13th Hebrew birthday, and a girl becomes bat mitzvah on her 12th. Find the date in the <a href="{% url 'converter' %}">converter</a>, then look ahead to the right year.
+      </p>
+      <h2 class="h4 fw-semibold mt-5 mb-3">Get a reminder for every Hebrew birthday</h2>
+      <p>
+        Calendar apps only repeat birthdays by the English date. To see the whole family's Hebrew birthdays on the right day every year:
+      </p>
+      <ol>
+        <li class="mb-2">
+          <a href="{% url 'account_signup' %}">Sign up</a> and make a calendar for your family.
+        </li>
+        <li class="mb-2">
+          Add each person and their Hebrew birthday. If you only know the English date of birth, enter that and the Hebrew date is filled in for you.
+        </li>
+        <li class="mb-2">
+          Subscribe from <a href="{% url 'guide_google_calendar' %}">Google Calendar</a>, <a href="{% url 'guide_iphone' %}">iPhone</a>, <a href="{% url 'guide_android' %}">Android</a>, or <a href="{% url 'guide_outlook' %}">Outlook</a>.
+        </li>
+      </ol>
+      <p>
+        Family members can subscribe to the same calendar without an account, and you can add <a href="{% url 'guide_anniversary' %}">anniversaries</a> and <a href="{% url 'guide_yahrzeit' %}">yahrzeits</a> to it too.
+      </p>
+      {% include "pages/guides/_get_started.html" %}
+    </div>
+  </article>
+{% endblock content %}
