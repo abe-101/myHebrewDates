@@ -1,3 +1,4 @@
+import gettext
 import re
 from http import HTTPStatus
 
@@ -28,6 +29,24 @@ def html_tag(content: str) -> dict[str, str]:
 
 def test_hebrew_is_offered_only_with_a_compiled_catalog():
     assert ("he" in dict(settings.LANGUAGES)) == HEBREW_CATALOG.exists()
+
+
+@pytest.mark.skipif(not HEBREW_CATALOG.exists(), reason="No Hebrew catalog yet")
+def test_hebrew_translations_are_safe_in_html_attributes():
+    """
+    Django does not escape translated text, and much of it goes into attributes
+    such as title="…". Hebrew acronyms need the gershayim ״, not an ASCII quote.
+    """
+    with HEBREW_CATALOG.open("rb") as catalog:
+        translations = gettext.GNUTranslations(catalog)._catalog  # type: ignore[attr-defined]  # noqa: SLF001
+
+    unsafe = {
+        str(msgid): msgstr
+        for msgid, msgstr in translations.items()
+        if msgid and ('"' in msgstr or ("<" in msgstr and "<" not in str(msgid)))
+    }
+
+    assert unsafe == {}
 
 
 def test_switcher_is_hidden_while_english_is_the_only_language(client, db, settings):
