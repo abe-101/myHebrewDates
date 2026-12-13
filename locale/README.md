@@ -38,9 +38,17 @@ Do not change other files. If an English text is wrong or is not marked for tran
    - An entry with `msgctxt "date format"` is a Django date format, such as `l, j בF Y`. The letters are codes for
      parts of the date. Look up the codes under the `date` filter in the Django documentation.
    - An entry with `msgctxt "Hebrew month"` must be the Hebrew month name exactly as the site shows it, such as
-     `אדר א׳`. Use the geresh `׳`, not an apostrophe. If the two names are the same, the site shows the month one
-     time. If they are different, the site shows the month two times.
-   - Read the `#.` comment above an entry, if there is one. The comment tells you where the text shows on the site.
+     `אדר א׳`. Use the geresh `׳`, not an apostrophe. If your translation is the same as the Hebrew name that the site
+     shows, the site shows the month one time. If not, the site shows two names, such as `Nissan (ניסן)`.
+   - An entry with `msgid_plural` has a number in it. Hebrew uses three forms. Write all three, and add `msgstr[2]`
+     if it is not there:
+     - `msgstr[0]` for 1.
+     - `msgstr[1]` for 2.
+     - `msgstr[2]` for all other numbers.
+
+     If a form is missing, `compilemessages` shows no error, and the site shows that form in English.
+   - Read the `#:` line above an entry. It names the file that uses the text. A file in `templates/hebcal` is a
+     calendar page.
 
 3. Compile the translation file and start the site:
 
@@ -83,7 +91,8 @@ without these brackets is not marked for translation.
   subscribers. For more information, see `docs/feed-caching.md`.
 - Hebrew dates, such as `כ״ג אייר`. They are already in Hebrew. The site makes each event ID from the event details,
   which include the Hebrew date. A change to the date text changes the ID.
-- The `Close` labels in pop-up messages and dialogs. These labels come from libraries that do not have Hebrew.
+- Some labels that come from libraries without Hebrew. Examples are the `Close` label of some dialogs and the
+  `Events` label in the calendar preview. Screen readers read these labels. The labels do not show on the page.
 
 ## Text that is already in Hebrew
 
