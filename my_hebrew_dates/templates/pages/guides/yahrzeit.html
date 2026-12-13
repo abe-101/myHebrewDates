@@ -1,41 +1,71 @@
 {% extends "base.html" %}
 
 {% block title %}
-  How to Get a Yahrzeit Reminder Every Year | My Hebrew Dates
+  Yahrzeit Calendar: Find the Yahrzeit Date and Get a Reminder Every Year | My Hebrew Dates
 {% endblock title %}
 {% block meta_description %}
-  A yahrzeit falls on the Hebrew date of passing and begins the evening before. Here's how to get a reminder on the right day every year in Google, Apple, or Outlook calendar.
+  A yahrzeit falls on the Hebrew date of passing and begins the evening before. Find the yahrzeit date for any year, and keep a free yahrzeit calendar with reminders in Google, Apple, Android, or Outlook calendar.
 {% endblock meta_description %}
 {% block page_header %}
-  {% include "_page_header.html" with breadcrumb="Yahrzeit reminder" title="How to get a yahrzeit reminder every year" %}
+  {% include "_page_header.html" with breadcrumb="Yahrzeit calendar" title="Yahrzeit calendar: find the date and get a reminder every year" %}
 {% endblock page_header %}
 {% block content %}
   <article class="row">
     <div class="col-lg-8 col-xl-7">
       <p>
-        A yahrzeit is kept on the Hebrew date of a person's passing, so it falls on a different English date each year. It begins at sunset the evening before, which is when the yahrzeit candle is usually lit.
+        A yahrzeit (also spelled yartzeit or yortzeit) is the anniversary of a person's passing. It is kept on the Hebrew date of the passing, so it falls on a different English date each year. Calendar apps only repeat events by the English date, which is why a yearly reminder set up by hand drifts off the right day.
       </p>
-      <h2 class="h4 fw-semibold mt-5 mb-3">Find the Hebrew date</h2>
       <p>
-        If you know only the English date of passing, use the <a href="{% url 'converter' %}">Hebrew date converter</a>. If the passing was after sunset, tick <strong>After sunset</strong>, because the Hebrew day had already changed.
+        A yahrzeit calendar fixes that. You add each yahrzeit once, by its Hebrew date, and it shows up on the right English day every year, with a reminder the evening before.
       </p>
-      <h2 class="h4 fw-semibold mt-5 mb-3">Set up a reminder</h2>
+      <h2 class="h4 fw-semibold mt-5 mb-3">How to find the yahrzeit date</h2>
+      <p>
+        If you know only the English date of passing, use the <a href="{% url 'converter' %}">Hebrew date converter</a>. It gives the Hebrew date and the English date the yahrzeit falls on this year and in the years after.
+      </p>
+      <p>
+        If the passing was after sunset, tick <strong>After sunset</strong>, because the Hebrew day had already changed. Getting this wrong moves the yahrzeit a day early.
+      </p>
+      <h2 class="h4 fw-semibold mt-5 mb-3">When does the yahrzeit begin?</h2>
+      <p>
+        Like every Hebrew day, a yahrzeit begins at sunset the evening before the English date and ends at nightfall on the day. The yahrzeit candle is lit at sunset when the yahrzeit begins and burns for about 24 hours. If the yahrzeit begins on Friday evening, light the candle before Shabbat candles.
+      </p>
+      <h2 class="h4 fw-semibold mt-5 mb-3">Set up a yahrzeit calendar with reminders</h2>
       <ol>
         <li class="mb-2">
-          <a href="{% url 'account_signup' %}">Sign up</a> and make a calendar.
+          <a href="{% url 'account_signup' %}">Sign up</a> and make a calendar, for example “Family yahrzeits”.
         </li>
-        <li class="mb-2">Add the person, choose <strong>Yahrzeit</strong>, and enter the Hebrew date.</li>
+        <li class="mb-2">
+          Add each person, choose <strong>Yahrzeit</strong>, and enter the Hebrew date. If you only know the English date, enter that and the Hebrew date is filled in for you.
+        </li>
         <li class="mb-2">
           On the calendar's <strong>Add to your calendar</strong> page, pick a reminder time. Because the yahrzeit begins the evening before, a reminder such as <strong>7 PM the evening before</strong> gives you time to light the candle.
         </li>
-        <li class="mb-2">Choose <a href="{% url 'guide_google_calendar' %}">Google Calendar</a>, <a href="{% url 'guide_iphone' %}">Apple Calendar</a>, or <a href="{% url 'guide_outlook' %}">Outlook</a> to subscribe.</li>
+        <li class="mb-2">
+          Choose <a href="{% url 'guide_google_calendar' %}">Google Calendar</a>, <a href="{% url 'guide_iphone' %}">Apple Calendar</a>, <a href="{% url 'guide_android' %}">Android</a>, or <a href="{% url 'guide_outlook' %}">Outlook</a> to subscribe.
+        </li>
       </ol>
       <p>
-        From then on, the yahrzeit appears on the right day every year, and family members you share the link with can subscribe and pick their own reminder time.
+        From then on, every yahrzeit appears on the right day each year. It's free, and you can keep Hebrew birthdays and anniversaries in the same calendar.
+      </p>
+      <h2 class="h4 fw-semibold mt-5 mb-3">Sharing the yahrzeits with family</h2>
+      <p>
+        Send brothers, sisters, and children the link to the calendar's <strong>Add to your calendar</strong> page. They don't need an account. Each person subscribes from their own calendar app and picks their own reminder time, and when you add or correct a date, it updates for everyone.
+      </p>
+      <h2 class="h4 fw-semibold mt-5 mb-3">What is done on a yahrzeit</h2>
+      <p>
+        Customs vary, but many people light a yahrzeit candle, say Kaddish, visit the grave, give tzedakah, or study Torah in the person's memory. Some also fast. Your rabbi can tell you your family's custom.
+      </p>
+      <h2 class="h4 fw-semibold mt-5 mb-3">The first yahrzeit</h2>
+      <p>
+        The first yahrzeit is usually on the Hebrew date of passing, about a year later. When the burial was several days after the passing, some keep the first yahrzeit on the date of burial instead. Ask your rabbi if you're unsure. From the second year on, it is kept on the date of passing.
       </p>
       <h2 class="h4 fw-semibold mt-5 mb-3">Adar and leap years</h2>
       <p>
         In a Hebrew leap year there are two months of Adar. Customs differ on which one to use for a passing in a year with a single Adar, so ask your rabbi if you're unsure, then choose Adar I or Adar II when you add the date.
+      </p>
+      <h2 class="h4 fw-semibold mt-5 mb-3">A passing on the 30th of Cheshvan or Kislev</h2>
+      <p>
+        Cheshvan and Kislev sometimes have only 29 days. In those years, My Hebrew Dates shows the yahrzeit on the 29th. Customs differ here too, so check with your rabbi.
       </p>
       {% include "pages/guides/_get_started.html" %}
     </div>
