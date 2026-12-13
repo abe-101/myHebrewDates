@@ -8,6 +8,12 @@ from django.urls import reverse
 
 HEBREW_CATALOG = settings.BASE_DIR / "locale" / "he" / "LC_MESSAGES" / "django.mo"
 
+BOOTSTRAP_BANNER = (
+    settings.APPS_DIR / "static" / "scss" / "bootstrap" / "mixins" / "_banner.scss"
+)
+BOOTSTRAP_VERSION = re.findall(r" v(\d+\.\d+\.\d+) ", BOOTSTRAP_BANNER.read_text())[0]
+BOOTSTRAP_CDN = f"cdn.jsdelivr.net/npm/bootstrap@{BOOTSTRAP_VERSION}/dist"
+
 MARKETING_PAGES = [
     "home",
     "converter",
@@ -118,7 +124,8 @@ class TestWithHebrew:
         content = response.content.decode()
         assert html_tag(content)["lang"] == "he"
         assert html_tag(content)["dir"] == "rtl"
-        assert "bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" in content
+        assert f"{BOOTSTRAP_CDN}/css/bootstrap.rtl.min.css" in content
+        assert f"{BOOTSTRAP_CDN}/js/bootstrap.bundle.min.js" in content
 
     def test_english_pages_are_left_to_right(self, client, db):
         response = client.get(reverse("account_login"))
@@ -127,6 +134,7 @@ class TestWithHebrew:
         assert html_tag(content)["lang"] == "en"
         assert html_tag(content)["dir"] == "ltr"
         assert "bootstrap.rtl" not in content
+        assert f"{BOOTSTRAP_CDN}/js/bootstrap.bundle.min.js" in content
 
 
 def test_copy_buttons_get_their_labels_from_the_page(client, db):
