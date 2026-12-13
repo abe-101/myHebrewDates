@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}
+  How to Add Hebrew Birthdays and Yahrzeits to an Android Calendar | My Hebrew Dates
+{% endblock title %}
+{% block meta_description %}
+  Android calendars can't repeat an event by the Hebrew (Jewish) calendar. Here's how to get Hebrew birthdays, anniversaries, and yahrzeits on the right day every year in Google Calendar or Samsung Calendar on Android.
+{% endblock meta_description %}
+{% block page_header %}
+  {% include "_page_header.html" with breadcrumb="Android" title="How to add Hebrew birthdays and yahrzeits to your Android calendar" %}
+{% endblock page_header %}
+{% block content %}
+  <article class="row">
+    <div class="col-lg-8 col-xl-7">
+      <p>
+        Android calendar apps repeat events by the English calendar. A Hebrew birthday or yahrzeit follows the Jewish calendar, so it moves to a different English day each year, and a yearly event lands on the wrong day after the first year.
+      </p>
+      <p>
+        The fix is to subscribe to a calendar that already knows the Hebrew dates. You add each date once, by its Hebrew date, and your phone shows it on the right English day every year, with a reminder.
+      </p>
+      <h2 class="h4 fw-semibold mt-5 mb-3">Steps</h2>
+      <ol>
+        <li class="mb-2">
+          <a href="{% url 'account_signup' %}">Sign up</a> and make a calendar, for example “Cohen family”.
+        </li>
+        <li class="mb-2">
+          Add each person: their name, whether it's a birthday, anniversary, or yahrzeit, and the Hebrew date. If you only know the English date, enter that and the Hebrew date is filled in for you.
+        </li>
+        <li class="mb-2">
+          Open the calendar's <strong>Add to your calendar</strong> page, pick a reminder time, and tap <strong>Google Calendar</strong>.
+        </li>
+        <li class="mb-2">
+          Google Calendar opens in your browser and asks whether to add the calendar. Tap <strong>Add calendar</strong>. If you see the calendar but no <strong>Add calendar</strong> button, open your browser's menu, turn on <strong>Desktop site</strong>, and tap the link again.
+        </li>
+        <li class="mb-2">
+          Open the Google Calendar app, open the menu, and tap <strong>Settings</strong>. Find the new calendar under your Google account and turn on <strong>Sync</strong>.
+        </li>
+      </ol>
+      <p>
+        The Google Calendar app can't subscribe to a calendar link by itself, which is why the first part happens in the browser. You only do it once.
+      </p>
+      <h2 class="h4 fw-semibold mt-5 mb-3">Samsung Calendar and other Android calendar apps</h2>
+      <p>
+        Samsung Calendar shows the calendars in your Google account. Follow the steps above, then open Samsung Calendar, tap the menu, choose <strong>Manage calendars</strong>, and turn on the new calendar under your Google account.
+      </p>
+      <p>
+        Most other Android calendar apps work the same way, because they read the calendars from your Google account.
+      </p>
+      <h2 class="h4 fw-semibold mt-5 mb-3">Sharing with family</h2>
+      <p>
+        Send family members the link to the calendar's <strong>Add to your calendar</strong> page. They don't need an account. Each person subscribes from their own phone, on Android or <a href="{% url 'guide_iphone' %}">iPhone</a>, and picks their own reminder time.
+      </p>
+      <h2 class="h4 fw-semibold mt-5 mb-3">Why don't my changes show up straight away?</h2>
+      <p>
+        Google checks subscribed calendars on its own schedule, usually every 12 to 24 hours. When you add or change a date, it appears on your phone after Google's next check.
+      </p>
+      {% include "pages/guides/_get_started.html" %}
+    </div>
+  </article>
+{% endblock content %}

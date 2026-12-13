@@ -58,6 +58,13 @@ urlpatterns = [
         name="guide_iphone",
     ),
     path(
+        "guides/android-hebrew-birthdays/",
+        login_not_required(
+            TemplateView.as_view(template_name="pages/guides/android.html")
+        ),
+        name="guide_android",
+    ),
+    path(
         "guides/outlook-hebrew-birthdays/",
         login_not_required(
             TemplateView.as_view(template_name="pages/guides/outlook.html")
