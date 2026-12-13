@@ -20,7 +20,15 @@ Do not change other files. If an English text is wrong or is not marked for tran
 2. Install GNU gettext. The commands below use its `msgfmt` program.
    - Fedora: `sudo dnf install gettext`
    - Debian or Ubuntu: `sudo apt install gettext`
-3. Run all commands in this guide from the root folder of the project, unless a step tells you to change folders.
+3. Run all commands in this guide from the root folder of the project.
+4. Make a user, so that you can sign in to the portal:
+
+   ```bash
+   uv run python manage.py createsuperuser
+   ```
+
+5. Start the site with `uv run python manage.py runserver`. Sign in, make a calendar, and add some dates. Then you
+   can see all pages of the portal.
 
 ## Translate
 
@@ -60,7 +68,8 @@ Do not change other files. If an English text is wrong or is not marked for tran
    If `compilemessages` shows an error, correct the entry that the error names. A missing placeholder causes an
    error.
 
-4. Open the site. Select עברית in the language switcher in the navigation bar. Read each page of the portal.
+4. Open the site and sign in. Select עברית in the language switcher in the navigation bar. Read each page of the
+   portal.
 
 5. Commit only the translation file. Then open a pull request.
 
@@ -72,21 +81,23 @@ without these brackets is not marked for translation.
 1. Make the copy:
 
    ```bash
-   cd locale/he/LC_MESSAGES
-   cp django.po django.po.bak
-   msgen django.po.bak | msgfilter --keep-header -o django.po sed -e 's/^/⟦/' -e 's/$/⟧/'
+   cp locale/he/LC_MESSAGES/django.po django.po.bak
+   msgen django.po.bak | msgfilter --keep-header -o locale/he/LC_MESSAGES/django.po sed -e 's/^/⟦/' -e 's/$/⟧/'
    ```
 
-2. Compile it and look at the site, as in steps 3 and 4 of "Translate".
+2. Compile it and look at the site, as in steps 3 and 4 of "Translate". A text with a number of 3 or more, such as
+   "4 dates", shows without brackets. This is correct, because the copy has only two of the three Hebrew forms.
 
 3. Put your real translation file back:
 
    ```bash
-   mv django.po.bak django.po
+   mv django.po.bak locale/he/LC_MESSAGES/django.po
    ```
 
 ## Text that stays in English
 
+- The pages outside the portal: the home page, the guides, the about page and the Hebrew date converter. These pages
+  show in English, also when a visitor selects Hebrew. They show no language switcher.
 - The `.ics` calendar feed. Cloudflare keeps one copy of the feed for each URL, so the feed must be the same for all
   subscribers. For more information, see `docs/feed-caching.md`.
 - Hebrew dates, such as `כ״ג אייר`. They are already in Hebrew. The site makes each event ID from the event details,
