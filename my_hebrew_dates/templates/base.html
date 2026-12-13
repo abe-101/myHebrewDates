@@ -100,7 +100,7 @@
   </head>
   {% translate "Copied" as copied_label %}
   {% translate "Copy failed" as copy_failed_label %}
-  <body hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+  <body hx-headers:inherited='{"X-CSRFToken": "{{ csrf_token }}"}'
         data-copied-label="{{ copied_label }}"
         data-copy-failed-label="{{ copy_failed_label }}"
         class="{% block bodyclass %}d-flex flex-column min-vh-100{% endblock bodyclass %}">

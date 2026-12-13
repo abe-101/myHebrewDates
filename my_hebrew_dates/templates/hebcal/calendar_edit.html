@@ -53,7 +53,7 @@
                         class="btn btn-outline-danger btn-sm"
                         hx-post="{% url 'hebcal:delete_hebrew_date_htmx' uuid=calendar.uuid pk=hebrew_date.pk %}"
                         hx-target="closest li"
-                        hx-swap="outerHTML"
+                        hx-swap="delete"
                         hx-confirm="{% blocktranslate with name=hebrew_date.get_formatted_name %}Remove {{ name }}? It will disappear from everyone's calendar.{% endblocktranslate %}">
                   {% translate "Remove" %}
                 </button>
