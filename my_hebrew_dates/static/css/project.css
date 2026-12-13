@@ -31,6 +31,10 @@ span.asteriskField {
   transition: opacity 0.25s ease-out;
 }
 
+[dir="rtl"] .bi-arrow-left::before {
+  transform: scaleX(-1);
+}
+
 .text-pre-line {
   white-space: pre-line;
 }
