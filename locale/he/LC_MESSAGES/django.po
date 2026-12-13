@@ -1,0 +1,738 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: my-hebrew-dates\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-13 18:18+0000\n"
+"PO-Revision-Date: 2026-12-13 22:32+0000\n"
+"Last-Translator: Tzadikvtovlo\n"
+"Language-Team: Hebrew <he@li.org>\n"
+"Language: he\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 && n % 1 == 0) ? 0 : (n == 2 && n % "
+"1 == 0) ? 1: 2;\n"
+
+#: config/settings/base.py
+msgid "English"
+msgstr "אנגלית"
+
+#: config/settings/base.py
+msgid "Hebrew"
+msgstr "עברית"
+
+#: my_hebrew_dates/hebcal/forms.py
+msgctxt "Hebrew month"
+msgid "Nissan"
+msgstr "ניסן"
+
+#: my_hebrew_dates/hebcal/forms.py
+msgctxt "Hebrew month"
+msgid "Iyar"
+msgstr "אייר"
+
+#: my_hebrew_dates/hebcal/forms.py
+msgctxt "Hebrew month"
+msgid "Sivan"
+msgstr "סיון"
+
+#: my_hebrew_dates/hebcal/forms.py
+msgctxt "Hebrew month"
+msgid "Tammuz"
+msgstr "תמוז"
+
+#: my_hebrew_dates/hebcal/forms.py
+msgctxt "Hebrew month"
+msgid "Av"
+msgstr "אב"
+
+#: my_hebrew_dates/hebcal/forms.py
+msgctxt "Hebrew month"
+msgid "Elul"
+msgstr "אלול"
+
+#: my_hebrew_dates/hebcal/forms.py
+msgctxt "Hebrew month"
+msgid "Tishrei"
+msgstr "תשרי"
+
+#: my_hebrew_dates/hebcal/forms.py
+msgctxt "Hebrew month"
+msgid "Cheshvan"
+msgstr "חשון"
+
+#: my_hebrew_dates/hebcal/forms.py
+msgctxt "Hebrew month"
+msgid "Kislev"
+msgstr "כסלו"
+
+#: my_hebrew_dates/hebcal/forms.py
+msgctxt "Hebrew month"
+msgid "Teves"
+msgstr "טבת"
+
+#: my_hebrew_dates/hebcal/forms.py
+msgctxt "Hebrew month"
+msgid "Shevat"
+msgstr "שבט"
+
+#: my_hebrew_dates/hebcal/forms.py
+msgctxt "Hebrew month"
+msgid "Adar 1"
+msgstr "אדר א׳"
+
+#: my_hebrew_dates/hebcal/forms.py
+msgctxt "Hebrew month"
+msgid "Adar 2"
+msgstr "אדר ב׳"
+
+#: my_hebrew_dates/hebcal/forms.py
+msgid "Adar I and Adar II are the same month in years with one Adar."
+msgstr "בשנים שבהן יש אדר אחד, אדר א׳ ואדר ב׳ הם אותו חודש."
+
+#: my_hebrew_dates/hebcal/forms.py
+msgid "Day"
+msgstr "יום"
+
+#: my_hebrew_dates/hebcal/forms.py
+msgid "Month"
+msgstr "חודש"
+
+#: my_hebrew_dates/hebcal/forms.py
+msgid "Name"
+msgstr "שם"
+
+#: my_hebrew_dates/hebcal/forms.py
+msgid "Timezone"
+msgstr "אזור זמן"
+
+#: my_hebrew_dates/hebcal/forms.py
+msgid ""
+"Select the timezone that matches your local time. This ensures your events "
+"show up at the correct times."
+msgstr "בחרו את אזור הזמן המתאים לשעון המקומי שלכם, כדי שהאירועים יופיעו בשעות הנכונות."
+
+#: my_hebrew_dates/hebcal/forms.py
+msgid "What is it?"
+msgstr "מה סוג האירוע?"
+
+#: my_hebrew_dates/hebcal/forms.py
+msgid "As it should appear in the calendar, like “Savta Rivka”."
+msgstr "כפי שיופיע בלוח השנה, לדוגמה ״סבתא רבקה״."
+
+#: my_hebrew_dates/hebcal/forms.py my_hebrew_dates/hebcal/models.py
+msgid "Birthday"
+msgstr "יום הולדת"
+
+#: my_hebrew_dates/hebcal/forms.py my_hebrew_dates/hebcal/models.py
+msgid "Anniversary"
+msgstr "יום נישואין"
+
+#: my_hebrew_dates/hebcal/forms.py
+msgid "Yahrzeit"
+msgstr "יארצייט (יום השנה)"
+
+#: my_hebrew_dates/hebcal/models.py
+msgid "Yartzeit"
+msgstr "יארצייט"
+
+#: my_hebrew_dates/hebcal/models.py
+#, python-format
+msgid "There is no day %(day)s in %(month)s."
+msgstr "אין יום %(day)s בחודש %(month)s."
+
+#: my_hebrew_dates/hebcal/models.py
+#, python-format
+msgid "%(name)s's"
+msgstr "%(name)s"
+
+#: my_hebrew_dates/hebcal/models.py
+#, python-format
+msgid "%(name)s's %(event_type)s"
+msgstr "%(event_type)s של %(name)s"
+
+#: my_hebrew_dates/hebcal/views.py
+#, python-format
+msgid "%(name)s created successfully."
+msgstr "%(name)s נוצר בהצלחה."
+
+#: my_hebrew_dates/hebcal/views.py
+msgid "Please correct the errors in the form."
+msgstr "נא לתקן את השגיאות בטופס."
+
+#: my_hebrew_dates/hebcal/views.py
+msgid "Calendar settings saved"
+msgstr "הגדרות לוח השנה נשמרו"
+
+#: my_hebrew_dates/hebcal/views.py
+#: my_hebrew_dates/templates/hebcal/_calendar_name.html
+msgid "Calendar settings"
+msgstr "הגדרות לוח השנה"
+
+#: my_hebrew_dates/hebcal/views.py
+#, python-format
+msgid "Added %(name)s."
+msgstr "נוסף: %(name)s."
+
+#: my_hebrew_dates/hebcal/views.py
+#, python-format
+msgid "Saved %(name)s."
+msgstr "נשמר: %(name)s."
+
+#: my_hebrew_dates/hebcal/views.py
+#, python-format
+msgid "Removed %(name)s."
+msgstr "הוסר: %(name)s."
+
+#: my_hebrew_dates/templates/403.html my_hebrew_dates/templates/403_csrf.html
+msgid "Forbidden (403)"
+msgstr "הגישה נדחתה (403)"
+
+#: my_hebrew_dates/templates/403.html my_hebrew_dates/templates/403_csrf.html
+msgid "You're not allowed to access this page."
+msgstr "אין הרשאה לגשת לדף זה."
+
+#: my_hebrew_dates/templates/404.html
+msgid "Page not found"
+msgstr "הדף לא נמצא"
+
+#: my_hebrew_dates/templates/404.html
+msgid "This is not the page you were looking for."
+msgstr "זהו לא הדף שחיפשתם."
+
+#: my_hebrew_dates/templates/500.html
+msgid "Server Error"
+msgstr "שגיאת שרת"
+
+#: my_hebrew_dates/templates/500.html
+msgid "Something went wrong"
+msgstr "משהו השתבש"
+
+#: my_hebrew_dates/templates/500.html
+msgid ""
+"We track these errors automatically, but if the problem persists feel free "
+"to contact us. In the meantime, try refreshing."
+msgstr "אנו עוקבים אחר שגיאות אלו באופן אוטומטי, אך אם הבעיה נמשכת אפשר ליצור איתנו קשר. בינתיים, נסו לרענן את הדף."
+
+#: my_hebrew_dates/templates/_error_page.html
+msgid "Back to the home page"
+msgstr "חזרה לדף הבית"
+
+#: my_hebrew_dates/templates/_footer.html
+msgid "Hebrew date converter"
+msgstr "ממיר תאריכים עברי-לועזי"
+
+#: my_hebrew_dates/templates/_footer.html
+#: my_hebrew_dates/templates/_navbar.html
+msgid "Guides"
+msgstr "מדריכים"
+
+#: my_hebrew_dates/templates/_footer.html
+#: my_hebrew_dates/templates/_navbar.html
+msgid "About"
+msgstr "אודות"
+
+#: my_hebrew_dates/templates/_footer.html
+msgid "Email us"
+msgstr "שלחו לנו דוא״ל"
+
+#: my_hebrew_dates/templates/_navbar.html
+msgid "Toggle navigation"
+msgstr "הצגת או הסתרת תפריט הניווט"
+
+#: my_hebrew_dates/templates/_navbar.html
+#: my_hebrew_dates/templates/hebcal/calendar_list.html
+#: my_hebrew_dates/templates/users/user_detail.html
+msgid "My calendars"
+msgstr "לוחות השנה שלי"
+
+#: my_hebrew_dates/templates/_navbar.html
+msgid "Converter"
+msgstr "ממיר תאריכים"
+
+#: my_hebrew_dates/templates/_navbar.html
+msgid "Toggle theme"
+msgstr "החלפת ערכת נושא"
+
+#: my_hebrew_dates/templates/_navbar.html
+msgid "Light or dark theme"
+msgstr "ערכת נושא בהירה או כהה"
+
+#: my_hebrew_dates/templates/_navbar.html
+msgctxt "theme"
+msgid "Light"
+msgstr "בהיר"
+
+#: my_hebrew_dates/templates/_navbar.html
+msgctxt "theme"
+msgid "Dark"
+msgstr "כהה"
+
+#: my_hebrew_dates/templates/_navbar.html
+msgctxt "theme"
+msgid "Auto"
+msgstr "אוטומטי"
+
+#: my_hebrew_dates/templates/_navbar.html
+#: my_hebrew_dates/templates/users/user_detail.html
+#: my_hebrew_dates/templates/users/user_form.html
+msgid "My profile"
+msgstr "הפרופיל שלי"
+
+#: my_hebrew_dates/templates/_navbar.html
+msgid "Sign out"
+msgstr "התנתקות"
+
+#: my_hebrew_dates/templates/_navbar.html
+msgid "Sign in"
+msgstr "התחברות"
+
+#: my_hebrew_dates/templates/_navbar.html
+msgid "Sign up"
+msgstr "הרשמה"
+
+#: my_hebrew_dates/templates/allauth/layouts/entrance.html
+msgid "Sign In"
+msgstr "התחברות"
+
+#: my_hebrew_dates/templates/allauth/layouts/entrance.html
+#: my_hebrew_dates/templates/hebcal/calendar_detail.html
+msgid "Close"
+msgstr "סגירה"
+
+#: my_hebrew_dates/templates/base.html
+msgid "My Hebrew Dates: Hebrew birthdays and yahrzeits in your calendar"
+msgstr "My Hebrew Dates: ימי הולדת ויארצייטים עבריים בלוח השנה שלכם"
+
+#: my_hebrew_dates/templates/base.html
+msgid "Copied"
+msgstr "הועתק"
+
+#: my_hebrew_dates/templates/base.html
+msgid "Copy failed"
+msgstr "ההעתקה נכשלה"
+
+#: my_hebrew_dates/templates/hebcal/_calendar_header.html
+msgid "Dates"
+msgstr "תאריכים"
+
+#: my_hebrew_dates/templates/hebcal/_calendar_header.html
+#: my_hebrew_dates/templates/hebcal/calendar_detail.html
+#: my_hebrew_dates/templates/hebcal/calendar_list.html
+msgid "Add to your calendar"
+msgstr "הוספה ללוח השנה"
+
+#: my_hebrew_dates/templates/hebcal/_calendar_links.html
+msgid "Suggested"
+msgstr "מומלץ"
+
+#: my_hebrew_dates/templates/hebcal/_calendar_links.html
+msgid "Opens Google Calendar in your browser. Click “Add calendar” there."
+msgstr "פותח את Google Calendar בדפדפן. לחצו שם על ״הוספת יומן״."
+
+#: my_hebrew_dates/templates/hebcal/_calendar_links.html
+msgid "iPhone, iPad, or Mac. The Calendar app opens and asks you to subscribe."
+msgstr "אייפון, אייפד או מק. אפליקציית לוח השנה תיפתח ותבקש מכם להירשם כמנויים."
+
+#: my_hebrew_dates/templates/hebcal/_calendar_links.html
+msgid "Personal Microsoft account"
+msgstr "חשבון Microsoft אישי"
+
+#: my_hebrew_dates/templates/hebcal/_calendar_links.html
+msgid "Outlook for work or school"
+msgstr "Outlook לעבודה או ללימודים"
+
+#: my_hebrew_dates/templates/hebcal/_calendar_links.html
+msgid "Office 365 account"
+msgstr "חשבון Office 365"
+
+#: my_hebrew_dates/templates/hebcal/_calendar_links.html
+#, python-format
+msgid ""
+"Using the Google Calendar phone app? After adding it in the browser, turn it "
+"on in %(link_start)sGoogle’s sync settings%(link_end)s."
+msgstr "משתמשים באפליקציית Google Calendar בטלפון? לאחר ההוספה בדפדפן, הפעילו את היומן ב%(link_start)sהגדרות הסנכרון של Google%(link_end)s."
+
+#: my_hebrew_dates/templates/hebcal/_calendar_links.html
+msgid "Using a different app, or want a file instead?"
+msgstr "משתמשים באפליקציה אחרת, או מעדיפים קובץ?"
+
+#: my_hebrew_dates/templates/hebcal/_calendar_links.html
+msgid ""
+"Copy this link and paste it where your app offers to subscribe or add a "
+"calendar from a URL."
+msgstr "העתיקו קישור זה והדביקו אותו במקום שבו האפליקציה שלכם מאפשרת להירשם ללוח שנה או להוסיף יומן מכתובת URL."
+
+#: my_hebrew_dates/templates/hebcal/_calendar_links.html
+msgid "Calendar subscription link"
+msgstr "קישור למינוי לוח השנה"
+
+#: my_hebrew_dates/templates/hebcal/_calendar_links.html
+msgid "Copy"
+msgstr "העתקה"
+
+#: my_hebrew_dates/templates/hebcal/_calendar_links.html
+msgid "Want a one-time copy instead?"
+msgstr "מעדיפים עותק חד-פעמי במקום מינוי?"
+
+#: my_hebrew_dates/templates/hebcal/_calendar_links.html
+msgid "Download an .ics file"
+msgstr "הורדת קובץ .ics"
+
+#: my_hebrew_dates/templates/hebcal/_calendar_links.html
+msgid "It won’t update when dates change."
+msgstr "הוא לא יתעדכן אוטומטית כשתאריכים ישתנו."
+
+#: my_hebrew_dates/templates/hebcal/_calendar_name.html
+#, python-format
+msgid "Time zone: <bdi>%(timezone)s</bdi>"
+msgstr "אזור זמן: <bdi>%(timezone)s</bdi>"
+
+#: my_hebrew_dates/templates/hebcal/calendar_delete.html
+#, python-format
+msgid "Delete %(name)s"
+msgstr "מחיקת %(name)s"
+
+#: my_hebrew_dates/templates/hebcal/calendar_delete.html
+#, python-format
+msgid "Delete “<bdi>%(name)s</bdi>”?"
+msgstr "למחוק את ״<bdi>%(name)s</bdi>״?"
+
+#: my_hebrew_dates/templates/hebcal/calendar_delete.html
+#, python-format
+msgid "This removes the calendar and its %(count)s date."
+msgid_plural "This removes the calendar and its %(count)s dates."
+msgstr[0] "פעולה זו תסיר את לוח השנה ואת התאריך שבו."
+msgstr[1] "פעולה זו תסיר את לוח השנה עם %(count)s תאריכים."
+msgstr[2] "פעולה זו תסיר את לוח השנה עם %(count)s תאריכים."
+
+#: my_hebrew_dates/templates/hebcal/calendar_delete.html
+msgid "Anyone subscribed will stop getting updates. You can’t undo this."
+msgstr "כל מי שנרשם כמנוי יפסיק לקבל עדכונים. לא ניתן לבטל פעולה זו."
+
+#: my_hebrew_dates/templates/hebcal/calendar_delete.html
+msgid "Delete calendar"
+msgstr "מחיקת לוח השנה"
+
+#: my_hebrew_dates/templates/hebcal/calendar_delete.html
+#: my_hebrew_dates/templates/hebcal/hebrew_date_form.html
+#: my_hebrew_dates/templates/users/user_form.html
+msgid "Cancel"
+msgstr "ביטול"
+
+#: my_hebrew_dates/templates/hebcal/calendar_detail.html
+#, python-format
+msgid "%(name)s: Hebrew dates calendar"
+msgstr "%(name)s: לוח תאריכים עבריים"
+
+#: my_hebrew_dates/templates/hebcal/calendar_detail.html
+msgid ""
+"Subscribe once and every date shows up in your calendar app on the right "
+"day, every year. Dates added here later show up for you too."
+msgstr "הירשמו פעם אחת, וכל תאריך יופיע באפליקציית לוח השנה שלכם ביום הנכון, בכל שנה. תאריכים שייווספו כאן בעתיד יופיעו אצלכם גם כן."
+
+#: my_hebrew_dates/templates/hebcal/calendar_detail.html
+msgid "Choose a reminder"
+msgstr "בחירת תזכורת"
+
+#: my_hebrew_dates/templates/hebcal/calendar_detail.html
+msgid "7 PM the evening before"
+msgstr "19:00 בערב שלפני"
+
+#: my_hebrew_dates/templates/hebcal/calendar_detail.html
+msgid "8 PM the evening before"
+msgstr "20:00 בערב שלפני"
+
+#: my_hebrew_dates/templates/hebcal/calendar_detail.html
+msgid "9 PM the evening before"
+msgstr "21:00 בערב שלפני"
+
+#: my_hebrew_dates/templates/hebcal/calendar_detail.html
+msgid "10 PM the evening before"
+msgstr "22:00 בערב שלפני"
+
+#: my_hebrew_dates/templates/hebcal/calendar_detail.html
+msgid "11 PM the evening before"
+msgstr "23:00 בערב שלפני"
+
+#: my_hebrew_dates/templates/hebcal/calendar_detail.html
+msgid "Midnight"
+msgstr "חצות"
+
+#: my_hebrew_dates/templates/hebcal/calendar_detail.html
+msgid "5 AM on the day"
+msgstr "05:00 ביום האירוע"
+
+#: my_hebrew_dates/templates/hebcal/calendar_detail.html
+msgid "6 AM on the day"
+msgstr "06:00 ביום האירוע"
+
+#: my_hebrew_dates/templates/hebcal/calendar_detail.html
+msgid "7 AM on the day"
+msgstr "07:00 ביום האירוע"
+
+#: my_hebrew_dates/templates/hebcal/calendar_detail.html
+msgid "8 AM on the day"
+msgstr "08:00 ביום האירוע"
+
+#: my_hebrew_dates/templates/hebcal/calendar_detail.html
+msgid "9 AM on the day"
+msgstr "09:00 ביום האירוע"
+
+#: my_hebrew_dates/templates/hebcal/calendar_detail.html
+msgid "10 AM on the day"
+msgstr "10:00 ביום האירוע"
+
+#: my_hebrew_dates/templates/hebcal/calendar_detail.html
+msgid "11 AM on the day"
+msgstr "11:00 ביום האירוע"
+
+#: my_hebrew_dates/templates/hebcal/calendar_detail.html
+msgid "Noon on the day"
+msgstr "12:00 בצהריים ביום האירוע"
+
+#: my_hebrew_dates/templates/hebcal/calendar_detail.html
+msgid "To change it later, remove the calendar from your app and add it again."
+msgstr "כדי לשנות זאת בהמשך, הסירו את לוח השנה מהאפליקציה שלכם והוסיפו אותו מחדש."
+
+#: my_hebrew_dates/templates/hebcal/calendar_detail.html
+msgid "Choose your calendar app"
+msgstr "בחירת אפליקציית לוח השנה"
+
+#: my_hebrew_dates/templates/hebcal/calendar_detail.html
+msgid "Share with your family"
+msgstr "שיתוף עם המשפחה"
+
+#: my_hebrew_dates/templates/hebcal/calendar_detail.html
+msgid ""
+"Send them the link to this page so they can add the calendar too. They can "
+"see the dates but can’t change them."
+msgstr "שלחו להם את הקישור לדף זה כדי שיוכלו להוסיף גם הם את לוח השנה. הם יוכלו לראות את התאריכים אך לא לשנותם."
+
+#: my_hebrew_dates/templates/hebcal/calendar_detail.html
+msgid "Share this page"
+msgstr "שיתוף דף זה"
+
+#: my_hebrew_dates/templates/hebcal/calendar_detail.html
+msgid "Copy link to this page"
+msgstr "העתקת הקישור לדף זה"
+
+#: my_hebrew_dates/templates/hebcal/calendar_detail.html
+msgid "Preview"
+msgstr "תצוגה מקדימה"
+
+#: my_hebrew_dates/templates/hebcal/calendar_detail.html
+msgid "Loading dates…"
+msgstr "טוען תאריכים…"
+
+#: my_hebrew_dates/templates/hebcal/calendar_detail.html
+msgid "Next 12 months"
+msgstr "12 החודשים הקרובים"
+
+#: my_hebrew_dates/templates/hebcal/calendar_detail.html
+msgid "Upcoming"
+msgstr "קרובים"
+
+#: my_hebrew_dates/templates/hebcal/calendar_detail.html
+msgctxt "calendar view"
+msgid "Month"
+msgstr "חודש"
+
+#: my_hebrew_dates/templates/hebcal/calendar_detail.html
+msgid "No dates in this period"
+msgstr "אין תאריכים בתקופה זו"
+
+#: my_hebrew_dates/templates/hebcal/calendar_edit.html
+#, python-format
+msgid "Dates in %(name)s"
+msgstr "תאריכים בלוח %(name)s"
+
+#: my_hebrew_dates/templates/hebcal/calendar_edit.html
+#: my_hebrew_dates/templates/hebcal/hebrew_date_form.html
+msgid "Add a date"
+msgstr "הוספת תאריך"
+
+#: my_hebrew_dates/templates/hebcal/calendar_edit.html
+msgid "Search by name"
+msgstr "חיפוש לפי שם"
+
+#: my_hebrew_dates/templates/hebcal/calendar_edit.html
+msgctxt "date format"
+msgid "D, M j, Y"
+msgstr "l, j בF Y"
+
+#: my_hebrew_dates/templates/hebcal/calendar_edit.html
+#, python-format
+msgid "Next: %(date)s"
+msgstr "המועד הבא: %(date)s"
+
+#: my_hebrew_dates/templates/hebcal/calendar_edit.html
+msgid "Edit"
+msgstr "עריכה"
+
+#: my_hebrew_dates/templates/hebcal/calendar_edit.html
+#, python-format
+msgid "Remove %(name)s? It will disappear from everyone's calendar."
+msgstr "להסיר את %(name)s? התאריך ייעלם מלוח השנה של כולם."
+
+#: my_hebrew_dates/templates/hebcal/calendar_edit.html
+msgid "Remove"
+msgstr "הסרה"
+
+#: my_hebrew_dates/templates/hebcal/calendar_edit.html
+#, python-format
+msgid "No dates match “%(query)s”."
+msgstr "לא נמצאו תאריכים התואמים לחיפוש ״%(query)s״."
+
+#: my_hebrew_dates/templates/hebcal/calendar_edit.html
+msgid "No dates yet. Add a birthday, anniversary, or yahrzeit to get started."
+msgstr "אין עדיין תאריכים. הוסיפו יום הולדת, יום נישואין או יארצייט כדי להתחיל."
+
+#: my_hebrew_dates/templates/hebcal/calendar_list.html
+#: my_hebrew_dates/templates/hebcal/calendar_new.html
+msgid "New calendar"
+msgstr "לוח שנה חדש"
+
+#: my_hebrew_dates/templates/hebcal/calendar_list.html
+#, python-format
+msgid "%(count)s date"
+msgid_plural "%(count)s dates"
+msgstr[0] "תאריך אחד"
+msgstr[1] "%(count)s תאריכים"
+msgstr[2] "%(count)s תאריכים"
+
+#: my_hebrew_dates/templates/hebcal/calendar_list.html
+msgid "Add, edit, or remove dates"
+msgstr "הוספה, עריכה או הסרה של תאריכים"
+
+#: my_hebrew_dates/templates/hebcal/calendar_list.html
+msgid "Edit dates"
+msgstr "עריכת תאריכים"
+
+#: my_hebrew_dates/templates/hebcal/calendar_list.html
+msgid "Subscribe from Google, Apple, or Outlook calendar"
+msgstr "מינוי מיומן Google, Apple או Outlook"
+
+#: my_hebrew_dates/templates/hebcal/calendar_list.html
+msgid "Copy a link to send to family, so they can add this calendar too"
+msgstr "העתקת קישור לשליחה למשפחה, כדי שגם הם יוכלו להוסיף לוח שנה זה"
+
+#: my_hebrew_dates/templates/hebcal/calendar_list.html
+msgid "Share"
+msgstr "שיתוף"
+
+#: my_hebrew_dates/templates/hebcal/calendar_list.html
+msgid "Copy share link"
+msgstr "העתקת קישור לשיתוף"
+
+#: my_hebrew_dates/templates/hebcal/calendar_list.html
+msgid "Delete"
+msgstr "מחיקה"
+
+#: my_hebrew_dates/templates/hebcal/calendar_new.html
+msgid "Give it a name your family will recognize, like “Cohen family”."
+msgstr "תנו ללוח שם שהמשפחה תזהה בקלות, למשל ״משפחת כהן״."
+
+#: my_hebrew_dates/templates/hebcal/calendar_new.html
+msgid "Create calendar"
+msgstr "יצירת לוח שנה"
+
+#: my_hebrew_dates/templates/hebcal/hebrew_date_form.html
+#, python-format
+msgid "Edit %(name)s"
+msgstr "עריכת %(name)s"
+
+#: my_hebrew_dates/templates/hebcal/hebrew_date_form.html
+#, python-format
+msgid "Edit <bdi>%(name)s</bdi>"
+msgstr "עריכת <bdi>%(name)s</bdi>"
+
+#: my_hebrew_dates/templates/hebcal/hebrew_date_form.html
+msgid "Hebrew date"
+msgstr "תאריך עברי"
+
+#: my_hebrew_dates/templates/hebcal/hebrew_date_form.html
+msgid "Only know the English date?"
+msgstr "יודעים רק את התאריך הלועזי?"
+
+#: my_hebrew_dates/templates/hebcal/hebrew_date_form.html
+msgid "English date"
+msgstr "תאריך לועזי"
+
+#: my_hebrew_dates/templates/hebcal/hebrew_date_form.html
+msgid "After sunset"
+msgstr "אחרי השקיעה"
+
+#: my_hebrew_dates/templates/hebcal/hebrew_date_form.html
+msgid "Fill in the Hebrew date"
+msgstr "מילוי התאריך העברי"
+
+#: my_hebrew_dates/templates/hebcal/hebrew_date_form.html
+msgid ""
+"The Hebrew day starts at sunset, so a birth in the evening falls on the next "
+"Hebrew date."
+msgstr "היום העברי מתחיל בשקיעת השמש, ולכן לידה בשעות הערב חלה בתאריך העברי שלמחרת."
+
+#: my_hebrew_dates/templates/hebcal/hebrew_date_form.html
+msgid "Save changes"
+msgstr "שמירת שינויים"
+
+#: my_hebrew_dates/templates/hebcal/hebrew_date_form.html
+#: my_hebrew_dates/templates/users/user_form.html
+msgid "Save"
+msgstr "שמירה"
+
+#: my_hebrew_dates/templates/hebcal/hebrew_date_form.html
+msgid "Save and add another"
+msgstr "שמירה והוספת תאריך נוסף"
+
+#: my_hebrew_dates/templates/users/user_detail.html
+#: my_hebrew_dates/templates/users/user_form.html
+msgid "Change my name"
+msgstr "שינוי השם שלי"
+
+#: my_hebrew_dates/templates/users/user_detail.html
+msgid "Email addresses"
+msgstr "כתובות דוא״ל"
+
+#: my_hebrew_dates/templates/users/user_detail.html
+msgid "Two-factor sign-in"
+msgstr "אימות דו-שלבי"
+
+#: my_hebrew_dates/templates/users/user_detail.html
+msgid "Optional extra security, using an authenticator app"
+msgstr "אבטחה נוספת אופציונלית באמצעות אפליקציית אימות"
+
+#: my_hebrew_dates/users/admin.py
+msgid "Personal info"
+msgstr "פרטים אישיים"
+
+#: my_hebrew_dates/users/admin.py
+msgid "Permissions"
+msgstr "הרשאות"
+
+#: my_hebrew_dates/users/admin.py
+msgid "Important dates"
+msgstr "תאריכים חשובים"
+
+#: my_hebrew_dates/users/apps.py
+msgid "Users"
+msgstr "משתמשים"
+
+#: my_hebrew_dates/users/forms.py my_hebrew_dates/users/tests/test_forms.py
+msgid "This username has already been taken."
+msgstr "שם משתמש זה כבר תפוס."
+
+#: my_hebrew_dates/users/models.py
+msgid "Name of User"
+msgstr "שם מלא"
+
+#: my_hebrew_dates/users/tests/test_views.py my_hebrew_dates/users/views.py
+msgid "Information successfully updated"
+msgstr "הפרטים עודכנו בהצלחה"
