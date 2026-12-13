@@ -1,11 +1,14 @@
-# ruff: noqa: S106
+# ruff: noqa: S106, RUF001
 from django.contrib.auth import get_user_model
 from django.test import TestCase
 
+from my_hebrew_dates.hebcal import forms
 from my_hebrew_dates.hebcal.forms import CalendarForm
 from my_hebrew_dates.hebcal.forms import HebrewDateForm
+from my_hebrew_dates.hebcal.forms import month_choices
 from my_hebrew_dates.hebcal.models import Calendar
 from my_hebrew_dates.hebcal.models import HebrewDate
+from my_hebrew_dates.hebcal.models import HebrewMonthEnum
 
 User = get_user_model()
 
@@ -87,3 +90,20 @@ class TestHebrewDateForm(TestCase):
         form = HebrewDateForm(instance=hebrew_date)
         # Check if the delete button is added in the form
         assert hebrew_date.name in form.as_p()
+
+
+def test_month_choices_show_the_english_name_and_the_hebrew_month():
+    choices = dict(month_choices())
+
+    assert choices[HebrewMonthEnum.NISAN] == "Nissan (ניסן)"
+    assert choices[HebrewMonthEnum.ADAR_A] == "Adar 1 (אדר א׳)"
+
+
+def test_a_month_translated_to_its_hebrew_label_shows_once(monkeypatch):
+    hebrew_labels = [label for _, label in HebrewMonthEnum.choices]
+    monkeypatch.setattr(forms, "MONTH_NAMES", hebrew_labels)
+
+    choices = dict(month_choices())
+
+    assert choices[HebrewMonthEnum.NISAN] == "ניסן"
+    assert choices[HebrewMonthEnum.ADAR_A] == "אדר א׳"

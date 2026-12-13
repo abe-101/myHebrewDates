@@ -4,7 +4,7 @@ from typing import cast
 from django.shortcuts import render
 from django.utils import timezone
 
-from my_hebrew_dates.hebcal.forms import ENGLISH_MONTH_NAMES
+from my_hebrew_dates.hebcal.forms import MONTH_NAMES
 from my_hebrew_dates.hebcal.forms import HebrewDateLookupForm
 from my_hebrew_dates.hebcal.hebrew_date import hebrew_date_from_english_input
 from my_hebrew_dates.hebcal.hebrew_date import hebrew_to_english_dict
@@ -38,7 +38,7 @@ def converter_view(request: HttpRequest):
         day = form.cleaned_data["day"]
         month = form.cleaned_data["month"]
         hebrew_date = f"{HebrewDayEnum(day).label} {HebrewMonthEnum(month).label}"
-        english_label = f"{day} {ENGLISH_MONTH_NAMES[month - 1]}"
+        english_label = f"{day} {MONTH_NAMES[month - 1]}"
         today = timezone.localdate()
         upcoming = [
             occurrence

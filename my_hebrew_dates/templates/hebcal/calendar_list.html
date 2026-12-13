@@ -1,13 +1,15 @@
 {% extends "base.html" %}
 
+{% load i18n %}
+
 {% block title %}
-  My calendars
+  {% translate "My calendars" %}
 {% endblock title %}
 {% block content %}
   <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
-    <h1 class="h3 fw-semibold mb-0">My calendars</h1>
+    <h1 class="h3 fw-semibold mb-0">{% translate "My calendars" %}</h1>
     <a href="{% url 'hebcal:calendar_new' %}" class="btn btn-primary">
-      <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>New calendar
+      <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>{% translate "New calendar" %}
     </a>
   </div>
   <ul class="list-group">
@@ -20,7 +22,7 @@
             </h2>
             <p class="small text-body-secondary mb-0">
               {% with count=calendar.calendarOf.count %}
-                {{ count }} date{{ count|pluralize }}
+                {% blocktranslate count count=count %}{{ count }} date{% plural %}{{ count }} dates{% endblocktranslate %}
               {% endwith %}
               · <bdi>{{ calendar.timezone }}</bdi>
             </p>
@@ -28,20 +30,21 @@
           <div class="d-flex flex-wrap gap-2">
             <a href="{% url 'hebcal:calendar_edit' calendar.uuid %}"
                class="btn btn-outline-primary btn-sm"
-               title="Add, edit, or remove dates">Edit dates</a>
+               title="{% translate "Add, edit, or remove dates" %}">{% translate "Edit dates" %}</a>
             <a href="{% url 'hebcal:calendar_detail' calendar.uuid %}"
                class="btn btn-outline-primary btn-sm"
-               title="Subscribe from Google, Apple, or Outlook calendar">Add to your calendar</a>
+               title="{% translate "Subscribe from Google, Apple, or Outlook calendar" %}">{% translate "Add to your calendar" %}</a>
             <button type="button"
                     class="btn btn-outline-secondary btn-sm"
-                    title="Copy a link to send to family, so they can add this calendar too"
+                    title="{% translate "Copy a link to send to family, so they can add this calendar too" %}"
                     data-copy="https://{{ domain_name|lower }}{% url 'hebcal:calendar_detail' calendar.uuid %}"
-                    data-share-label="Share"
+                    data-share-label="{% translate "Share" %}"
                     data-share-title="{{ calendar.name }}">
-              <i class="bi bi-link-45deg me-1" aria-hidden="true"></i><span class="copy-label">Copy share link</span>
+              <i class="bi bi-link-45deg me-1"
+                 aria-hidden="true"></i><span class="copy-label">{% translate "Copy share link" %}</span>
             </button>
             <a href="{% url 'hebcal:calendar_delete' calendar.uuid %}"
-               class="btn btn-link btn-sm link-danger">Delete</a>
+               class="btn btn-link btn-sm link-danger">{% translate "Delete" %}</a>
           </div>
         </div>
       </li>

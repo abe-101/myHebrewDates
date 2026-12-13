@@ -1,23 +1,27 @@
 {% extends "base.html" %}
 
+{% load i18n %}
+
 {% block title %}
-  Delete {{ calendar.name }}
+  {% blocktranslate with name=calendar.name %}Delete {{ name }}{% endblocktranslate %}
 {% endblock title %}
 {% block content %}
   <div class="row">
     <div class="col-md-8 col-lg-6">
-      <h1 class="h3 fw-semibold mb-3">Delete “<bdi>{{ calendar.name }}</bdi>”?</h1>
+      <h1 class="h3 fw-semibold mb-3">
+        {% blocktranslate with name=calendar.name %}Delete “<bdi>{{ name }}</bdi>”?{% endblocktranslate %}
+      </h1>
       <p>
         {% with count=calendar.calendarOf.count %}
-          This removes the calendar and its {{ count }} date{{ count|pluralize }}.
+          {% blocktranslate count count=count %}This removes the calendar and its {{ count }} date.{% plural %}This removes the calendar and its {{ count }} dates.{% endblocktranslate %}
         {% endwith %}
-        Anyone subscribed will stop getting updates. You can’t undo this.
+        {% translate "Anyone subscribed will stop getting updates. You can’t undo this." %}
       </p>
       <form action="" method="post" class="d-flex gap-2">
         {% csrf_token %}
-        <button class="btn btn-danger" type="submit">Delete calendar</button>
+        <button class="btn btn-danger" type="submit">{% translate "Delete calendar" %}</button>
         <a href="{% url 'hebcal:calendar_list' %}"
-           class="btn btn-outline-secondary">Cancel</a>
+           class="btn btn-outline-secondary">{% translate "Cancel" %}</a>
       </form>
     </div>
   </div>
