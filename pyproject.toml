@@ -30,7 +30,7 @@ dependencies = [
     "django-htmx-messages==0.1.1",
     "gunicorn==27.0.1",
     "psycopg2-binary==2.9.13",
-    "sentry-sdk==2.75.0",
+    "sentry-sdk==3.1.0",
     "django-storages[s3]==1.14.6",
     "django-anymail[mailjet]==15.3",
     "posthog==8.16.1",
