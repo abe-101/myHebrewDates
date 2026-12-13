@@ -38,6 +38,9 @@
         </li>
       </ul>
       <div class="d-flex flex-wrap align-items-center gap-2 py-2 py-lg-0">
+        {% if LANGUAGES|length > 1 and not request.english_only %}
+          {% include "_language_switcher.html" %}
+        {% endif %}
         <div class="dropdown">
           <button class="btn btn-link nav-link px-2 theme-toggle"
                   id="bd-theme"

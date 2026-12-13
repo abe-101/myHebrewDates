@@ -192,6 +192,7 @@ class TestSubscriptionEndpoints:
 
         assert google.content == apple.content
 
+    @pytest.mark.usefixtures("hebrew")
     def test_body_is_the_same_in_every_language(self, client, calendar, settings):
         """
         Cloudflare caches the feed by URL alone, so a body or header that
@@ -208,6 +209,7 @@ class TestSubscriptionEndpoints:
         assert by_header["Content-Language"] == settings.LANGUAGE_CODE
         assert by_cookie["Content-Language"] == settings.LANGUAGE_CODE
 
+    @pytest.mark.usefixtures("hebrew")
     def test_feed_is_built_in_the_default_language(
         self,
         client,

@@ -2,7 +2,8 @@
 
 The site is in English. Hebrew is set up so a translator only has to add one file:
 `locale/he/LC_MESSAGES/django.po`. The build turns it into the `.mo` file the site reads, so `.mo` files are never
-committed.
+committed. Until that file exists, the site offers no Hebrew at all. Once it is compiled, Hebrew and the language
+switcher appear on every page that is translated, so commit the file when the pages read well in Hebrew.
 
 You need GNU gettext (`msgfmt`). On Fedora: `sudo dnf install gettext`. On Debian or Ubuntu: `sudo apt install gettext`.
 
