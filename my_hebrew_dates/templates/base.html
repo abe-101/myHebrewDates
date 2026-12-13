@@ -11,7 +11,7 @@
     <meta http-equiv="x-ua-compatible" content="ie=edge" />
     <title>
       {% block title %}
-        My Hebrew Dates: Hebrew birthdays and yahrzeits in your calendar
+        {% translate "My Hebrew Dates: Hebrew birthdays and yahrzeits in your calendar" %}
       {% endblock title %}
     </title>
     <meta property="og:image"
@@ -103,7 +103,11 @@
       {% htmx_modal_script %}
     {% endblock javascript %}
   </head>
+  {% translate "Copied" as copied_label %}
+  {% translate "Copy failed" as copy_failed_label %}
   <body hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+        data-copied-label="{{ copied_label }}"
+        data-copy-failed-label="{{ copy_failed_label }}"
         class="{% block bodyclass %}d-flex flex-column min-vh-100{% endblock bodyclass %}">
     {% include "_navbar.html" %}
     <main class="flex-grow-1">

@@ -31,10 +31,10 @@ document.addEventListener('click', function (e) {
   let finished = false;
   navigator.clipboard.writeText(button.dataset.copy).then(
     function () {
-      if (!finished) label.textContent = 'Copied';
+      if (!finished) label.textContent = document.body.dataset.copiedLabel;
     },
     function () {
-      if (!finished) label.textContent = 'Copy failed';
+      if (!finished) label.textContent = document.body.dataset.copyFailedLabel;
     },
   );
   // The clipboard can stall, so the button resets on a timer, not on the promise.

@@ -13,7 +13,7 @@
             data-bs-target="#navbarContent"
             aria-controls="navbarContent"
             aria-expanded="false"
-            aria-label="Toggle navigation">
+            aria-label="{% translate "Toggle navigation" %}">
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" id="navbarContent">
@@ -48,10 +48,10 @@
                   aria-expanded="false"
                   data-bs-toggle="dropdown"
                   data-bs-display="static"
-                  aria-label="Toggle theme (light)"
-                  title="Light or dark theme">
+                  aria-label="{% translate "Toggle theme" %}"
+                  title="{% translate "Light or dark theme" %}">
             <i class="bi theme-icon-active bi-sun-fill"></i>
-            <span class="visually-hidden" id="bd-theme-text">Toggle theme</span>
+            <span class="visually-hidden" id="bd-theme-text">{% translate "Toggle theme" %}</span>
           </button>
           <ul class="dropdown-menu dropdown-menu-lg-end shadow"
               aria-labelledby="bd-theme-text">
@@ -61,7 +61,7 @@
                       data-bs-theme-value="light"
                       aria-pressed="false">
                 <i class="bi opacity-50 bi-sun-fill"></i>
-                Light
+                {% translate "Light" context "theme" %}
                 <i class="bi ms-auto d-none bi-check2"></i>
               </button>
             </li>
@@ -71,7 +71,7 @@
                       data-bs-theme-value="dark"
                       aria-pressed="false">
                 <i class="bi opacity-50 bi-moon-stars-fill"></i>
-                Dark
+                {% translate "Dark" context "theme" %}
                 <i class="bi ms-auto d-none bi-check2"></i>
               </button>
             </li>
@@ -81,7 +81,7 @@
                       data-bs-theme-value="auto"
                       aria-pressed="false">
                 <i class="bi opacity-50 bi-circle-half"></i>
-                Auto
+                {% translate "Auto" context "theme" %}
                 <i class="bi ms-auto d-none bi-check2"></i>
               </button>
             </li>

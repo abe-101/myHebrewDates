@@ -39,7 +39,7 @@
     btnToActive.classList.add('active');
     btnToActive.setAttribute('aria-pressed', 'true');
     const themeSwitcherText = document.querySelector('#bd-theme-text');
-    const themeSwitcherLabel = `${themeSwitcherText.textContent} (${theme})`;
+    const themeSwitcherLabel = `${themeSwitcherText.textContent} (${btnToActive.textContent.trim()})`;
     themeSwitcher.setAttribute('aria-label', themeSwitcherLabel);
     if (focus) {
       themeSwitcher.focus();

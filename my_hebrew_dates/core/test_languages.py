@@ -108,3 +108,10 @@ class TestWithHebrew:
         assert html_tag(content)["lang"] == "en"
         assert html_tag(content)["dir"] == "ltr"
         assert "bootstrap.rtl" not in content
+
+
+def test_copy_buttons_get_their_labels_from_the_page(client, db):
+    content = client.get(reverse("account_login")).content.decode()
+
+    assert 'data-copied-label="Copied"' in content
+    assert 'data-copy-failed-label="Copy failed"' in content
