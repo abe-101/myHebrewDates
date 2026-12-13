@@ -11,7 +11,7 @@ def main(ctx=None):
     redis_db = database(
         "Redis",
         "redis",
-        image="railwayapp/redis:7.2.5",
+        image="ghcr.io/railwayapp-templates/redis-ha/redis-sentinel:7.2",
         region="us-west2",
     )
     redis_db = redis_db.with_fields(
