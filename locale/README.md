@@ -66,7 +66,7 @@ without these brackets is not marked for translation.
    ```bash
    cd locale/he/LC_MESSAGES
    cp django.po django.po.bak
-   msgen django.po.bak | msgfilter -o django.po sed -e 's/^/⟦/' -e 's/$/⟧/'
+   msgen django.po.bak | msgfilter --keep-header -o django.po sed -e 's/^/⟦/' -e 's/$/⟧/'
    ```
 
 2. Compile it and look at the site, as in steps 3 and 4 of "Translate".
