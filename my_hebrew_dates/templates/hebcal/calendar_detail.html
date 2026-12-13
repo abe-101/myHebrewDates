@@ -49,6 +49,12 @@
           src="https://cdn.jsdelivr.net/npm/@fullcalendar/icalendar@7.1.5/global.min.js"
           integrity="sha384-4kWy/Co+rc9D35J3BJxu5kkzX9d7wLWl3IN7Do3HTcUasz0AiUIPmCLTu8KUMM83"
           crossorigin="anonymous"></script>
+  {% if LANGUAGE_CODE == "he" %}
+    <script defer
+            src="https://cdn.jsdelivr.net/npm/fullcalendar@7.1.5/locales/he/global.min.js"
+            integrity="sha384-NGDIOjDteLIxObr6swWTJCn55czE/CLDMKog8VP5KU0N0/gY/60doXFYICECkuC3"
+            crossorigin="anonymous"></script>
+  {% endif %}
 {% endblock javascript %}
 {% block content %}
   {% include "hebcal/_calendar_header.html" with active_tab="subscribe" %}
@@ -161,6 +167,7 @@
         end: 'listUpcoming,dayGridMonth',
       };
       var calendar = new FullCalendar.Calendar(document.getElementById('calendar'), {
+        locale: document.documentElement.lang,
         initialView: 'listUpcoming',
         views: {
           listUpcoming: {
@@ -206,7 +213,7 @@
           info.jsEvent.preventDefault();
           var event = info.event;
           document.getElementById('eventModalLabel').textContent = event.title;
-          document.getElementById('eventTime').textContent = event.start.toLocaleDateString(undefined, {
+          document.getElementById('eventTime').textContent = event.start.toLocaleDateString(document.documentElement.lang, {
             weekday: 'long',
             year: 'numeric',
             month: 'long',

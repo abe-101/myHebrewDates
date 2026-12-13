@@ -13,7 +13,7 @@
 
 span.asteriskField {
   color: red;
-  margin-left: 0.25em; /* This adds a space before the asterisk */
+  margin-inline-start: 0.25em; /* This adds a space before the asterisk */
 }
 
 .smooth {

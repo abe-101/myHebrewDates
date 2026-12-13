@@ -1,3 +1,4 @@
+import re
 from http import HTTPStatus
 
 import pytest
@@ -17,6 +18,12 @@ MARKETING_PAGES = [
     "guide_yahrzeit",
     "about",
 ]
+
+
+def html_tag(content: str) -> dict[str, str]:
+    start = content.index("<html")
+    tag = content[start : content.index(">", start)]
+    return dict(re.findall(r'([\w-]+)="([^"]*)"', tag))
 
 
 def test_hebrew_is_offered_only_with_a_compiled_catalog():
@@ -40,7 +47,7 @@ class TestWithHebrew:
         )
 
         assert response["Content-Language"] == "he"
-        assert '<html lang="he"' in response.content.decode()
+        assert html_tag(response.content.decode())["lang"] == "he"
 
     def test_portal_follows_the_language_cookie(self, client, user):
         client.force_login(user)
@@ -56,10 +63,12 @@ class TestWithHebrew:
 
         response = client.get(reverse(name))
 
+        content = response.content.decode()
         assert response.status_code == HTTPStatus.OK
         assert response["Content-Language"] == "en"
-        assert '<html lang="en"' in response.content.decode()
-        assert 'name="language"' not in response.content.decode()
+        assert html_tag(content)["lang"] == "en"
+        assert html_tag(content)["dir"] == "ltr"
+        assert 'name="language"' not in content
 
     def test_switcher_offers_hebrew_on_portal_pages(self, client, db):
         response = client.get(reverse("account_login"))
@@ -80,3 +89,22 @@ class TestWithHebrew:
         assert response.status_code == HTTPStatus.FOUND
         assert response["Location"] == page
         assert client.cookies[settings.LANGUAGE_COOKIE_NAME].value == "he"
+
+    def test_hebrew_pages_are_right_to_left(self, client, db):
+        response = client.get(
+            reverse("account_login"),
+            headers={"accept-language": "he"},
+        )
+
+        content = response.content.decode()
+        assert html_tag(content)["lang"] == "he"
+        assert html_tag(content)["dir"] == "rtl"
+        assert "bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" in content
+
+    def test_english_pages_are_left_to_right(self, client, db):
+        response = client.get(reverse("account_login"))
+
+        content = response.content.decode()
+        assert html_tag(content)["lang"] == "en"
+        assert html_tag(content)["dir"] == "ltr"
+        assert "bootstrap.rtl" not in content
