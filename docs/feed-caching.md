@@ -46,6 +46,9 @@ Nothing on our side makes Google show a change immediately.
 
 - **The same feed for every app.** The feed once used a different time zone for Google, based on the User-Agent.
   That broke the rule above. Every event is all-day with a date only, so the time zone never moved an event.
+- **English for every request.** The view builds the feed with the default language active and sends that language
+  in `Content-Language`. Without this, a browser or app that asks for Hebrew would decide the body and headers that all
+  subscribers receive.
 - **No Django cache.** A Django cache kept an old copy for an hour, and nothing could delete it after a change. That
   copy also stopped the Referer exception from working.
 - **An ETag on every feed.** The body changes only when the calendar's data changes, so the view sends an `ETag` and

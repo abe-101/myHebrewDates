@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING
 from typing import cast
 
 import posthog
+from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.messages.views import SuccessMessageMixin
@@ -15,6 +16,7 @@ from django.shortcuts import redirect
 from django.shortcuts import render
 from django.urls import reverse_lazy
 from django.utils import timezone
+from django.utils import translation
 from django.utils.http import content_disposition_header
 from django.views.decorators.cache import cache_control
 from django.views.decorators.http import conditional_page
@@ -310,18 +312,21 @@ def calendar_file(request, uuid: UUID):
         disable_geoip=True,
     )
 
-    if experimental:
-        calendar_str = generate_ical_experimental(
-            model_calendar=calendar,
-            alarm_trigger=alarm_trigger,
-        )
-    else:
-        calendar_str = generate_ical(
-            model_calendar=calendar,
-            alarm_trigger=alarm_trigger,
-        )
+    with translation.override(settings.LANGUAGE_CODE):
+        if experimental:
+            calendar_str = generate_ical_experimental(
+                model_calendar=calendar,
+                alarm_trigger=alarm_trigger,
+            )
+        else:
+            calendar_str = generate_ical(
+                model_calendar=calendar,
+                alarm_trigger=alarm_trigger,
+            )
 
     response = HttpResponse(calendar_str, content_type="text/calendar")
+    # LocaleMiddleware only sets this when the view has not.
+    response.headers["Content-Language"] = settings.LANGUAGE_CODE
     response["Content-Disposition"] = content_disposition_header(
         as_attachment=True,
         filename=f"{calendar.name}.ics",
