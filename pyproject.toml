@@ -55,7 +55,7 @@ dev = [
     "sphinx-autobuild==2025.8.25",
     "ruff==0.17.7",
     "coverage==7.18.0",
-    "djlint==1.46.4",
+    "djlint==1.54.8",
     "pre-commit==4.7.0",
     "factory-boy==3.3.3",
     "django-debug-toolbar==9.0.0",
@@ -112,8 +112,8 @@ close_void_tags = true
 format_css = true
 format_js = true
 # TODO: remove T002 when fixed https://github.com/djlint/djLint/issues/687
-ignore = "H006,H030,H031,T002"
-include = "H017,H035"
+ignore = "H006,H030,T002"
+include = "H017"
 indent = 2
 max_line_length = 119
 profile = "django"
