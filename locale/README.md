@@ -16,16 +16,24 @@ Do not change other files. If an English text is wrong or is not marked for tran
 
 ## Before you start
 
-1. Do the first-time setup in `AGENTS.md`.
+1. Do the first-time setup in `AGENTS.md`. Postgres and Redis must be running.
 2. Install GNU gettext. The commands below use its `msgfmt` program.
    - Fedora: `sudo dnf install gettext`
    - Debian or Ubuntu: `sudo apt install gettext`
 3. Run all commands in this guide from the root folder of the project.
-4. Make a user, so that you can sign in to the portal:
+4. Make a user, so that you can sign in to the portal. This command also marks the email address as verified, so the
+   site does not send an email:
 
    ```bash
-   uv run python manage.py createsuperuser
+   uv run python manage.py shell -c "
+   from allauth.account.models import EmailAddress
+   from django.contrib.auth import get_user_model
+   user = get_user_model().objects.create_superuser('translator', 'translator@example.com', 'translate-me-123')
+   EmailAddress.objects.create(user=user, email=user.email, verified=True, primary=True)
+   "
    ```
+
+   The username is `translator` and the password is `translate-me-123`. Use them only on your computer.
 
 5. Start the site with `uv run python manage.py runserver`. Sign in, make a calendar, and add some dates. Then you
    can see all pages of the portal.
@@ -38,11 +46,18 @@ Do not change other files. If an English text is wrong or is not marked for tran
    uv run python manage.py makemessages -l he --ignore=.venv --ignore=staticfiles --add-location file --no-obsolete
    ```
 
-   Run this command again each time the English text changes. The command keeps your translations.
+   Run this command again each time the English text changes. The command keeps your translations. If an English
+   text changes, the command can mark the entry `#, fuzzy`. The site does not use a fuzzy entry. Correct each fuzzy
+   entry, then remove its `fuzzy` flag. Do not remove the flag from the first entry (the header), if it has one.
+
+   Entries from `my_hebrew_dates/users/admin.py` are for the admin pages. You do not have to translate them.
 
 2. In the translation file, write the Hebrew text in each `msgstr`. Obey these rules:
    - Keep each placeholder, such as `%(name)s`, exactly as it is. You can move a placeholder to a different position
      in the sentence.
+   - Do not use the ASCII quote `"` in a translation. For Hebrew acronyms, such as דו״ח, use the gershayim `״`. The
+     site puts many texts inside HTML attributes, where `"` breaks the page. A test fails if a translation has `"`.
+   - Keep tags such as `<bdi>` where the English text has them. Do not add other tags.
    - An entry with `msgctxt "date format"` is a Django date format, such as `l, j בF Y`. The letters are codes for
      parts of the date. Look up the codes under the `date` filter in the Django documentation.
    - An entry with `msgctxt "Hebrew month"` must be the Hebrew month name exactly as the site shows it, such as
@@ -88,10 +103,11 @@ without these brackets is not marked for translation.
 2. Compile it and look at the site, as in steps 3 and 4 of "Translate". A text with a number of 3 or more, such as
    "4 dates", shows without brackets. This is correct, because the copy has only two of the three Hebrew forms.
 
-3. Put your real translation file back:
+3. Put your real translation file back, and compile it again:
 
    ```bash
    mv django.po.bak locale/he/LC_MESSAGES/django.po
+   uv run python manage.py compilemessages --ignore=.venv
    ```
 
 ## Text that stays in English
