@@ -1,8 +1,12 @@
 {% extends "base.html" %}
 
+{% load i18n %}
+
 {% block title %}
-  Page not found
+  {% translate "Page not found" %}
 {% endblock title %}
 {% block content %}
-  {% include "_error_page.html" with title="Page not found" message=exception|default:"This is not the page you were looking for." %}
+  {% translate "Page not found" as title %}
+  {% translate "This is not the page you were looking for." as default_message %}
+  {% include "_error_page.html" with title=title message=exception|default:default_message %}
 {% endblock content %}

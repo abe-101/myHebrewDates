@@ -1,8 +1,12 @@
 {% extends "base.html" %}
 
+{% load i18n %}
+
 {% block title %}
-  Forbidden (403)
+  {% translate "Forbidden (403)" %}
 {% endblock title %}
 {% block content %}
-  {% include "_error_page.html" with title="Forbidden (403)" message=exception|default:"You're not allowed to access this page." %}
+  {% translate "Forbidden (403)" as title %}
+  {% translate "You're not allowed to access this page." as default_message %}
+  {% include "_error_page.html" with title=title message=exception|default:default_message %}
 {% endblock content %}
