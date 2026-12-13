@@ -93,6 +93,7 @@ def today_view(request: HttpRequest):
         "hebrew": hebrew,
         "tonight": hebrew + 1,
         "parsha": parshios.getparsha_string(hebrew),
+        "parsha_israel": parshios.getparsha_string(hebrew, israel=True),
         "week": week,
         "holidays": holidays[:6],
     }

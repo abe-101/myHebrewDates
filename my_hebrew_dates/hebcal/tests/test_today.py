@@ -14,6 +14,7 @@ def test_today_shows_tonights_date_and_parsha(client, db):
 
     assert "17 Sivan 5786" in content
     assert "Beha&#x27;aloscha" in content
+    assert "In Israel: Shelach" in content
 
 
 def test_today_lists_upcoming_holidays_once_each(client, db):

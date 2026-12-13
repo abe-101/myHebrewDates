@@ -38,6 +38,9 @@
                 <hr />
                 <p class="small text-body-secondary text-uppercase fw-semibold mb-1">This week's parsha</p>
                 <p class="h5 mb-0">{{ parsha }}</p>
+                {% if parsha_israel != parsha %}
+                  <p class="small text-body-secondary mb-0 mt-1">In Israel: {{ parsha_israel|default:"none this week" }}</p>
+                {% endif %}
               {% endif %}
             </div>
           </div>
@@ -63,7 +66,7 @@
         "name": "When does the Hebrew date change?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "A Hebrew day starts at sunset and runs until the next sunset. So the evening of an English date already belongs to the next Hebrew date."
+          "text": "On the Hebrew calendar, a new date begins in the evening, at sunset, not at midnight. So the evening of an English date already has the next Hebrew date."
         }
       }, {
         "@type": "Question",
@@ -103,7 +106,7 @@
           </li>
         {% endfor %}
       </ul>
-      <p class="small text-body-secondary mt-2">Holidays begin at sunset the evening before the date shown.</p>
+      <p class="small text-body-secondary mt-2">Holiday dates follow the calendar used outside Israel.</p>
     </div>
   </div>
   <div class="row mt-5">
@@ -116,8 +119,8 @@
       </p>
       <h2 class="h5">When does the Hebrew date change?</h2>
       <p>
-        A Hebrew day starts at sunset and runs until the next sunset. So the evening of an English date
-        already belongs to the next Hebrew date. A baby born on a Tuesday night has the Hebrew birthday of Wednesday.
+        On the Hebrew calendar, a new date begins in the evening, at sunset, not at midnight. So the evening
+        of an English date already has the next Hebrew date.
       </p>
       <h2 class="h5">What Hebrew year is it?</h2>
       <p>
