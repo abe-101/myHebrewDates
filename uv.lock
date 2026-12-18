@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = "==3.14.*"
 
 [[package]]
@@ -1597,7 +1597,7 @@ requires-dist = [
     { name = "hiredis", specifier = "==3.5.0" },
     { name = "icalendar", specifier = "==7.3.3" },
     { name = "pillow", specifier = "==13.0.0" },
-    { name = "posthog", specifier = "==8.16.1" },
+    { name = "posthog", specifier = "==8.17.4" },
     { name = "psycopg2-binary", specifier = "==2.9.13" },
     { name = "pyluach", specifier = "==2.3.0" },
     { name = "python-json-logger", specifier = "==4.2.0" },
@@ -1780,7 +1780,7 @@ wheels = [
 
 [[package]]
 name = "posthog"
-version = "8.16.1"
+version = "8.17.4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "distro" },
@@ -1788,9 +1788,9 @@ dependencies = [
     { name = "typing-extensions" },
     { name = "urllib3" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/04/db/b2d99ce18be032352df2864f9a1524aeb199b6cab6b7dc39b7abf85be0ac/posthog-8.16.1.tar.gz", hash = "sha256:fb5123808ecfe8063f9dc2df85d2a8d747f02264862a1555acf298057ef4c105", size = 597428, upload-time = "2026-12-11T06:40:52.583Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/d5/a0/1f233e8156ccec476e81007b7fcc5d4a6bd4b53d28c90e564a259334bd67/posthog-8.17.4.tar.gz", hash = "sha256:6ef2c416b1ba7ac5691a0d02269a0b98b1f7a58b5621127fdc8bf60f9d65be37", size = 601059, upload-time = "2026-12-15T08:30:05.953Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/38/61/6e971b0c8a0ef74c25311f05247dd8528e4b86f087143671b3c5a662073f/posthog-8.16.1-py3-none-any.whl", hash = "sha256:1c7baaccc0e58e76d184429c8979d15962c87444031e882895ce0440a449fbb3", size = 679844, upload-time = "2026-12-11T06:40:50.182Z" },
+    { url = "https://files.pythonhosted.org/packages/8b/fd/021e833022b3557297331be823f134da34300ae3fdce9c86a8d860642dd0/posthog-8.17.4-py3-none-any.whl", hash = "sha256:13ae939404c57cb42fa394f81df17cb36817246ec5a85fb3605975903074f28c", size = 683972, upload-time = "2026-12-15T08:30:03.833Z" },
 ]
 
 [[package]]
