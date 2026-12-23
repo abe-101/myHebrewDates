@@ -19,6 +19,9 @@ CHARJ_URL = "https://charj.cc"
 MYHEBREWDATES_DOMAIN = "@myhebrewdates.com"
 # The feed view caches for an hour, so asking clients to come back sooner is pointless
 FEED_REFRESH_INTERVAL = timedelta(hours=6)
+SATURDAY = 5
+# Counted from midnight at the start of Saturday
+FRIDAY_9_AM = timedelta(hours=-15)
 
 
 def new_feed_calendar(model_calendar: ModelCalendar) -> Calendar:
@@ -126,6 +129,18 @@ def generate_ical(
                 trigger=alarm_trigger,
             )
             event.add_component(alarm)
+
+            # Many subscribers do not use a phone on Shabbat
+            if eng_date.weekday() == SATURDAY:
+                friday_alarm = Alarm.new_display(
+                    description=(
+                        f"{hebrew_date.name}'s "
+                        f"{hebrew_date.get_event_type_display()} "
+                        "is tomorrow, on Shabbat!"
+                    ),
+                    trigger=FRIDAY_9_AM,
+                )
+                event.add_component(friday_alarm)
 
             events.append(event)
 
