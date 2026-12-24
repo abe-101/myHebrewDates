@@ -242,6 +242,10 @@ msgstr "אודות"
 msgid "Email us"
 msgstr "שלחו לנו דוא״ל"
 
+#: my_hebrew_dates/templates/_footer.html
+msgid "CalFerry: sync iCal links to Google Calendar"
+msgstr "CalFerry: סנכרון קישורי iCal ל-Google Calendar"
+
 #: my_hebrew_dates/templates/_navbar.html
 msgid "Toggle navigation"
 msgstr "הצגת או הסתרת תפריט הניווט"
