@@ -59,6 +59,21 @@
       {{ link_start }}Google’s sync settings{{ link_end }}.
     {% endblocktranslate %}
   </p>
+  <div class="small text-body-secondary mb-3">
+    <p class="mb-2">
+      {% blocktranslate trimmed %}
+        Not showing up in Google Calendar? Let calferry.com put it there for you, even from your phone.
+      {% endblocktranslate %}
+    </p>
+    {% url 'hebcal:calendar_file' calendar.uuid as feed_path %}
+    <a class="btn btn-sm btn-outline-primary"
+       data-ph-capture-attribute-calendar-action="open_in_calferry"
+       href="https://calferry.com/calendars/add/?url=https%3A%2F%2F{{ domain_name|lower|urlencode:"" }}{{ feed_path|urlencode:"" }}%3Falarm%3D{{ alarm_time|urlencode:"" }}"
+       target="_blank"
+       rel="noopener noreferrer">
+      {% translate "Open in CalFerry" %} <i class="bi bi-box-arrow-up-right ms-1" aria-hidden="true"></i>
+    </a>
+  </div>
   <details>
     <summary class="small">{% translate "Using a different app, or want a file instead?" %}</summary>
     <div class="pt-3">

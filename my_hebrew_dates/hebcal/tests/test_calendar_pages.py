@@ -1,3 +1,8 @@
+import re
+from html import unescape
+from urllib.parse import parse_qs
+from urllib.parse import urlsplit
+
 from django.contrib.sites.models import Site
 from django.urls import reverse
 
@@ -41,6 +46,30 @@ def test_list_copies_the_page_family_should_open(client, user):
     share_url = reverse("hebcal:calendar_detail", args=[calendar.uuid])
     assert f'data-copy="https://{domain}{share_url}"' in content
     assert 'data-share-title="Family"' in content
+
+
+def test_calferry_opens_with_the_feed_and_the_chosen_reminder(client, user):
+    calendar = Calendar.objects.create(name="Family", owner=user)
+    domain = Site.objects.get_current().domain.lower()
+    feed_url = (
+        f"https://{domain}{reverse('hebcal:calendar_file', args=[calendar.uuid])}"
+    )
+
+    page = client.get(reverse("hebcal:calendar_detail", args=[calendar.uuid]))
+    changed = client.get(
+        reverse("hebcal:update_calendar_links_htmx", args=[calendar.uuid]),
+        {"alarm": "-5"},
+        headers={"hx-request": "true"},
+    )
+
+    for response, alarm in [(page, "9"), (changed, "-5")]:
+        [href] = re.findall(
+            r'href="(https://calferry\.com[^"]*)"',
+            response.content.decode(),
+        )
+        address = urlsplit(unescape(href))
+        assert address.netloc + address.path == "calferry.com/calendars/add/"
+        assert parse_qs(address.query) == {"url": [f"{feed_url}?alarm={alarm}"]}
 
 
 HEBREW_CALENDAR_LOCALE = "fullcalendar@7.1.5/locales/he/global.min.js"
