@@ -68,7 +68,7 @@ def test_calferry_opens_with_the_feed_and_the_chosen_reminder(client, user):
             response.content.decode(),
         )
         address = urlsplit(unescape(href))
-        assert address.netloc + address.path == "calferry.com/calendars/add/"
+        assert address.netloc + address.path == "calferry.com/c/add/"
         assert parse_qs(address.query) == {"url": [f"{feed_url}?alarm={alarm}"]}
 
 
