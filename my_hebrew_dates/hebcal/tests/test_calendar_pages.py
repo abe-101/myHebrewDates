@@ -48,7 +48,7 @@ def test_list_copies_the_page_family_should_open(client, user):
     assert 'data-share-title="Family"' in content
 
 
-def test_calferry_opens_with_the_feed_and_the_chosen_reminder(client, user):
+def test_calferry_opens_with_the_repeating_feed_and_the_chosen_reminder(client, user):
     calendar = Calendar.objects.create(name="Family", owner=user)
     domain = Site.objects.get_current().domain.lower()
     feed_url = (
@@ -69,7 +69,9 @@ def test_calferry_opens_with_the_feed_and_the_chosen_reminder(client, user):
         )
         address = urlsplit(unescape(href))
         assert address.netloc + address.path == "calferry.com/c/add/"
-        assert parse_qs(address.query) == {"url": [f"{feed_url}?alarm={alarm}"]}
+        assert parse_qs(address.query) == {
+            "url": [f"{feed_url}?alarm={alarm}&experimental=1"],
+        }
 
 
 HEBREW_CALENDAR_LOCALE = "fullcalendar@7.1.5/locales/he/global.min.js"
