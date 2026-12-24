@@ -1,3 +1,5 @@
+import re
+
 import pytest
 from django.urls import reverse
 
@@ -25,3 +27,15 @@ def test_guide_has_breadcrumb_markup(client, db, name):
 
     assert '"@type": "BreadcrumbList"' in content
     assert f"https://myhebrewdates.com{reverse(name)}" in content
+
+
+@pytest.mark.parametrize("name", ["home", "guide_google_calendar"])
+def test_slow_google_answer_links_to_calferry(client, db, name):
+    content = client.get(reverse(name)).content.decode()
+
+    links = re.findall(r'<a href="(https://calferry\.com/[^"]*)">', content)
+    assert "https://calferry.com/?utm_source=myhebrewdates" in links
+    assert (
+        "https://calferry.com/guides/google-calendar-ical-not-updating/"
+        "?utm_source=myhebrewdates"
+    ) in links
