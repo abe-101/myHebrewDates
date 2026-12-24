@@ -71,6 +71,7 @@ def test_calferry_opens_with_the_repeating_feed_and_the_chosen_reminder(client, 
         assert address.netloc + address.path == "calferry.com/c/add/"
         assert parse_qs(address.query) == {
             "url": [f"{feed_url}?alarm={alarm}&experimental=1"],
+            "utm_source": ["myhebrewdates"],
         }
 
 
