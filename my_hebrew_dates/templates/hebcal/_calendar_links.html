@@ -68,7 +68,7 @@
     {% url 'hebcal:calendar_file' calendar.uuid as feed_path %}
     <a class="btn btn-sm btn-outline-primary"
        data-ph-capture-attribute-calendar-action="open_in_calferry"
-       href="https://calferry.com/c/add/?url=https%3A%2F%2F{{ domain_name|lower|urlencode:"" }}{{ feed_path|urlencode:"" }}%3Falarm%3D{{ alarm_time|urlencode:"" }}"
+       href="https://calferry.com/c/add/?url=https%3A%2F%2F{{ domain_name|lower|urlencode:"" }}{{ feed_path|urlencode:"" }}%3Falarm%3D{{ alarm_time|urlencode:"" }}%26experimental%3D1"
        target="_blank"
        rel="noopener noreferrer">
       {% translate "Open in CalFerry" %} <i class="bi bi-box-arrow-up-right ms-1" aria-hidden="true"></i>
