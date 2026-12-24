@@ -64,7 +64,7 @@ def test_calferry_opens_with_the_repeating_feed_and_the_chosen_reminder(client, 
 
     for response, alarm in [(page, "9"), (changed, "-5")]:
         [href] = re.findall(
-            r'href="(https://calferry\.com[^"]*)"',
+            r'href="(https://calferry\.com/c/add/[^"]*)"',
             response.content.decode(),
         )
         address = urlsplit(unescape(href))
