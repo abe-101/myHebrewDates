@@ -360,6 +360,16 @@ msgid ""
 msgstr "משתמשים באפליקציית Google Calendar בטלפון? לאחר ההוספה בדפדפן, הפעילו את היומן ב%(link_start)sהגדרות הסנכרון של Google%(link_end)s."
 
 #: my_hebrew_dates/templates/hebcal/_calendar_links.html
+msgid ""
+"Not showing up in Google Calendar? Let calferry.com put it there for you, "
+"even from your phone."
+msgstr "לוח השנה לא מופיע ב-Google Calendar? אפשר להוסיף אותו דרך calferry.com, גם מהטלפון."
+
+#: my_hebrew_dates/templates/hebcal/_calendar_links.html
+msgid "Open in CalFerry"
+msgstr "פתיחה ב-CalFerry"
+
+#: my_hebrew_dates/templates/hebcal/_calendar_links.html
 msgid "Using a different app, or want a file instead?"
 msgstr "משתמשים באפליקציה אחרת, או מעדיפים קובץ?"
 
