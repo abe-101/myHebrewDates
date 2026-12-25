@@ -50,7 +50,9 @@ urlpatterns = [
     path(
         "guides/hebrew-birthday/",
         login_not_required(
-            TemplateView.as_view(template_name="pages/guides/hebrew_birthday.html")
+            english_only(
+                TemplateView.as_view(template_name="pages/guides/hebrew_birthday.html")
+            )
         ),
         name="guide_hebrew_birthday",
     ),
@@ -73,7 +75,9 @@ urlpatterns = [
     path(
         "guides/android-hebrew-birthdays/",
         login_not_required(
-            TemplateView.as_view(template_name="pages/guides/android.html")
+            english_only(
+                TemplateView.as_view(template_name="pages/guides/android.html")
+            )
         ),
         name="guide_android",
     ),
