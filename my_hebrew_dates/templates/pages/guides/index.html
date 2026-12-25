@@ -4,7 +4,7 @@
   Guides: Hebrew Dates in Your Calendar | My Hebrew Dates
 {% endblock title %}
 {% block meta_description %}
-  Step-by-step guides for keeping Hebrew birthdays, anniversaries, and yahrzeits in Google Calendar, iPhone, and Outlook.
+  Step-by-step guides for keeping Hebrew birthdays, anniversaries, and yahrzeits in Google Calendar, iPhone, Android, and Outlook.
 {% endblock meta_description %}
 {% block page_header %}
   {% include "_page_header.html" with eyebrow="Guides" title="Hebrew dates in your calendar, step by step" lead="Short guides for keeping Hebrew birthdays, anniversaries, and yahrzeits on the right day every year." %}
@@ -36,6 +36,18 @@
       </a>
     </div>
     <div class="col">
+      <a href="{% url 'guide_android' %}"
+         class="d-flex gap-3 h-100 p-4 rounded-3 border bg-body text-body text-decoration-none">
+        <span class="step-icon flex-shrink-0 d-inline-flex align-items-center justify-content-center rounded-circle bg-primary-subtle text-primary-emphasis fs-4">
+          <i class="bi bi-android2" aria-hidden="true"></i>
+        </span>
+        <span>
+          <span class="d-block h5 fw-semibold text-primary-emphasis">Android</span>
+          <span class="text-body-secondary">How to add Hebrew birthdays and yahrzeits to your Android calendar</span>
+        </span>
+      </a>
+    </div>
+    <div class="col">
       <a href="{% url 'guide_outlook' %}"
          class="d-flex gap-3 h-100 p-4 rounded-3 border bg-body text-body text-decoration-none">
         <span class="step-icon flex-shrink-0 d-inline-flex align-items-center justify-content-center rounded-circle bg-primary-subtle text-primary-emphasis fs-4">
@@ -48,14 +60,26 @@
       </a>
     </div>
     <div class="col">
+      <a href="{% url 'guide_hebrew_birthday' %}"
+         class="d-flex gap-3 h-100 p-4 rounded-3 border bg-body text-body text-decoration-none">
+        <span class="step-icon flex-shrink-0 d-inline-flex align-items-center justify-content-center rounded-circle bg-primary-subtle text-primary-emphasis fs-4">
+          <i class="bi bi-cake2" aria-hidden="true"></i>
+        </span>
+        <span>
+          <span class="d-block h5 fw-semibold text-primary-emphasis">Hebrew birthdays</span>
+          <span class="text-body-secondary">What is my Hebrew birthday, and when is it this year?</span>
+        </span>
+      </a>
+    </div>
+    <div class="col">
       <a href="{% url 'guide_yahrzeit' %}"
          class="d-flex gap-3 h-100 p-4 rounded-3 border bg-body text-body text-decoration-none">
         <span class="step-icon flex-shrink-0 d-inline-flex align-items-center justify-content-center rounded-circle bg-primary-subtle text-primary-emphasis fs-4">
           <i class="bi bi-fire" aria-hidden="true"></i>
         </span>
         <span>
-          <span class="d-block h5 fw-semibold text-primary-emphasis">Yahrzeit reminders</span>
-          <span class="text-body-secondary">How to get a yahrzeit reminder every year</span>
+          <span class="d-block h5 fw-semibold text-primary-emphasis">Yahrzeit calendar</span>
+          <span class="text-body-secondary">Find the yahrzeit date and get a reminder every year</span>
         </span>
       </a>
     </div>
