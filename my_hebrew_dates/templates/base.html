@@ -170,7 +170,8 @@
     <script>
     posthog.identify('{{ request.user.pk|escapejs }}', {
       name: "{{ request.user.name|escapejs }}",
-      email: "{{ request.user.email|escapejs }}"
+      email: "{{ request.user.email|escapejs }}",
+      date_joined: "{{ request.user.date_joined|date:'c' }}"
     })
 </script>
   {% endif %}

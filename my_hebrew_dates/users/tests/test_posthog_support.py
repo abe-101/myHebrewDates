@@ -1,4 +1,6 @@
 import hmac
+from datetime import UTC
+from datetime import datetime
 
 import pytest
 from django.contrib.auth.models import AnonymousUser
@@ -16,7 +18,10 @@ IDENTITY_SECRET = "test-support-signing-key"  # noqa: S105
 )
 def test_posthog_support_identity(rf, settings, authenticated, configured):
     request = rf.get("/")
-    request.user = User(pk=123, username="tester") if authenticated else AnonymousUser()
+    request.user = AnonymousUser()
+    if authenticated:
+        joined = datetime(2026, 6, 1, 12, tzinfo=UTC)
+        request.user = User(pk=123, username="tester", date_joined=joined)
     settings.POSTHOG_IDENTITY_SECRET = IDENTITY_SECRET if configured else ""
     settings.COMPRESS_ENABLED = False
     settings.COMPRESS_PRECOMPILERS = ()
@@ -37,6 +42,7 @@ def test_posthog_support_identity(rf, settings, authenticated, configured):
     assert IDENTITY_SECRET not in html
     if authenticated:
         assert "posthog.identify('123'" in html
+        assert 'date_joined: "2026-06-01T12:00:00+00:00"' in html
         assert "ph.clearIdentity" not in html
     else:
         assert "ph.clearIdentity?.()" in html
