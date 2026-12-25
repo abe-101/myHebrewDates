@@ -15,10 +15,18 @@ if TYPE_CHECKING:
 
 # Constants
 MYHEBREWDATES_URL = "https://myhebrewdates.com"
-CHARJ_URL = "https://charj.cc"
+EVENT_NOTE = (
+    "Sync any calendar link to Google Calendar → "
+    "https://calferry.com/?utm_source=myhebrewdates"
+)
+# Raise this when the text of every event changes, so calendar apps replace their copies
+EVENT_SEQUENCE = 1
 MYHEBREWDATES_DOMAIN = "@myhebrewdates.com"
 # The feed view caches for an hour, so asking clients to come back sooner is pointless
 FEED_REFRESH_INTERVAL = timedelta(hours=6)
+SATURDAY = 5
+# Counted from midnight at the start of Saturday
+FRIDAY_9_AM = timedelta(hours=-15)
 
 
 def new_feed_calendar(model_calendar: ModelCalendar) -> Calendar:
@@ -85,17 +93,13 @@ def generate_ical(
             )
             event.add("summary", title)
 
-            base_description = (
-                f"{title}\n\n"
-                f"Keep your credit cards active. Prevent closures → {CHARJ_URL}"
-            )
-            event.add("description", base_description)
+            event.add("description", f"{title}\n\n{EVENT_NOTE}")
             event.add("url", calendar_url)
 
             # Critical for Google Calendar: DTSTAMP, LAST-MODIFIED, and SEQUENCE
             event.add("dtstamp", hebrew_date.modified)
             event.add("last-modified", hebrew_date.modified)
-            event.add("sequence", 0)
+            event.add("sequence", EVENT_SEQUENCE)
 
             # Use VALUE=DATE to mark as all-day event (no time component)
             event.add("dtstart", eng_date, parameters={"value": "DATE"})
@@ -126,6 +130,18 @@ def generate_ical(
                 trigger=alarm_trigger,
             )
             event.add_component(alarm)
+
+            # Many subscribers do not use a phone on Shabbat
+            if eng_date.weekday() == SATURDAY:
+                friday_alarm = Alarm.new_display(
+                    description=(
+                        f"{hebrew_date.name}'s "
+                        f"{hebrew_date.get_event_type_display()} "
+                        "is tomorrow, on Shabbat!"
+                    ),
+                    trigger=FRIDAY_9_AM,
+                )
+                event.add_component(friday_alarm)
 
             events.append(event)
 
@@ -172,16 +188,13 @@ def generate_ical_experimental(
             f"{hebrew_date.event_type} {hebrew_date.name}"
         )
         event.add("summary", title)
-        base_description = (
-            f"{title}\n\nKeep your credit cards active. Prevent closures → {CHARJ_URL}"
-        )
-        event.add("description", base_description)
+        event.add("description", f"{title}\n\n{EVENT_NOTE}")
         event.add("url", calendar_url)
 
         # Critical for Google Calendar: DTSTAMP, LAST-MODIFIED, and SEQUENCE
         event.add("dtstamp", hebrew_date.modified)
         event.add("last-modified", hebrew_date.modified)
-        event.add("sequence", 0)
+        event.add("sequence", EVENT_SEQUENCE)
 
         # Use VALUE=DATE to mark as all-day event (no time component)
         event.add("dtstart", eng_date, parameters={"value": "DATE"})

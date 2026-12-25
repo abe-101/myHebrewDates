@@ -1,10 +1,10 @@
 {% extends "base.html" %}
 
 {% block title %}
-  How to Add Hebrew Birthdays and Yahrzeits to Google Calendar | My Hebrew Dates
+  Add a Hebrew Calendar to Google Calendar, with Birthdays | My Hebrew Dates
 {% endblock title %}
 {% block meta_description %}
-  Google Calendar can't repeat an event by the Hebrew date. Here's how to get Hebrew birthdays, anniversaries, and yahrzeits on the right day every year, on the web and on your phone.
+  Google Calendar can show the Hebrew calendar but can't repeat an event by a Jewish date. Here's how to get Hebrew birthdays, anniversaries, and yahrzeits on the right day every year, on the web and on your phone.
 {% endblock meta_description %}
 {% block page_header %}
   {% include "_page_header.html" with breadcrumb="Google Calendar" title="How to add Hebrew birthdays and yahrzeits to Google Calendar" %}
@@ -17,6 +17,13 @@
       </p>
       <p>
         The fix is to subscribe Google Calendar to a calendar that already knows the Hebrew dates. You add each date once, by its Hebrew date, and Google shows it on the right English day every year.
+      </p>
+      <h2 class="h4 fw-semibold mt-5 mb-3">Doesn't Google Calendar have a Hebrew calendar?</h2>
+      <p>
+        It can show one, but only as labels. In Google Calendar on the web, open <strong>Settings</strong>, then <strong>View options</strong>, and set <strong>Alternate calendar</strong> to <strong>Hebrew calendar</strong>. Each day then shows its Hebrew date. You can also add Google's <strong>Jewish holidays</strong> calendar under <strong>Holidays in your country</strong>.
+      </p>
+      <p>
+        Neither one lets you repeat your own events by the Jewish calendar, so birthdays and yahrzeits still need the steps below.
       </p>
       <h2 class="h4 fw-semibold mt-5 mb-3">Steps</h2>
       <ol>
@@ -31,11 +38,15 @@
       </ol>
       <h2 class="h4 fw-semibold mt-5 mb-3">Seeing it in the Google Calendar phone app</h2>
       <p>
-        A calendar you add on the web usually shows up in the app on its own. If it doesn't, open the app's menu, tap <strong>Refresh</strong>, then go to <strong>Settings</strong>, find the calendar under your Google account, and turn on <strong>Sync</strong>.
+        A calendar you add on the web usually shows up in the app on its own. If it doesn't, open the app's menu, tap <strong>Refresh</strong>, then go to <strong>Settings</strong>, find the calendar under your Google account, and turn on <strong>Sync</strong>. The <a href="{% url 'guide_android' %}">Android guide</a> has more detail.
+      </p>
+      <h2 class="h4 fw-semibold mt-5 mb-3">If it still isn't showing up</h2>
+      <p>
+        <a href="https://calferry.com/?utm_source=myhebrewdates">CalFerry</a> can put it there for you, even from your phone. On the calendar's <strong>Add to your calendar</strong> page, choose <strong>Google Calendar + CalFerry</strong>. Your calendar link is already filled in. Look over the dates, then sign up and connect your Google account.
       </p>
       <h2 class="h4 fw-semibold mt-5 mb-3">Why don't my changes show up straight away?</h2>
       <p>
-        Google Calendar checks subscribed calendars on its own schedule, usually every 12 to 24 hours. When you add or change a date, it appears after Google's next check.
+        Google Calendar checks subscribed calendars on its own schedule, usually every 12 to 24 hours. When you add or change a date, it appears after Google's next check. CalFerry, from the maker of My Hebrew Dates, usually shows changes within about an hour, and its guide explains <a href="https://calferry.com/guides/google-calendar-ical-not-updating/?utm_source=myhebrewdates">why Google Calendar is slow to update subscribed calendars</a>.
       </p>
       {% include "pages/guides/_get_started.html" %}
     </div>

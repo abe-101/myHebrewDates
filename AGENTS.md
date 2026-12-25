@@ -10,7 +10,8 @@
   `django_htmx_modal_forms` for modal forms.
 - The front end uses Bootstrap 5 and Bootstrap Icons. There is no JavaScript build step.
 - The main database is Postgres.
-- Celery is used for background jobs and scheduled tasks, with Redis as the broker.
+- Celery is configured with Redis as the broker, but `.railway/railway.py` has no worker or beat service and the only
+  task is a demo. A feature that needs background work also needs a worker service in production.
 
 ### Apps
 
@@ -27,9 +28,10 @@
   Cloudflare rule, when subscribers see a change, and the reason for each decision.
 - Google Calendar requires `CALSCALE:GREGORIAN`, `DTSTAMP`, `LAST-MODIFIED` and `SEQUENCE`.
 - All-day events use `VALUE=DATE`, and DTEND is DTSTART + 1 day.
-- Alarms use `TRIGGER` with a timedelta (default: -9 hours).
-- Event UIDs are a SHA1 hash of the event details, date and domain. Changing what goes into the hash changes every
-  UID, which makes subscribed calendars drop and re-create their events.
+- Alarms use `TRIGGER` with a timedelta counted from midnight at the start of the event day (default: +9 hours, so
+  9 AM). The feed URL's `?alarm=` value overrides it.
+- Event UIDs join the English date, a SHA1 hash of the event type, name and Hebrew date, and the domain. Changing how
+  any part is built changes every UID, which makes subscribed calendars drop and re-create their events.
 
 ## Commands you can run
 
@@ -71,7 +73,6 @@ pre-commit run --all-files                                     # ruff, ruff-form
 
 ## General Coding Preferences
 
-- Always prefer simple solutions.
 - Avoid duplication of code whenever possible, which means checking for other areas of the codebase that might already
   have similar code and functionality.
 - Only make changes that are requested or that you are confident are well understood and related to the change being
@@ -79,11 +80,9 @@ pre-commit run --all-files                                     # ruff, ruff-form
 - When fixing an issue or bug, do not introduce a new pattern or technology without first exhausting all options for
   the existing implementation. If you finally do this, remove the old implementation afterwards so there is no
   duplicate logic.
-- Keep the codebase clean and organized.
 - Avoid writing scripts in files if possible, especially if the script is likely only to be run once.
 - Try to avoid having files over 200-300 lines of code. Refactor at that point.
 - Don't ever add mock data to functions. Only add mocks to tests or utilities that are only used by tests.
-- Always think about what other areas of code might be affected by any changes made.
 - Never overwrite the `.env` file without first asking and confirming.
 - Avoid code comments. Only add one when there is something important a reader can't learn from the code itself.
 - Write code that reads top to bottom. Prefer plain `if X: raise Y` / `return Z` over lookup dicts, context managers,

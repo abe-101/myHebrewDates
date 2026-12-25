@@ -816,7 +816,7 @@ wheels = [
 
 [[package]]
 name = "django-htmx-modal-forms"
-version = "0.4.0"
+version = "0.5.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "crispy-bootstrap5" },
@@ -824,9 +824,9 @@ dependencies = [
     { name = "django-crispy-forms" },
     { name = "django-htmx" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/64/02/16c2fa1fe030a7f9a420c8951b21bc88d2531ebe87d051d0da93e6985144/django_htmx_modal_forms-0.4.0.tar.gz", hash = "sha256:5cedcd8eadd71abdb8eef743fd6b08d883402576b4b983aa30145b7db20efeb2", size = 15864, upload-time = "2025-04-11T15:41:01.626Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/7f/55/09d45643734308b00086fd08b2ec7ce90773ad118441a135f3dfe1688bdc/django_htmx_modal_forms-0.5.0.tar.gz", hash = "sha256:dc6b475cfc240723458fdede287b2d9a31a4912fb575553e1eb2b949450faf30", size = 16431, upload-time = "2026-12-13T16:33:41.182Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ab/c9/a996acf36fe02e0c530a3a7c98731af035bd6347440ff5fb306924f42cdc/django_htmx_modal_forms-0.4.0-py3-none-any.whl", hash = "sha256:b2f2ccc6fd2b4004bcd59f07c3b0815ed468d109ecd5ec8709587134201bce67", size = 12235, upload-time = "2025-04-11T15:41:00.257Z" },
+    { url = "https://files.pythonhosted.org/packages/8f/85/e2f92c13e972478d49b76c412387859293e0d3cecf4249db47e164cfc675/django_htmx_modal_forms-0.5.0-py3-none-any.whl", hash = "sha256:652b289ed6dcebb64fc3b2600b424b9598f243b008611cd61c8d0b7be5848f91", size = 12530, upload-time = "2026-12-13T16:33:40.225Z" },
 ]
 
 [[package]]
@@ -915,6 +915,18 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/12/0b/22654abc2355f3b84e3e5b9d26569639c15d04b96d7186f3a477ec45c1ef/django_timezone_field-7.2.2.tar.gz", hash = "sha256:a004d0b19fe10bf5964cb21a65b36324b16a61879e4711c0dafdf8d6253e8ebc", size = 13158, upload-time = "2026-06-06T05:28:23.638Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/2b/5f/c8dfb67105c4ef391a3e9d0bcd35b7eae4c4c9d023d612c3999ae1cb32ef/django_timezone_field-7.2.2-py3-none-any.whl", hash = "sha256:30354d0f37462a0b9b5c289e271580a6be9b58dea30e7bf88435372882c8fa7a", size = 13322, upload-time = "2026-06-06T05:28:22.454Z" },
+]
+
+[[package]]
+name = "django-tz-detect"
+version = "0.7.3"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "django" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/a3/8c/dff908cc8b03f8c91d82560bde80311b497bf0ec5defcf7bddf344874851/django_tz_detect-0.7.3.tar.gz", hash = "sha256:301ed798bd060c95c8635dd00fc8dec5bd3065a945b7b1f6411e5d358f931909", size = 18320, upload-time = "2026-12-02T12:07:22.641Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/50/56/06300ed0829b21e312cfc2653d824a87e651a38f78166867be0a2d5db7fb/django_tz_detect-0.7.3-py3-none-any.whl", hash = "sha256:1edb8a92c3a268aef4491ad734eefbbe05d6a606cb1c6b55809b9016c9c7ac60", size = 14772, upload-time = "2026-12-02T12:07:21.451Z" },
 ]
 
 [[package]]
@@ -1526,6 +1538,7 @@ dependencies = [
     { name = "django-libsass" },
     { name = "django-redis" },
     { name = "django-storages", extra = ["s3"] },
+    { name = "django-tz-detect" },
     { name = "djangorestframework" },
     { name = "drf-spectacular" },
     { name = "gunicorn" },
@@ -1588,10 +1601,11 @@ requires-dist = [
     { name = "django-health-check", specifier = "==4.11.4" },
     { name = "django-htmx", specifier = "==1.29.0" },
     { name = "django-htmx-messages", specifier = "==0.1.1" },
-    { name = "django-htmx-modal-forms", specifier = "==0.4.0" },
+    { name = "django-htmx-modal-forms", specifier = "==0.5.0" },
     { name = "django-libsass", specifier = "==0.9" },
     { name = "django-redis", specifier = "==7.0.0" },
     { name = "django-storages", extras = ["s3"], specifier = "==1.14.6" },
+    { name = "django-tz-detect", specifier = "==0.7.3" },
     { name = "djangorestframework", specifier = "==3.18.3" },
     { name = "drf-spectacular", specifier = "==0.30.0" },
     { name = "gunicorn", specifier = "==27.0.1" },

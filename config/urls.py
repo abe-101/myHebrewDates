@@ -15,6 +15,7 @@ from django.contrib.sitemaps.views import sitemap
 from my_hebrew_dates.core.decorators import english_only
 from my_hebrew_dates.core.sitemaps import StaticViewSitemap
 from my_hebrew_dates.hebcal.converter_views import converter_view
+from my_hebrew_dates.hebcal.converter_views import today_view
 from my_hebrew_dates.hebcal.hebrew_date import hebrew_to_english_dict
 
 sitemaps = {
@@ -41,11 +42,25 @@ urlpatterns = [
         name="converter",
     ),
     path(
+        "hebrew-date-today/",
+        login_not_required(english_only(today_view)),
+        name="hebrew_date_today",
+    ),
+    path(
         "guides/",
         login_not_required(
             english_only(TemplateView.as_view(template_name="pages/guides/index.html"))
         ),
         name="guides",
+    ),
+    path(
+        "guides/hebrew-birthday/",
+        login_not_required(
+            english_only(
+                TemplateView.as_view(template_name="pages/guides/hebrew_birthday.html")
+            )
+        ),
+        name="guide_hebrew_birthday",
     ),
     path(
         "guides/google-calendar-hebrew-birthdays/",
@@ -62,6 +77,15 @@ urlpatterns = [
             english_only(TemplateView.as_view(template_name="pages/guides/iphone.html"))
         ),
         name="guide_iphone",
+    ),
+    path(
+        "guides/android-hebrew-birthdays/",
+        login_not_required(
+            english_only(
+                TemplateView.as_view(template_name="pages/guides/android.html")
+            )
+        ),
+        name="guide_android",
     ),
     path(
         "guides/outlook-hebrew-birthdays/",
@@ -123,6 +147,7 @@ urlpatterns = [
         {"sitemaps": sitemaps},
         name="django.contrib.sitemaps.views.sitemap",
     ),
+    path("tz_detect/", include("tz_detect.urls")),
     path("i18n/setlang/", login_not_required(set_language), name="set_language"),
     path(settings.ADMIN_URL, admin.site.urls),
     path("users/", include("my_hebrew_dates.users.urls", namespace="users")),

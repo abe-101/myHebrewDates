@@ -19,11 +19,11 @@ DTSTART;VALUE=DATE:20261110
 DTEND;VALUE=DATE:20261111
 DTSTAMP:20260601T120000Z
 UID:2026-11-10xRaqXkKBtmFZATvuzBO4lagbEw8=@myhebrewdates.com
-SEQUENCE:0
+SEQUENCE:1
 CATEGORIES:Hebrew Date,Birthday
 CLASS:PUBLIC
-DESCRIPTION:ל חשון | 🎂 Cheshvan Thirty\n\nKeep your credit cards a
- ctive. Prevent closures → https://charj.cc
+DESCRIPTION:ל חשון | 🎂 Cheshvan Thirty\n\nSync any calendar link t
+ o Google Calendar → https://calferry.com/?utm_source=myhebrewdates
 LAST-MODIFIED:20260601T120000Z
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
@@ -43,11 +43,11 @@ DTSTART;VALUE=DATE:20261210
 DTEND;VALUE=DATE:20261211
 DTSTAMP:20260601T120000Z
 UID:2026-12-10-1FsTbhmmxzg-_VPlPnspmQ3a1M=@myhebrewdates.com
-SEQUENCE:0
+SEQUENCE:1
 CATEGORIES:Hebrew Date,Birthday
 CLASS:PUBLIC
-DESCRIPTION:ל כסלו | 🎂 Kislev Thirty\n\nKeep your credit cards act
- ive. Prevent closures → https://charj.cc
+DESCRIPTION:ל כסלו | 🎂 Kislev Thirty\n\nSync any calendar link to 
+ Google Calendar → https://calferry.com/?utm_source=myhebrewdates
 LAST-MODIFIED:20260601T120000Z
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
@@ -67,11 +67,11 @@ DTSTART;VALUE=DATE:20271130
 DTEND;VALUE=DATE:20271201
 DTSTAMP:20260601T120000Z
 UID:2027-11-30xRaqXkKBtmFZATvuzBO4lagbEw8=@myhebrewdates.com
-SEQUENCE:0
+SEQUENCE:1
 CATEGORIES:Hebrew Date,Birthday
 CLASS:PUBLIC
-DESCRIPTION:ל חשון | 🎂 Cheshvan Thirty\n\nKeep your credit cards a
- ctive. Prevent closures → https://charj.cc
+DESCRIPTION:ל חשון | 🎂 Cheshvan Thirty\n\nSync any calendar link t
+ o Google Calendar → https://calferry.com/?utm_source=myhebrewdates
 LAST-MODIFIED:20260601T120000Z
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
@@ -91,11 +91,11 @@ DTSTART;VALUE=DATE:20271230
 DTEND;VALUE=DATE:20271231
 DTSTAMP:20260601T120000Z
 UID:2027-12-30-1FsTbhmmxzg-_VPlPnspmQ3a1M=@myhebrewdates.com
-SEQUENCE:0
+SEQUENCE:1
 CATEGORIES:Hebrew Date,Birthday
 CLASS:PUBLIC
-DESCRIPTION:ל כסלו | 🎂 Kislev Thirty\n\nKeep your credit cards act
- ive. Prevent closures → https://charj.cc
+DESCRIPTION:ל כסלו | 🎂 Kislev Thirty\n\nSync any calendar link to 
+ Google Calendar → https://calferry.com/?utm_source=myhebrewdates
 LAST-MODIFIED:20260601T120000Z
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
@@ -115,11 +115,11 @@ DTSTART;VALUE=DATE:20281118
 DTEND;VALUE=DATE:20281119
 DTSTAMP:20260601T120000Z
 UID:2028-11-18xRaqXkKBtmFZATvuzBO4lagbEw8=@myhebrewdates.com
-SEQUENCE:0
+SEQUENCE:1
 CATEGORIES:Hebrew Date,Birthday
 CLASS:PUBLIC
-DESCRIPTION:ל חשון | 🎂 Cheshvan Thirty\n\nKeep your credit cards a
- ctive. Prevent closures → https://charj.cc
+DESCRIPTION:ל חשון | 🎂 Cheshvan Thirty\n\nSync any calendar link t
+ o Google Calendar → https://calferry.com/?utm_source=myhebrewdates
 LAST-MODIFIED:20260601T120000Z
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
@@ -132,6 +132,11 @@ ACTION:DISPLAY
 DESCRIPTION:Cheshvan Thirty's Birthday is today!
 TRIGGER:PT9H
 END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cheshvan Thirty's Birthday is tomorrow\, on Shabbat!
+TRIGGER:-PT15H
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 SUMMARY:ל כסלו | 🎂 Kislev Thirty
@@ -139,11 +144,11 @@ DTSTART;VALUE=DATE:20281218
 DTEND;VALUE=DATE:20281219
 DTSTAMP:20260601T120000Z
 UID:2028-12-18-1FsTbhmmxzg-_VPlPnspmQ3a1M=@myhebrewdates.com
-SEQUENCE:0
+SEQUENCE:1
 CATEGORIES:Hebrew Date,Birthday
 CLASS:PUBLIC
-DESCRIPTION:ל כסלו | 🎂 Kislev Thirty\n\nKeep your credit cards act
- ive. Prevent closures → https://charj.cc
+DESCRIPTION:ל כסלו | 🎂 Kislev Thirty\n\nSync any calendar link to 
+ Google Calendar → https://calferry.com/?utm_source=myhebrewdates
 LAST-MODIFIED:20260601T120000Z
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT

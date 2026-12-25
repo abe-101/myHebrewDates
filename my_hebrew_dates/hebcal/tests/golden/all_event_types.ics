@@ -19,11 +19,11 @@ DTSTART;VALUE=DATE:20270422
 DTEND;VALUE=DATE:20270423
 DTSTAMP:20260601T120000Z
 UID:2027-04-228uAPf6haevF9yO1sfZL67hzXviU=@myhebrewdates.com
-SEQUENCE:0
+SEQUENCE:1
 CATEGORIES:Hebrew Date,Yartzeit
 CLASS:PUBLIC
-DESCRIPTION:טו ניסן | 🕯️ Rivka\n\nKeep your credit cards active
- . Prevent closures → https://charj.cc
+DESCRIPTION:טו ניסן | 🕯️ Rivka\n\nSync any calendar link to Goo
+ gle Calendar → https://calferry.com/?utm_source=myhebrewdates
 LAST-MODIFIED:20260601T120000Z
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
@@ -43,11 +43,11 @@ DTSTART;VALUE=DATE:20270422
 DTEND;VALUE=DATE:20270423
 DTSTAMP:20260601T120000Z
 UID:2027-04-22FWombKb_MpgUqy1EO8byS-e1Wmc=@myhebrewdates.com
-SEQUENCE:0
+SEQUENCE:1
 CATEGORIES:Hebrew Date,Anniversary
 CLASS:PUBLIC
-DESCRIPTION:טו ניסן | 💍 Sarah and Yitzchak\n\nKeep your credit ca
- rds active. Prevent closures → https://charj.cc
+DESCRIPTION:טו ניסן | 💍 Sarah and Yitzchak\n\nSync any calendar l
+ ink to Google Calendar → https://calferry.com/?utm_source=myhebrewdates
 LAST-MODIFIED:20260601T120000Z
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
@@ -67,11 +67,11 @@ DTSTART;VALUE=DATE:20270422
 DTEND;VALUE=DATE:20270423
 DTSTAMP:20260601T120000Z
 UID:2027-04-22PsOLxoVd6KQMKA0mC5tr16BlNUE=@myhebrewdates.com
-SEQUENCE:0
+SEQUENCE:1
 CATEGORIES:Hebrew Date,Birthday
 CLASS:PUBLIC
-DESCRIPTION:טו ניסן | 🎂 Avraham\n\nKeep your credit cards active.
-  Prevent closures → https://charj.cc
+DESCRIPTION:טו ניסן | 🎂 Avraham\n\nSync any calendar link to Goog
+ le Calendar → https://calferry.com/?utm_source=myhebrewdates
 LAST-MODIFIED:20260601T120000Z
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
@@ -91,11 +91,11 @@ DTSTART;VALUE=DATE:20280411
 DTEND;VALUE=DATE:20280412
 DTSTAMP:20260601T120000Z
 UID:2028-04-118uAPf6haevF9yO1sfZL67hzXviU=@myhebrewdates.com
-SEQUENCE:0
+SEQUENCE:1
 CATEGORIES:Hebrew Date,Yartzeit
 CLASS:PUBLIC
-DESCRIPTION:טו ניסן | 🕯️ Rivka\n\nKeep your credit cards active
- . Prevent closures → https://charj.cc
+DESCRIPTION:טו ניסן | 🕯️ Rivka\n\nSync any calendar link to Goo
+ gle Calendar → https://calferry.com/?utm_source=myhebrewdates
 LAST-MODIFIED:20260601T120000Z
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
@@ -115,11 +115,11 @@ DTSTART;VALUE=DATE:20280411
 DTEND;VALUE=DATE:20280412
 DTSTAMP:20260601T120000Z
 UID:2028-04-11FWombKb_MpgUqy1EO8byS-e1Wmc=@myhebrewdates.com
-SEQUENCE:0
+SEQUENCE:1
 CATEGORIES:Hebrew Date,Anniversary
 CLASS:PUBLIC
-DESCRIPTION:טו ניסן | 💍 Sarah and Yitzchak\n\nKeep your credit ca
- rds active. Prevent closures → https://charj.cc
+DESCRIPTION:טו ניסן | 💍 Sarah and Yitzchak\n\nSync any calendar l
+ ink to Google Calendar → https://calferry.com/?utm_source=myhebrewdates
 LAST-MODIFIED:20260601T120000Z
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
@@ -139,11 +139,11 @@ DTSTART;VALUE=DATE:20280411
 DTEND;VALUE=DATE:20280412
 DTSTAMP:20260601T120000Z
 UID:2028-04-11PsOLxoVd6KQMKA0mC5tr16BlNUE=@myhebrewdates.com
-SEQUENCE:0
+SEQUENCE:1
 CATEGORIES:Hebrew Date,Birthday
 CLASS:PUBLIC
-DESCRIPTION:טו ניסן | 🎂 Avraham\n\nKeep your credit cards active.
-  Prevent closures → https://charj.cc
+DESCRIPTION:טו ניסן | 🎂 Avraham\n\nSync any calendar link to Goog
+ le Calendar → https://calferry.com/?utm_source=myhebrewdates
 LAST-MODIFIED:20260601T120000Z
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
@@ -163,11 +163,11 @@ DTSTART;VALUE=DATE:20290331
 DTEND;VALUE=DATE:20290401
 DTSTAMP:20260601T120000Z
 UID:2029-03-318uAPf6haevF9yO1sfZL67hzXviU=@myhebrewdates.com
-SEQUENCE:0
+SEQUENCE:1
 CATEGORIES:Hebrew Date,Yartzeit
 CLASS:PUBLIC
-DESCRIPTION:טו ניסן | 🕯️ Rivka\n\nKeep your credit cards active
- . Prevent closures → https://charj.cc
+DESCRIPTION:טו ניסן | 🕯️ Rivka\n\nSync any calendar link to Goo
+ gle Calendar → https://calferry.com/?utm_source=myhebrewdates
 LAST-MODIFIED:20260601T120000Z
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
@@ -180,6 +180,11 @@ ACTION:DISPLAY
 DESCRIPTION:Rivka's Yartzeit is today!
 TRIGGER:PT9H
 END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Rivka's Yartzeit is tomorrow\, on Shabbat!
+TRIGGER:-PT15H
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 SUMMARY:טו ניסן | 💍 Sarah and Yitzchak
@@ -187,11 +192,11 @@ DTSTART;VALUE=DATE:20290331
 DTEND;VALUE=DATE:20290401
 DTSTAMP:20260601T120000Z
 UID:2029-03-31FWombKb_MpgUqy1EO8byS-e1Wmc=@myhebrewdates.com
-SEQUENCE:0
+SEQUENCE:1
 CATEGORIES:Hebrew Date,Anniversary
 CLASS:PUBLIC
-DESCRIPTION:טו ניסן | 💍 Sarah and Yitzchak\n\nKeep your credit ca
- rds active. Prevent closures → https://charj.cc
+DESCRIPTION:טו ניסן | 💍 Sarah and Yitzchak\n\nSync any calendar l
+ ink to Google Calendar → https://calferry.com/?utm_source=myhebrewdates
 LAST-MODIFIED:20260601T120000Z
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
@@ -204,6 +209,11 @@ ACTION:DISPLAY
 DESCRIPTION:Sarah and Yitzchak's Anniversary is today!
 TRIGGER:PT9H
 END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sarah and Yitzchak's Anniversary is tomorrow\, on Shabbat!
+TRIGGER:-PT15H
+END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 SUMMARY:טו ניסן | 🎂 Avraham
@@ -211,11 +221,11 @@ DTSTART;VALUE=DATE:20290331
 DTEND;VALUE=DATE:20290401
 DTSTAMP:20260601T120000Z
 UID:2029-03-31PsOLxoVd6KQMKA0mC5tr16BlNUE=@myhebrewdates.com
-SEQUENCE:0
+SEQUENCE:1
 CATEGORIES:Hebrew Date,Birthday
 CLASS:PUBLIC
-DESCRIPTION:טו ניסן | 🎂 Avraham\n\nKeep your credit cards active.
-  Prevent closures → https://charj.cc
+DESCRIPTION:טו ניסן | 🎂 Avraham\n\nSync any calendar link to Goog
+ le Calendar → https://calferry.com/?utm_source=myhebrewdates
 LAST-MODIFIED:20260601T120000Z
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
@@ -227,6 +237,11 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Avraham's Birthday is today!
 TRIGGER:PT9H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Avraham's Birthday is tomorrow\, on Shabbat!
+TRIGGER:-PT15H
 END:VALARM
 END:VEVENT
 END:VCALENDAR

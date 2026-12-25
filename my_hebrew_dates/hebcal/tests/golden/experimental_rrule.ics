@@ -19,12 +19,12 @@ DTSTART;VALUE=DATE:20261110
 DTEND;VALUE=DATE:20261111
 DTSTAMP:20260601T120000Z
 UID:2026-11-100sMfb1mrHAxNxWiE0QuTX0IynxM=@myhebrewdates.com
-SEQUENCE:0
+SEQUENCE:1
 RRULE:RSCALE=hebrew;FREQ=YEARLY;BYMONTHDAY=30;BYMONTH=2;SKIP=BACKWARD
 CATEGORIES:Hebrew Date,Yartzeit
 CLASS:PUBLIC
-DESCRIPTION:ל חשון | 🕯️ Cheshvan Thirty\n\nKeep your credit card
- s active. Prevent closures → https://charj.cc
+DESCRIPTION:ל חשון | 🕯️ Cheshvan Thirty\n\nSync any calendar lin
+ k to Google Calendar → https://calferry.com/?utm_source=myhebrewdates
 LAST-MODIFIED:20260601T120000Z
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
@@ -44,12 +44,12 @@ DTSTART;VALUE=DATE:20270217
 DTEND;VALUE=DATE:20270218
 DTSTAMP:20260601T120000Z
 UID:2027-02-17aPAF8Mu786rA0WwFTyeJNGm0U6I=@myhebrewdates.com
-SEQUENCE:0
+SEQUENCE:1
 RRULE:RSCALE=hebrew;FREQ=YEARLY;BYMONTHDAY=10;BYMONTH=5L;SKIP=FORWARD
 CATEGORIES:Hebrew Date,Yartzeit
 CLASS:PUBLIC
-DESCRIPTION:י אדר א׳ | 🕯️ Adar One\n\nKeep your credit cards ac
- tive. Prevent closures → https://charj.cc
+DESCRIPTION:י אדר א׳ | 🕯️ Adar One\n\nSync any calendar link to
+  Google Calendar → https://calferry.com/?utm_source=myhebrewdates
 LAST-MODIFIED:20260601T120000Z
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT
@@ -69,12 +69,12 @@ DTSTART;VALUE=DATE:20270422
 DTEND;VALUE=DATE:20270423
 DTSTAMP:20260601T120000Z
 UID:2027-04-22jRoAdS9b_gNNsC9mxkey-TvnME0=@myhebrewdates.com
-SEQUENCE:0
+SEQUENCE:1
 RRULE:RSCALE=hebrew;FREQ=YEARLY;BYMONTHDAY=15;BYMONTH=7
 CATEGORIES:Hebrew Date,Birthday
 CLASS:PUBLIC
-DESCRIPTION:טו ניסן | 🎂 Avraham\n\nKeep your credit cards active.
-  Prevent closures → https://charj.cc
+DESCRIPTION:טו ניסן | 🎂 Avraham\n\nSync any calendar link to Goog
+ le Calendar → https://calferry.com/?utm_source=myhebrewdates
 LAST-MODIFIED:20260601T120000Z
 STATUS:CONFIRMED
 TRANSP:TRANSPARENT

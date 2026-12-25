@@ -1,8 +1,11 @@
+from datetime import timedelta
 from typing import TYPE_CHECKING
 from typing import cast
 
 from django.shortcuts import render
 from django.utils import timezone
+from pyluach import dates
+from pyluach import parshios
 
 from my_hebrew_dates.hebcal.forms import MONTH_NAMES
 from my_hebrew_dates.hebcal.forms import HebrewDateLookupForm
@@ -53,6 +56,10 @@ def converter_view(request: HttpRequest):
     if request.user.is_authenticated:
         calendars = Calendar.objects.filter(owner=request.user)
 
+    # Kept in the session because confirming an email address drops ?next=
+    if hebrew_date and not calendars.exists():
+        request.session["converter_date"] = {"day": day, "month": month}
+
     context = {
         "form": form,
         "english_date": request.GET.get("english_date", ""),
@@ -65,3 +72,33 @@ def converter_view(request: HttpRequest):
         "calendars": calendars,
     }
     return render(request, "pages/converter.html", context)
+
+
+def today_view(request: HttpRequest):
+    today = timezone.localdate()
+    hebrew = dates.HebrewDate.from_pydate(today)
+
+    week = []
+    for offset in range(7):
+        day = today + timedelta(days=offset)
+        week.append((day, dates.HebrewDate.from_pydate(day)))
+
+    holidays = []
+    previous = hebrew.holiday()
+    for offset in range(1, 366):
+        day = hebrew + offset
+        name = day.holiday()
+        if name and name != previous:
+            holidays.append((day.to_pydate(), day, name))
+        previous = name
+
+    context = {
+        "today": today,
+        "hebrew": hebrew,
+        "tonight": hebrew + 1,
+        "parsha": parshios.getparsha_string(hebrew),
+        "parsha_israel": parshios.getparsha_string(hebrew, israel=True),
+        "week": week,
+        "holidays": holidays[:6],
+    }
+    return render(request, "pages/today.html", context)

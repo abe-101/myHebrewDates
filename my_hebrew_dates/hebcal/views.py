@@ -14,6 +14,7 @@ from django.http.response import HttpResponse
 from django.shortcuts import get_object_or_404
 from django.shortcuts import redirect
 from django.shortcuts import render
+from django.urls import reverse
 from django.urls import reverse_lazy
 from django.utils import timezone
 from django.utils import translation
@@ -93,6 +94,15 @@ def create_calendar_view(request: HttpRequest):
                 distinct_id=str(request.user.pk),
                 properties={"calendar_uuid": str(calendar.uuid)},
             )
+            converter_date = request.session.pop("converter_date", None)
+            if converter_date:
+                return redirect(
+                    reverse(
+                        "hebcal:hebrew_date_new",
+                        args=[calendar.uuid],
+                        query=converter_date,
+                    ),
+                )
             return redirect("hebcal:calendar_edit", uuid=calendar.uuid)
         messages.error(request, gettext("Please correct the errors in the form."))
         logger.warning(
@@ -164,6 +174,7 @@ def calendar_edit_view(request: HttpRequest, uuid: UUID):
         "calendar": calendar,
         "hebrew_dates": upcoming,
         "search_query": search_query,
+        "is_new": calendar.created > timezone.now() - timedelta(days=30),
     }
     return render(request, "hebcal/calendar_edit.html", context)
 

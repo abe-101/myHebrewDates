@@ -8,6 +8,9 @@
     </p>
     <ul class="list-inline mb-0">
       <li class="list-inline-item me-3">
+        <a href="{% url 'hebrew_date_today' %}">{% translate "Today's Hebrew date" %}</a>
+      </li>
+      <li class="list-inline-item me-3">
         <a href="{% url 'converter' %}">{% translate "Hebrew date converter" %}</a>
       </li>
       <li class="list-inline-item me-3">
@@ -22,8 +25,11 @@
       <li class="list-inline-item me-3">
         <a href="https://discord.gg/2vqUzSpt6N">Discord</a>
       </li>
-      <li class="list-inline-item">
+      <li class="list-inline-item me-3">
         <a href="https://github.com/abe-101/myhebrewdates">GitHub</a>
+      </li>
+      <li class="list-inline-item">
+        <a href="https://calferry.com/?utm_source=myhebrewdates">{% translate "CalFerry: sync iCal links to Google Calendar" %}</a>
       </li>
     </ul>
   </div>

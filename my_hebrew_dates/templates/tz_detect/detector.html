@@ -1,0 +1,15 @@
+{% comment %}
+  The package's own template with "defer" in place of "async". The script must run after htmx, or a page can miss its
+  tzdetect:set event.
+{% endcomment %}
+{% load static %}
+
+{% if show %}
+  <script src="{% if debug %}{% static 'tz_detect/js/tzdetect.js' %}{% else %}{% static 'tz_detect/js/tzdetect.min.js' %}{% endif %}"
+          defer
+          data-endpoint="{% url 'tz_detect__set' %}"
+          data-csrf-header="{{ csrf_header_name }}"
+          data-csrf-token="{{ csrf_token }}"
+          {% if reload %}data-reload{% endif %}
+          {% for key, value in script_attrs.items %} {{ key }}="{{ value }}"{% endfor %}></script>
+{% endif %}

@@ -19,6 +19,7 @@ from my_hebrew_dates.hebcal import views
 from my_hebrew_dates.hebcal.models import Calendar
 from my_hebrew_dates.hebcal.tests.conftest import LATER
 from my_hebrew_dates.hebcal.utils import generate_ical
+from my_hebrew_dates.hebcal.utils import generate_ical_experimental
 
 BIRTHDAY = "🎂"
 ANNIVERSARY = "💍"
@@ -191,6 +192,19 @@ class TestSubscriptionEndpoints:
         apple = client.get(url, headers={"user-agent": "CalendarAgent/950.11"})
 
         assert google.content == apple.content
+
+    def test_body_is_the_same_in_every_time_zone(self, client, calendar):
+        """
+        Cloudflare caches the feed by URL alone, so a body that followed the
+        time zone kept in a browser's session would reach every subscriber.
+        """
+        url = reverse("hebcal:calendar_file", args=[calendar.uuid])
+        before = client.get(url)
+        client.post(reverse("tz_detect__set"), {"timezone": "Asia/Tokyo"})
+        after = client.get(url)
+
+        assert after.wsgi_request.timezone_active
+        assert after.content == before.content
 
     @pytest.mark.usefixtures("hebrew")
     def test_body_is_the_same_in_every_language(self, client, calendar, settings):
@@ -388,3 +402,21 @@ class TestTimestampFields:
         frozen_clock.move_to(LATER)
 
         assert generate_ical(calendar) == before
+
+
+@pytest.mark.usefixtures("pinned_hebrew_dates")
+@pytest.mark.parametrize("generate", [generate_ical, generate_ical_experimental])
+def test_reworded_events_replace_the_copies_calendars_already_hold(
+    make_calendar,
+    generate,
+):
+    """
+    Events went out as SEQUENCE:0 with the old text. A calendar app may keep
+    its copy unless the number goes up.
+    """
+    ical = generate(make_calendar(events=[(NISAN, 15, BIRTHDAY, "Avraham")]))
+    unfolded = ical.replace("\r\n ", "")
+
+    assert "https://calferry.com/?utm_source=myhebrewdates" in unfolded
+    assert "charj" not in unfolded
+    assert set(re.findall(r"^SEQUENCE:(\d+)", unfolded, re.MULTILINE)) == {"1"}

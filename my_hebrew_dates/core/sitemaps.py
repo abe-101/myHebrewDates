@@ -14,13 +14,16 @@ class StaticViewSitemap(Sitemap):
     def items(self):
         return [
             "home",
+            "hebrew_date_today",
             "converter",
             "guides",
             "guide_google_calendar",
             "guide_iphone",
+            "guide_android",
             "guide_outlook",
             "guide_yahrzeit",
             "guide_anniversary",
+            "guide_hebrew_birthday",
             "about",
         ]
 
