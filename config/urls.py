@@ -6,11 +6,13 @@ from django.contrib import admin
 from django.urls import include, path
 from django.views import defaults as default_views
 from django.views.generic import TemplateView
+from django.views.i18n import set_language
 from django.views.generic.base import RedirectView
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 from health_check.views import HealthCheckView
 from rest_framework.authtoken.views import obtain_auth_token
 from django.contrib.sitemaps.views import sitemap
+from my_hebrew_dates.core.decorators import english_only
 from my_hebrew_dates.core.sitemaps import StaticViewSitemap
 from my_hebrew_dates.hebcal.converter_views import converter_view
 from my_hebrew_dates.hebcal.converter_views import today_view
@@ -25,16 +27,18 @@ urlpatterns = [
     path(
         "",
         login_not_required(
-            TemplateView.as_view(
-                template_name="pages/home.html",
-                extra_context={"example_dates": hebrew_to_english_dict["2-23"]},
+            english_only(
+                TemplateView.as_view(
+                    template_name="pages/home.html",
+                    extra_context={"example_dates": hebrew_to_english_dict["2-23"]},
+                )
             )
         ),
         name="home",
     ),
     path(
         "hebrew-date-converter/",
-        login_not_required(converter_view),
+        login_not_required(english_only(converter_view)),
         name="converter",
     ),
     path(
@@ -45,48 +49,58 @@ urlpatterns = [
     path(
         "guides/",
         login_not_required(
-            TemplateView.as_view(template_name="pages/guides/index.html")
+            english_only(TemplateView.as_view(template_name="pages/guides/index.html"))
         ),
         name="guides",
     ),
     path(
         "guides/google-calendar-hebrew-birthdays/",
         login_not_required(
-            TemplateView.as_view(template_name="pages/guides/google_calendar.html")
+            english_only(
+                TemplateView.as_view(template_name="pages/guides/google_calendar.html")
+            )
         ),
         name="guide_google_calendar",
     ),
     path(
         "guides/iphone-hebrew-birthdays/",
         login_not_required(
-            TemplateView.as_view(template_name="pages/guides/iphone.html")
+            english_only(TemplateView.as_view(template_name="pages/guides/iphone.html"))
         ),
         name="guide_iphone",
     ),
     path(
         "guides/outlook-hebrew-birthdays/",
         login_not_required(
-            TemplateView.as_view(template_name="pages/guides/outlook.html")
+            english_only(
+                TemplateView.as_view(template_name="pages/guides/outlook.html")
+            )
         ),
         name="guide_outlook",
     ),
     path(
         "guides/hebrew-anniversary/",
         login_not_required(
-            TemplateView.as_view(template_name="pages/guides/anniversary.html")
+            english_only(
+                TemplateView.as_view(template_name="pages/guides/anniversary.html")
+            )
         ),
         name="guide_anniversary",
     ),
     path(
         "guides/yahrzeit-reminder/",
         login_not_required(
-            TemplateView.as_view(template_name="pages/guides/yahrzeit.html")
+            english_only(
+                TemplateView.as_view(template_name="pages/guides/yahrzeit.html")
+            )
         ),
         name="guide_yahrzeit",
     ),
     path(
         "about/",
-        login_not_required(TemplateView.as_view(template_name="pages/about.html")),
+        login_not_required(
+            english_only(TemplateView.as_view(template_name="pages/about.html"))
+        ),
         name="about",
     ),
     path(
@@ -115,6 +129,7 @@ urlpatterns = [
         {"sitemaps": sitemaps},
         name="django.contrib.sitemaps.views.sitemap",
     ),
+    path("i18n/setlang/", login_not_required(set_language), name="set_language"),
     path(settings.ADMIN_URL, admin.site.urls),
     path("users/", include("my_hebrew_dates.users.urls", namespace="users")),
     path("accounts/", include("allauth.urls")),

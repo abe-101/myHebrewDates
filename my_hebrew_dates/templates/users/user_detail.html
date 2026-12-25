@@ -1,35 +1,37 @@
 {% extends "base.html" %}
 
+{% load i18n %}
+
 {% block title %}
-  My profile | My Hebrew Dates
+  {% translate "My profile" %} | My Hebrew Dates
 {% endblock title %}
 {% block content %}
   <div class="row">
     <div class="col-lg-8 col-xl-7">
-      <h1 class="h2 fw-semibold mb-4">{{ object.name|default:object.username }}</h1>
+      <h1 class="h2 fw-semibold mb-4"><bdi>{{ object.name|default:object.username }}</bdi></h1>
       {% if object == request.user %}
         <div class="list-group mb-4">
           <a class="list-group-item list-group-item-action d-flex align-items-center gap-3 py-3"
              href="{% url 'hebcal:calendar_list' %}">
             <i class="bi bi-calendar-heart fs-5" aria-hidden="true"></i>
-            <span class="fw-semibold">My calendars</span>
+            <span class="fw-semibold">{% translate "My calendars" %}</span>
           </a>
           <a class="list-group-item list-group-item-action d-flex align-items-center gap-3 py-3"
              href="{% url 'users:update' %}">
             <i class="bi bi-person fs-5" aria-hidden="true"></i>
-            <span class="fw-semibold">Change my name</span>
+            <span class="fw-semibold">{% translate "Change my name" %}</span>
           </a>
           <a class="list-group-item list-group-item-action d-flex align-items-center gap-3 py-3"
              href="{% url 'account_email' %}">
             <i class="bi bi-envelope fs-5" aria-hidden="true"></i>
-            <span class="fw-semibold">Email addresses</span>
+            <span class="fw-semibold">{% translate "Email addresses" %}</span>
           </a>
           <a class="list-group-item list-group-item-action d-flex align-items-center gap-3 py-3"
              href="{% url 'mfa_index' %}">
             <i class="bi bi-shield-lock fs-5" aria-hidden="true"></i>
             <span>
-              <span class="d-block fw-semibold">Two-factor sign-in</span>
-              <span class="small text-body-secondary">Optional extra security, using an authenticator app</span>
+              <span class="d-block fw-semibold">{% translate "Two-factor sign-in" %}</span>
+              <span class="small text-body-secondary">{% translate "Optional extra security, using an authenticator app" %}</span>
             </span>
           </a>
         </div>

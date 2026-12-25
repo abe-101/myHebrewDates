@@ -39,3 +39,9 @@ def _media_storage(settings, tmpdir) -> None:
 @pytest.fixture
 def user(db) -> User:
     return UserFactory.create()
+
+
+@pytest.fixture
+def hebrew(settings) -> None:
+    """Offer Hebrew as the site does once its catalog is compiled."""
+    settings.LANGUAGES = [("en", "English"), ("he", "Hebrew")]

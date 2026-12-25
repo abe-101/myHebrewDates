@@ -56,7 +56,7 @@ def test_lines_from_views_carry_the_request_id(client, calendar, captured):
 
     [line] = [r for r in captured.records if r.funcName == "calendar_file"]
     assert line.request_id == "rail-456"
-    assert line.user_id is None
+    assert not hasattr(line, "user_id")
 
 
 def test_feed_fetch_writes_a_request_line_with_its_status(client, calendar, captured):
@@ -69,7 +69,7 @@ def test_feed_fetch_writes_a_request_line_with_its_status(client, calendar, capt
     [line] = [r for r in captured.records if r.name == REQUEST_LOGGER]
     assert line.route == "hebcal:calendar_file"
     assert line.status == 304  # noqa: PLR2004
-    assert line.user_id is None
+    assert not hasattr(line, "user_id")
 
 
 def test_request_id_is_generated_without_the_railway_header(client, user, captured):
