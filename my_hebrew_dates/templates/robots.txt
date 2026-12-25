@@ -2,5 +2,6 @@ User-Agent: *
 
 Disallow: /calendars/
 Disallow: /calendars/*
+Disallow: /tz_detect/
 
 Sitemap: https://myhebrewdates.com/sitemap.xml

@@ -10,7 +10,12 @@
   hebrew date, hebrew date today, today's hebrew date, jewish date today, hebrew calendar, what is the hebrew date
 {% endblock meta_keywords %}
 {% block page_header %}
-  <section class="bg-body-tertiary border-bottom">
+  <section class="bg-body-tertiary border-bottom"
+           hx-get="{{ request.path }}"
+           hx-trigger="tzdetect:set from:document"
+           hx-target="main"
+           hx-select="main"
+           hx-swap="outerHTML">
     <div class="container py-5">
       <div class="row gy-4 align-items-center">
         <div class="col-lg-7">

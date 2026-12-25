@@ -35,6 +35,7 @@ dependencies = [
     "django-anymail[mailjet]==15.3",
     "posthog==8.16.1",
     "django-health-check==4.11.4",
+    "django-tz-detect==0.7.3",
 ]
 
 [dependency-groups]
