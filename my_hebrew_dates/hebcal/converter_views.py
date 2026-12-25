@@ -76,10 +76,6 @@ def converter_view(request: HttpRequest):
 
 def today_view(request: HttpRequest):
     today = timezone.localdate()
-    # The server runs on UTC, so a visitor can be a day behind or ahead of it
-    for nearby in (today - timedelta(days=1), today + timedelta(days=1)):
-        if request.GET.get("date") == nearby.isoformat():
-            today = nearby
     hebrew = dates.HebrewDate.from_pydate(today)
 
     week = []

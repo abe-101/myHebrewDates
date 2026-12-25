@@ -1,4 +1,3 @@
-import pytest
 from django.urls import reverse
 
 
@@ -75,35 +74,28 @@ def test_today_stays_english_for_hebrew_users(client, db, hebrew):
     assert '<html lang="en"' in response.content.decode()
 
 
-@pytest.mark.parametrize(
-    ("visitor_date", "english", "hebrew"),
-    [
-        ("2026-05-31", "Sunday, May 31, 2026", "15 Sivan 5786"),
-        ("2026-06-02", "Tuesday, June 2, 2026", "17 Sivan 5786"),
-    ],
-)
-def test_today_uses_the_date_where_the_visitor_is(
-    client,
-    db,
-    visitor_date,
-    english,
-    hebrew,
-):
-    content = client.get(
-        reverse("hebrew_date_today"),
-        {"date": visitor_date},
-    ).content.decode()
+def test_today_uses_the_date_where_the_visitor_is(client, db, frozen_clock):
+    frozen_clock.move_to("2026-06-02 03:00:00 +0000")
+    url = reverse("hebrew_date_today")
 
-    assert f'data-rendered-date="{visitor_date}"' in content
-    assert f'<p class="lead text-body-secondary mb-0">{english}</p>' in content
-    assert f"<strong>{hebrew}</strong>" in content
+    before = client.get(url).content.decode()
+    client.post(reverse("tz_detect__set"), {"timezone": "America/Los_Angeles"})
+    after = client.get(url).content.decode()
+
+    assert "Tuesday, June 2, 2026</p>" in before
+    assert "Monday, June 1, 2026</p>" in after
 
 
-@pytest.mark.parametrize("not_today", ["2026-05-30", "2026-06-03", "2026-02-30", "x"])
-def test_today_ignores_a_date_that_is_today_nowhere(client, db, not_today):
-    content = client.get(
-        reverse("hebrew_date_today"),
-        {"date": not_today},
-    ).content.decode()
+def test_first_visit_refreshes_once_the_time_zone_is_known(client, db):
+    content = client.get(reverse("hebrew_date_today")).content.decode()
 
-    assert 'data-rendered-date="2026-06-01"' in content
+    assert 'hx-trigger="tzdetect:set from:document"' in content
+    assert "tz_detect/js/tzdetect" in content
+
+
+def test_time_zone_script_is_deferred_until_htmx_has_run(client, db):
+    content = client.get(reverse("hebrew_date_today")).content.decode()
+
+    script = content.split("tz_detect/js/")[1].split(">")[0]
+    assert "defer" in script
+    assert "async" not in script

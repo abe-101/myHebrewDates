@@ -1,4 +1,4 @@
-{% load static i18n compress django_htmx htmx_modal_forms %}
+{% load static i18n compress tz_detect django_htmx htmx_modal_forms %}
 
 <!DOCTYPE html>
 {% get_current_language as LANGUAGE_CODE %}
@@ -96,6 +96,7 @@
       {% endcompress %}
       {% django_htmx_script %}
       {% htmx_modal_script %}
+      {% tz_detect %}
     {% endblock javascript %}
   </head>
   {% translate "Copied" as copied_label %}

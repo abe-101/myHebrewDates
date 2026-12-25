@@ -95,6 +95,7 @@ THIRD_PARTY_APPS = [
     "django_htmx_modal_forms",
     "django_htmx_messages",
     "health_check",
+    "tz_detect",
 ]
 
 LOCAL_APPS = [
@@ -171,6 +172,7 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "allauth.account.middleware.AccountMiddleware",
+    "my_hebrew_dates.core.middleware.VisitorTimezoneMiddleware",
     "django_htmx.middleware.HtmxMiddleware",
     "django_htmx_messages.middleware.HtmxMessageMiddleware",
 ]

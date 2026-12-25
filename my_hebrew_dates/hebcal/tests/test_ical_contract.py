@@ -193,6 +193,19 @@ class TestSubscriptionEndpoints:
 
         assert google.content == apple.content
 
+    def test_body_is_the_same_in_every_time_zone(self, client, calendar):
+        """
+        Cloudflare caches the feed by URL alone, so a body that followed the
+        time zone kept in a browser's session would reach every subscriber.
+        """
+        url = reverse("hebcal:calendar_file", args=[calendar.uuid])
+        before = client.get(url)
+        client.post(reverse("tz_detect__set"), {"timezone": "Asia/Tokyo"})
+        after = client.get(url)
+
+        assert after.wsgi_request.timezone_active
+        assert after.content == before.content
+
     @pytest.mark.usefixtures("hebrew")
     def test_body_is_the_same_in_every_language(self, client, calendar, settings):
         """
