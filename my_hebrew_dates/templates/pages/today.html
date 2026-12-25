@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block title %}
+  Hebrew Date Today: What Is Today's Hebrew Date? | My Hebrew Dates
+{% endblock title %}
+{% block meta_description %}
+  See today's Hebrew date in English and Hebrew letters, the date after sunset, this week's parsha, and the next Jewish holidays.
+{% endblock meta_description %}
+{% block meta_keywords %}
+  hebrew date, hebrew date today, today's hebrew date, jewish date today, hebrew calendar, what is the hebrew date
+{% endblock meta_keywords %}
+{% block page_header %}
+  <section class="bg-body-tertiary border-bottom">
+    <div class="container py-5">
+      <div class="row gy-4 align-items-center">
+        <div class="col-lg-7">
+          <p class="small text-primary text-uppercase fw-semibold mb-2">Hebrew calendar</p>
+          <h1 class="h4 fw-semibold text-body-secondary mb-3">Today's Hebrew date</h1>
+          <p class="display-5 fw-semibold mb-1">{{ hebrew.day }} {{ hebrew.month_name }} {{ hebrew.year }}</p>
+          <p class="display-6 mb-3 text-start" lang="he" dir="rtl">{{ hebrew.hebrew_date_string }}</p>
+          <p class="lead text-body-secondary mb-0">{{ today|date:"l, F j, Y" }}</p>
+          {% if hebrew.holiday %}
+            <span class="badge text-bg-primary fs-6 mt-3">{{ hebrew.holiday }}</span>
+          {% endif %}
+        </div>
+        <div class="col-lg-5">
+          <div class="card border-0 shadow">
+            <div class="card-body p-4">
+              <p class="small text-body-secondary text-uppercase fw-semibold mb-1">From sunset on {{ today|date:"l, F j" }}</p>
+              <p class="h4 fw-semibold mb-1">{{ tonight.day }} {{ tonight.month_name }} {{ tonight.year }}</p>
+              <p class="mb-0 text-start" lang="he" dir="rtl">{{ tonight.hebrew_date_string }}</p>
+              {% if tonight.holiday and tonight.holiday != hebrew.holiday %}
+                <p class="mb-0 mt-2">
+                  <span class="badge text-bg-primary">{{ tonight.holiday }}</span>
+                </p>
+              {% endif %}
+              {% if parsha %}
+                <hr />
+                <p class="small text-body-secondary text-uppercase fw-semibold mb-1">This week's parsha</p>
+                <p class="h5 mb-0">{{ parsha }}</p>
+                {% if parsha_israel != parsha %}
+                  <p class="small text-body-secondary mb-0 mt-1">In Israel: {{ parsha_israel|default:"none this week" }}</p>
+                {% endif %}
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock page_header %}
+{% block content %}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [{
+        "@type": "Question",
+        "name": "What is the Hebrew date today?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Today, {{ today|date:'F j, Y' }}, is {{ hebrew.day }} {{ hebrew.month_name }} {{ hebrew.year }} ({{ hebrew.hebrew_date_string|escapejs }}). After sunset it becomes {{ tonight.day }} {{ tonight.month_name }}."
+        }
+      }, {
+        "@type": "Question",
+        "name": "When does the Hebrew date change?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "On the Hebrew calendar, a new date begins in the evening, at sunset, not at midnight. So the evening of an English date already has the next Hebrew date."
+        }
+      }, {
+        "@type": "Question",
+        "name": "What Hebrew year is it?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It is the Hebrew year {{ hebrew.year }} ({{ hebrew.hebrew_year|escapejs }}). The Hebrew year changes on Rosh Hashana, in September or October."
+        }
+      }]
+    }
+  </script>
+  <div class="row gy-5">
+    <div class="col-lg-6">
+      <h2 class="h5 mb-3">Hebrew dates this week</h2>
+      <ul class="list-group">
+        {% for english_date, hebrew_date in week %}
+          <li class="list-group-item d-flex flex-wrap justify-content-between gap-2{% if forloop.first %} active{% endif %}">
+            <span>{{ english_date|date:"D, M j" }}</span>
+            <span>
+              {{ hebrew_date.day }} {{ hebrew_date.month_name }}
+              {% if hebrew_date.holiday %}<span class="badge text-bg-secondary ms-1">{{ hebrew_date.holiday }}</span>{% endif %}
+            </span>
+          </li>
+        {% endfor %}
+      </ul>
+      <p class="small text-body-secondary mt-2">Each Hebrew date starts at sunset the evening before.</p>
+    </div>
+    <div class="col-lg-5 offset-lg-1">
+      <h2 class="h5 mb-3">Upcoming Jewish holidays</h2>
+      <ul class="list-group">
+        {% for english_date, hebrew_date, name in holidays %}
+          <li class="list-group-item">
+            <div class="fw-semibold">{{ name }}</div>
+            <div class="small text-body-secondary">
+              {{ english_date|date:"l, F j, Y" }} · {{ hebrew_date.day }} {{ hebrew_date.month_name }}
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+      <p class="small text-body-secondary mt-2">Holiday dates follow the calendar used outside Israel.</p>
+    </div>
+  </div>
+  <div class="row mt-5">
+    <div class="col-lg-8">
+      <h2 class="h5">What is the Hebrew date today?</h2>
+      <p>
+        Today, {{ today|date:"F j, Y" }}, is <strong>{{ hebrew.day }} {{ hebrew.month_name }} {{ hebrew.year }}</strong>,
+        written <span lang="he" dir="rtl">{{ hebrew.hebrew_date_string }}</span> in Hebrew.
+        After sunset it becomes {{ tonight.day }} {{ tonight.month_name }}.
+      </p>
+      <h2 class="h5">When does the Hebrew date change?</h2>
+      <p>
+        On the Hebrew calendar, a new date begins in the evening, at sunset, not at midnight. So the evening
+        of an English date already has the next Hebrew date.
+      </p>
+      <h2 class="h5">What Hebrew year is it?</h2>
+      <p>
+        It is the Hebrew year {{ hebrew.year }} (<span lang="he" dir="rtl">{{ hebrew.hebrew_year }}</span>).
+        The Hebrew year changes on Rosh Hashana, in September or October.
+      </p>
+      <h2 class="h5">Look up any other date</h2>
+      <p>
+        Use the <a href="{% url 'converter' %}">Hebrew date converter</a> to find the Hebrew date of a birthday,
+        or to see which English dates a Hebrew date falls on in the coming years.
+      </p>
+      <h2 class="h5">Never miss a Hebrew birthday or yahrzeit</h2>
+      <p class="mb-3">
+        Hebrew dates move around the English calendar every year. Add a Hebrew birthday, anniversary, or yahrzeit
+        once, and My Hebrew Dates puts it on the right day in Google Calendar, Apple Calendar, or Outlook every year.
+      </p>
+      {% if user.is_authenticated %}
+        <a href="{% url 'hebcal:calendar_list' %}" class="btn btn-primary">Go to my calendars</a>
+      {% else %}
+        <a href="{% url 'account_signup' %}" class="btn btn-primary">Sign up free</a>
+      {% endif %}
+      <a href="{% url 'guides' %}" class="btn btn-outline-primary ms-2">Read the guides</a>
+    </div>
+  </div>
+{% endblock content %}

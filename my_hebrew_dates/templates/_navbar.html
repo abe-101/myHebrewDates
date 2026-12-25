@@ -25,6 +25,10 @@
           </li>
         {% endif %}
         <li class="nav-item">
+          <a class="nav-link {% if request.resolver_match.url_name == 'hebrew_date_today' %}active{% endif %}"
+             href="{% url 'hebrew_date_today' %}">{% translate "Today's date" %}</a>
+        </li>
+        <li class="nav-item">
           <a class="nav-link {% if request.resolver_match.url_name == 'converter' %}active{% endif %}"
              href="{% url 'converter' %}">{% translate "Converter" %}</a>
         </li>

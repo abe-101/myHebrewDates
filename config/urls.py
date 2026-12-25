@@ -15,6 +15,7 @@ from django.contrib.sitemaps.views import sitemap
 from my_hebrew_dates.core.decorators import english_only
 from my_hebrew_dates.core.sitemaps import StaticViewSitemap
 from my_hebrew_dates.hebcal.converter_views import converter_view
+from my_hebrew_dates.hebcal.converter_views import today_view
 from my_hebrew_dates.hebcal.hebrew_date import hebrew_to_english_dict
 
 sitemaps = {
@@ -39,6 +40,11 @@ urlpatterns = [
         "hebrew-date-converter/",
         login_not_required(english_only(converter_view)),
         name="converter",
+    ),
+    path(
+        "hebrew-date-today/",
+        login_not_required(english_only(today_view)),
+        name="hebrew_date_today",
     ),
     path(
         "guides/",
