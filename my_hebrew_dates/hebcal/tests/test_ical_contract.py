@@ -19,6 +19,7 @@ from my_hebrew_dates.hebcal import views
 from my_hebrew_dates.hebcal.models import Calendar
 from my_hebrew_dates.hebcal.tests.conftest import LATER
 from my_hebrew_dates.hebcal.utils import generate_ical
+from my_hebrew_dates.hebcal.utils import generate_ical_experimental
 
 BIRTHDAY = "🎂"
 ANNIVERSARY = "💍"
@@ -388,3 +389,21 @@ class TestTimestampFields:
         frozen_clock.move_to(LATER)
 
         assert generate_ical(calendar) == before
+
+
+@pytest.mark.usefixtures("pinned_hebrew_dates")
+@pytest.mark.parametrize("generate", [generate_ical, generate_ical_experimental])
+def test_reworded_events_replace_the_copies_calendars_already_hold(
+    make_calendar,
+    generate,
+):
+    """
+    Events went out as SEQUENCE:0 with the old text. A calendar app may keep
+    its copy unless the number goes up.
+    """
+    ical = generate(make_calendar(events=[(NISAN, 15, BIRTHDAY, "Avraham")]))
+    unfolded = ical.replace("\r\n ", "")
+
+    assert "https://calferry.com/?utm_source=myhebrewdates" in unfolded
+    assert "charj" not in unfolded
+    assert set(re.findall(r"^SEQUENCE:(\d+)", unfolded, re.MULTILINE)) == {"1"}
