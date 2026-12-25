@@ -365,13 +365,8 @@ msgstr "משתמשים באפליקציית Google Calendar בטלפון? לאח
 
 #: my_hebrew_dates/templates/hebcal/_calendar_links.html
 msgid ""
-"Not showing up in Google Calendar? Let calferry.com put it there for you, "
-"even from your phone."
-msgstr "לוח השנה לא מופיע ב-Google Calendar? אפשר להוסיף אותו דרך calferry.com, גם מהטלפון."
-
-#: my_hebrew_dates/templates/hebcal/_calendar_links.html
-msgid "Open in CalFerry"
-msgstr "פתיחה ב-CalFerry"
+"Let calferry.com put it in Google Calendar for you, even from your phone."
+msgstr "אפשר להוסיף אותו ל-Google Calendar דרך calferry.com, גם מהטלפון."
 
 #: my_hebrew_dates/templates/hebcal/_calendar_links.html
 msgid "Using a different app, or want a file instead?"
