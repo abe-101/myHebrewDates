@@ -745,3 +745,89 @@ msgstr "שם מלא"
 #: my_hebrew_dates/users/tests/test_views.py my_hebrew_dates/users/views.py
 msgid "Information successfully updated"
 msgstr "הפרטים עודכנו בהצלחה"
+
+#: my_hebrew_dates/hebcal/family_views.py
+msgid "This calendar has too many dates waiting. Ask its owner to go through them, then try again."
+msgstr "יש יותר מדי תאריכים שממתינים בלוח הזה. בקשו ממי שמנהל אותו לעבור עליהם, ואז נסו שוב."
+
+#: my_hebrew_dates/templates/hebcal/_family_link.html
+msgid "Ask family for their dates"
+msgstr "בקשת תאריכים מהמשפחה"
+
+#: my_hebrew_dates/templates/hebcal/_family_link.html
+msgid "Send relatives a link where they can fill in their own dates, no account needed. Nothing goes in the calendar until you add it."
+msgstr "שלחו לקרובים קישור שבו יוכלו למלא את התאריכים שלהם, בלי צורך בחשבון. שום תאריך לא ייכנס ללוח עד שתוסיפו אותו."
+
+#: my_hebrew_dates/templates/hebcal/_family_link.html
+msgid "Share the link"
+msgstr "שיתוף הקישור"
+
+#: my_hebrew_dates/templates/hebcal/_family_link.html
+msgid "Copy the link"
+msgstr "העתקת הקישור"
+
+#: my_hebrew_dates/templates/hebcal/_family_link.html
+msgid "Replace the link"
+msgstr "החלפת הקישור"
+
+#: my_hebrew_dates/templates/hebcal/_family_link.html
+msgid "Turn off the link"
+msgstr "ביטול הקישור"
+
+#: my_hebrew_dates/templates/hebcal/_family_link.html
+msgid "Make a link"
+msgstr "יצירת קישור"
+
+#: my_hebrew_dates/templates/hebcal/_family_link.html
+#, python-format
+msgid "Add your dates to %(name)s"
+msgstr "הוספת התאריכים שלכם ללוח %(name)s"
+
+#: my_hebrew_dates/templates/hebcal/suggest_date.html
+#, python-format
+msgid "Add your dates to <bdi>%(name)s</bdi>"
+msgstr "הוספת התאריכים שלכם ללוח <bdi>%(name)s</bdi>"
+
+#: my_hebrew_dates/templates/hebcal/_suggested_dates.html
+msgid "Add"
+msgstr "הוספה"
+
+#: my_hebrew_dates/templates/hebcal/suggest_date.html
+msgid "Send your Hebrew birthday, anniversary, or a yahrzeit to your family’s calendar. No account needed."
+msgstr "שלחו יום הולדת עברי, יום נישואין או יארצייט ללוח המשפחתי. אין צורך בחשבון."
+
+#: my_hebrew_dates/templates/hebcal/suggest_date.html
+msgid "Sent. Thank you!"
+msgstr "נשלח. תודה!"
+
+#: my_hebrew_dates/templates/hebcal/suggest_date.html
+msgid "It will show up once the calendar’s owner adds it. You can send another one below."
+msgstr "התאריך יופיע אחרי שמי שמנהל את הלוח יוסיף אותו. אפשר לשלוח תאריך נוסף למטה."
+
+#: my_hebrew_dates/templates/hebcal/suggest_date.html
+msgid "Birthdays, anniversaries, and yahrzeits. Send as many as you like, one at a time. The calendar’s owner checks each one first."
+msgstr "ימי הולדת, ימי נישואין וימי יארצייט. אפשר לשלוח כמה שרוצים, אחד בכל פעם. מי שמנהל את הלוח בודק כל תאריך לפני שהוא נוסף."
+
+#: my_hebrew_dates/templates/hebcal/suggest_date.html
+msgid "Leave this empty"
+msgstr "השאירו שדה זה ריק"
+
+#: my_hebrew_dates/templates/hebcal/suggest_date.html
+msgid "Send"
+msgstr "שליחה"
+
+#: my_hebrew_dates/templates/hebcal/suggest_date.html
+msgid "Want Hebrew dates in your own calendar app too?"
+msgstr "רוצים תאריכים עבריים גם באפליקציית לוח השנה שלכם?"
+
+#: my_hebrew_dates/templates/hebcal/suggest_date.html
+msgid "Make your own calendar"
+msgstr "יצירת לוח משלכם"
+
+#: my_hebrew_dates/templates/hebcal/_suggested_dates.html
+#, python-format
+msgid "%(counter)s date waiting for you"
+msgid_plural "%(counter)s dates waiting for you"
+msgstr[0] "תאריך אחד ממתין לכם"
+msgstr[1] "%(counter)s תאריכים ממתינים לכם"
+msgstr[2] "%(counter)s תאריכים ממתינים לכם"

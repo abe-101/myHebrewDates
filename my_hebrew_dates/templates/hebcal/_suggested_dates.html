@@ -1,0 +1,39 @@
+{% load i18n %}
+
+<section class="mb-4">
+  <h2 class="h5 mb-3">
+    {% blocktranslate count counter=suggested_dates|length %}{{ counter }} date waiting for you{% plural %}{{ counter }} dates waiting for you{% endblocktranslate %}
+  </h2>
+  <ul class="list-group">
+    {% for date in suggested_dates %}
+      <li class="list-group-item py-3">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <div>
+            <div class="fw-semibold">{{ date.event_type }} <bdi>{{ date.name }}</bdi></div>
+            <div class="small text-body-secondary">
+              <span lang="he" dir="rtl">{{ date.get_hebrew_date }}</span>
+            </div>
+          </div>
+          <div class="d-flex gap-2">
+            <form method="post"
+                  action="{% url 'hebcal:suggested_date_add' calendar.uuid date.pk %}">
+              {% csrf_token %}
+              <input type="hidden" name="name" value="{{ date.name }}" />
+              <input type="hidden" name="event_type" value="{{ date.event_type }}" />
+              <input type="hidden" name="day" value="{{ date.day }}" />
+              <input type="hidden" name="month" value="{{ date.month }}" />
+              <button type="submit" class="btn btn-primary btn-sm">{% translate "Add" %}</button>
+            </form>
+            <a href="{% url 'hebcal:suggested_date_add' calendar.uuid date.pk %}"
+               class="btn btn-outline-secondary btn-sm">{% translate "Edit" %}</a>
+            <form method="post"
+                  action="{% url 'hebcal:suggested_date_remove' calendar.uuid date.pk %}">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-outline-danger btn-sm">{% translate "Remove" %}</button>
+            </form>
+          </div>
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+</section>
