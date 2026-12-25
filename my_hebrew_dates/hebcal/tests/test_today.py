@@ -1,3 +1,4 @@
+import pytest
 from django.urls import reverse
 
 
@@ -72,3 +73,37 @@ def test_today_stays_english_for_hebrew_users(client, db, hebrew):
 
     assert response.headers["Content-Language"] == "en"
     assert '<html lang="en"' in response.content.decode()
+
+
+@pytest.mark.parametrize(
+    ("visitor_date", "english", "hebrew"),
+    [
+        ("2026-05-31", "Sunday, May 31, 2026", "15 Sivan 5786"),
+        ("2026-06-02", "Tuesday, June 2, 2026", "17 Sivan 5786"),
+    ],
+)
+def test_today_uses_the_date_where_the_visitor_is(
+    client,
+    db,
+    visitor_date,
+    english,
+    hebrew,
+):
+    content = client.get(
+        reverse("hebrew_date_today"),
+        {"date": visitor_date},
+    ).content.decode()
+
+    assert f'data-rendered-date="{visitor_date}"' in content
+    assert f'<p class="lead text-body-secondary mb-0">{english}</p>' in content
+    assert f"<strong>{hebrew}</strong>" in content
+
+
+@pytest.mark.parametrize("not_today", ["2026-05-30", "2026-06-03", "2026-02-30", "x"])
+def test_today_ignores_a_date_that_is_today_nowhere(client, db, not_today):
+    content = client.get(
+        reverse("hebrew_date_today"),
+        {"date": not_today},
+    ).content.decode()
+
+    assert 'data-rendered-date="2026-06-01"' in content

@@ -45,5 +45,14 @@ document.addEventListener('click', function (e) {
   }, 2000);
 });
 
+// The server renders "today" in UTC, so a page about today reloads its content if the visitor is on another day.
+document.addEventListener('DOMContentLoaded', function () {
+  const page = document.querySelector('[data-rendered-date]');
+  const localDate = new Date().toLocaleDateString('sv-SE'); // Swedish dates are YYYY-MM-DD
+  if (page && page.dataset.renderedDate !== localDate) {
+    htmx.ajax('GET', `${location.pathname}?date=${localDate}`, { target: 'main', select: 'main', swap: 'outerHTML' });
+  }
+});
+
 const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
 const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
