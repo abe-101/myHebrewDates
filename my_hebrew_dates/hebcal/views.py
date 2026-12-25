@@ -10,6 +10,7 @@ from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.messages.views import SuccessMessageMixin
 from django.contrib.sites.models import Site
+from django.forms.models import model_to_dict
 from django.http.response import HttpResponse
 from django.shortcuts import get_object_or_404
 from django.shortcuts import redirect
@@ -30,7 +31,7 @@ from django_htmx_modal_forms import HtmxModalUpdateView
 from my_hebrew_dates.hebcal.decorators import requires_htmx
 from my_hebrew_dates.hebcal.forms import CalendarForm
 from my_hebrew_dates.hebcal.forms import HebrewDateForm
-from my_hebrew_dates.hebcal.hebrew_date import hebrew_date_from_english_input
+from my_hebrew_dates.hebcal.forms import initial_from_query
 from my_hebrew_dates.hebcal.models import Calendar
 from my_hebrew_dates.hebcal.models import HebrewDate
 from my_hebrew_dates.hebcal.utils import generate_ical
@@ -174,14 +175,24 @@ def calendar_edit_view(request: HttpRequest, uuid: UUID):
         "calendar": calendar,
         "hebrew_dates": upcoming,
         "search_query": search_query,
+        "suggested_dates": calendar.suggested_dates.order_by("pk"),
+        "domain_name": Site.objects.get_current().domain,
         "is_new": calendar.created > timezone.now() - timedelta(days=30),
     }
     return render(request, "hebcal/calendar_edit.html", context)
 
 
-def hebrew_date_form_view(request: HttpRequest, uuid: UUID, pk: int | None = None):
+def hebrew_date_form_view(
+    request: HttpRequest,
+    uuid: UUID,
+    pk: int | None = None,
+    suggested_pk: int | None = None,
+):
     calendar = get_object_or_404(Calendar, owner=request.user, uuid=uuid)
     hebrew_date = None
+    suggested = None
+    if suggested_pk is not None:
+        suggested = get_object_or_404(calendar.suggested_dates, pk=suggested_pk)
     if pk is not None:
         hebrew_date = get_object_or_404(HebrewDate, calendar=calendar, pk=pk)
 
@@ -191,6 +202,8 @@ def hebrew_date_form_view(request: HttpRequest, uuid: UUID, pk: int | None = Non
             saved = form.save(commit=False)
             saved.calendar = calendar
             saved.save()
+            if suggested:
+                suggested.delete()
             logger.info(
                 "user: %s saved HebrewDate: %s (%s)",
                 request.user,
@@ -203,6 +216,7 @@ def hebrew_date_form_view(request: HttpRequest, uuid: UUID, pk: int | None = Non
                 properties={
                     "calendar_uuid": str(calendar.uuid),
                     "event_type": saved.get_event_type_display(),
+                    "from_family": suggested is not None,
                 },
             )
             if hebrew_date is None:
@@ -219,18 +233,10 @@ def hebrew_date_form_view(request: HttpRequest, uuid: UUID, pk: int | None = Non
                 return redirect("hebcal:hebrew_date_new", uuid=calendar.uuid)
             return redirect("hebcal:calendar_edit", uuid=calendar.uuid)
     else:
-        initial: dict[str, object] = {
-            field: request.GET[field]
-            for field in ("name", "event_type", "day", "month")
-            if field in request.GET
-        }
-        from_english = hebrew_date_from_english_input(
-            request.GET.get("english_date", ""),
-            after_sunset="after_sunset" in request.GET,
-        )
-        if from_english:
-            month, day = from_english
-            initial.update({"month": month, "day": day})
+        initial: dict[str, object] = {}
+        if suggested:
+            initial = model_to_dict(suggested, HebrewDateForm.Meta.fields)
+        initial |= initial_from_query(request.GET)
         form = HebrewDateForm(instance=hebrew_date, initial=initial)
 
     context = {

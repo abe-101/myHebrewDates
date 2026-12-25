@@ -1,6 +1,9 @@
 from django.contrib.auth.decorators import login_not_required
 from django.urls import path
 
+from my_hebrew_dates.hebcal.family_views import family_link_view
+from my_hebrew_dates.hebcal.family_views import remove_suggested_date_view
+from my_hebrew_dates.hebcal.family_views import suggest_date_view
 from my_hebrew_dates.hebcal.views import CalendarDeleteView
 from my_hebrew_dates.hebcal.views import CalendarUpdateModalView
 from my_hebrew_dates.hebcal.views import calendar_detail_view
@@ -21,6 +24,22 @@ urlpatterns = [
         "<uuid:uuid>/dates/<int:pk>/edit/",
         hebrew_date_form_view,
         name="hebrew_date_edit",
+    ),
+    path(
+        "<uuid:uuid>/suggested/<int:suggested_pk>/add/",
+        hebrew_date_form_view,
+        name="suggested_date_add",
+    ),
+    path(
+        "<uuid:uuid>/suggested/<int:suggested_pk>/remove/",
+        remove_suggested_date_view,
+        name="suggested_date_remove",
+    ),
+    path("<uuid:uuid>/family-link/", family_link_view, name="family_link"),
+    path(
+        "family/<uuid:family_link>/",
+        login_not_required(suggest_date_view),
+        name="suggest_date",
     ),
     path(
         "<int:pk>/update-calendar-modal/",

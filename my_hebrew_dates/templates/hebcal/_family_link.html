@@ -1,0 +1,30 @@
+{% load i18n %}
+
+<section id="family-link" class="mt-5">
+  <h2 class="h5 mb-2">{% translate "Ask family for their dates" %}</h2>
+  <p class="text-body-secondary mb-3">
+    {% translate "Send relatives a link where they can fill in their own dates, no account needed. Nothing goes in the calendar until you add it." %}
+  </p>
+  <form method="post"
+        action="{% url 'hebcal:family_link' calendar.uuid %}"
+        class="d-flex flex-wrap gap-2">
+    {% csrf_token %}
+    {% if calendar.family_link %}
+      <button type="button"
+              class="btn btn-outline-primary"
+              data-ph-capture-attribute-calendar-action="share_family_link"
+              data-copy="https://{{ domain_name|lower }}{% url 'hebcal:suggest_date' calendar.family_link %}"
+              data-share-label="{% translate "Share the link" %}"
+              data-share-title="{% blocktranslate with name=calendar.name %}Add your dates to {{ name }}{% endblocktranslate %}">
+        <i class="bi bi-link-45deg me-1"
+           aria-hidden="true"></i><span class="copy-label">{% translate "Copy the link" %}</span>
+      </button>
+      <button type="submit" class="btn btn-link">{% translate "Replace the link" %}</button>
+      <button type="submit" name="turn_off" class="btn btn-link">{% translate "Turn off the link" %}</button>
+    {% else %}
+      <button type="submit" class="btn btn-outline-primary">
+        <i class="bi bi-people me-1" aria-hidden="true"></i>{% translate "Make a link" %}
+      </button>
+    {% endif %}
+  </form>
+</section>
