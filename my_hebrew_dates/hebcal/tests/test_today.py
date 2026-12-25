@@ -62,3 +62,13 @@ def test_sunset_change_names_its_day(client, db):
 
     assert "From sunset on Monday, June 1" in content
     assert "tonight" not in content
+
+
+def test_today_stays_english_for_hebrew_users(client, db, hebrew):
+    response = client.get(
+        reverse("hebrew_date_today"),
+        headers={"Accept-Language": "he"},
+    )
+
+    assert response.headers["Content-Language"] == "en"
+    assert '<html lang="en"' in response.content.decode()

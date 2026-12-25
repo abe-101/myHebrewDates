@@ -43,7 +43,7 @@ urlpatterns = [
     ),
     path(
         "hebrew-date-today/",
-        login_not_required(today_view),
+        login_not_required(english_only(today_view)),
         name="hebrew_date_today",
     ),
     path(
