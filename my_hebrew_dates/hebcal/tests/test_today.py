@@ -1,10 +1,10 @@
 from django.urls import reverse
 
 
-def test_today_shows_the_hebrew_date_in_title_and_page(client, db):
+def test_today_shows_the_hebrew_date(client, db):
     content = client.get(reverse("hebrew_date_today")).content.decode()
 
-    assert "Today's Hebrew Date: 16 Sivan 5786" in content
+    assert "16 Sivan 5786" in content
     assert "ט״ז סיון תשפ״ו" in content  # noqa: RUF001
     assert "Monday, June 1, 2026" in content
 
@@ -45,3 +45,20 @@ def test_every_page_links_to_today(client, db):
     content = client.get(reverse("converter")).content.decode()
 
     assert f'href="{reverse("hebrew_date_today")}"' in content
+
+
+def test_search_snippet_has_no_date_that_can_go_stale(client, db):
+    content = client.get(reverse("hebrew_date_today")).content.decode()
+
+    title = content.split("<title>")[1].split("</title>")[0]
+    description = content.split('name="description"')[1].split("/>")[0]
+    assert "Hebrew Date Today" in title
+    assert "5786" not in title
+    assert "5786" not in description
+
+
+def test_sunset_change_names_its_day(client, db):
+    content = client.get(reverse("hebrew_date_today")).content.decode()
+
+    assert "From sunset on Monday, June 1" in content
+    assert "tonight" not in content

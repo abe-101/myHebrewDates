@@ -1,10 +1,10 @@
 {% extends "base.html" %}
 
 {% block title %}
-  Today's Hebrew Date: {{ hebrew.day }} {{ hebrew.month_name }} {{ hebrew.year }} | My Hebrew Dates
+  Hebrew Date Today: What Is Today's Hebrew Date? | My Hebrew Dates
 {% endblock title %}
 {% block meta_description %}
-  Today, {{ today|date:"l, F j, Y" }}, is {{ hebrew.day }} {{ hebrew.month_name }} {{ hebrew.year }} ({{ hebrew.hebrew_date_string }}) on the Hebrew calendar. See tonight's date after sunset, this week's parsha, and the next Jewish holidays.
+  See today's Hebrew date in English and Hebrew letters, the date after sunset, this week's parsha, and the next Jewish holidays.
 {% endblock meta_description %}
 {% block meta_keywords %}
   hebrew date, hebrew date today, today's hebrew date, jewish date today, hebrew calendar, what is the hebrew date
@@ -26,7 +26,7 @@
         <div class="col-lg-5">
           <div class="card border-0 shadow">
             <div class="card-body p-4">
-              <p class="small text-body-secondary text-uppercase fw-semibold mb-1">From sunset tonight</p>
+              <p class="small text-body-secondary text-uppercase fw-semibold mb-1">From sunset on {{ today|date:"l, F j" }}</p>
               <p class="h4 fw-semibold mb-1">{{ tonight.day }} {{ tonight.month_name }} {{ tonight.year }}</p>
               <p class="mb-0 text-start" lang="he" dir="rtl">{{ tonight.hebrew_date_string }}</p>
               {% if tonight.holiday and tonight.holiday != hebrew.holiday %}
@@ -115,7 +115,7 @@
       <p>
         Today, {{ today|date:"F j, Y" }}, is <strong>{{ hebrew.day }} {{ hebrew.month_name }} {{ hebrew.year }}</strong>,
         written <span lang="he" dir="rtl">{{ hebrew.hebrew_date_string }}</span> in Hebrew.
-        After sunset tonight it becomes {{ tonight.day }} {{ tonight.month_name }}.
+        After sunset it becomes {{ tonight.day }} {{ tonight.month_name }}.
       </p>
       <h2 class="h5">When does the Hebrew date change?</h2>
       <p>
