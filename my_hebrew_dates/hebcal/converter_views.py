@@ -56,6 +56,10 @@ def converter_view(request: HttpRequest):
     if request.user.is_authenticated:
         calendars = Calendar.objects.filter(owner=request.user)
 
+    # Kept in the session because confirming an email address drops ?next=
+    if hebrew_date and not calendars.exists():
+        request.session["converter_date"] = {"day": day, "month": month}
+
     context = {
         "form": form,
         "english_date": request.GET.get("english_date", ""),
