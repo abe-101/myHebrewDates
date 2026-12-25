@@ -6,6 +6,8 @@ repos:
     rev: v6.0.0
     hooks:
       - id: trailing-whitespace
+        # Golden feeds are byte-exact, and a folded line can end in a space
+        exclude: '/tests/golden/'
       - id: end-of-file-fixer
       - id: check-json
       - id: check-toml

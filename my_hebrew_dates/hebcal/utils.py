@@ -15,7 +15,12 @@ if TYPE_CHECKING:
 
 # Constants
 MYHEBREWDATES_URL = "https://myhebrewdates.com"
-CHARJ_URL = "https://charj.cc"
+EVENT_NOTE = (
+    "Sync any calendar link to Google Calendar → "
+    "https://calferry.com/?utm_source=myhebrewdates"
+)
+# Raise this when the text of every event changes, so calendar apps replace their copies
+EVENT_SEQUENCE = 1
 MYHEBREWDATES_DOMAIN = "@myhebrewdates.com"
 # The feed view caches for an hour, so asking clients to come back sooner is pointless
 FEED_REFRESH_INTERVAL = timedelta(hours=6)
@@ -88,17 +93,13 @@ def generate_ical(
             )
             event.add("summary", title)
 
-            base_description = (
-                f"{title}\n\n"
-                f"Keep your credit cards active. Prevent closures → {CHARJ_URL}"
-            )
-            event.add("description", base_description)
+            event.add("description", f"{title}\n\n{EVENT_NOTE}")
             event.add("url", calendar_url)
 
             # Critical for Google Calendar: DTSTAMP, LAST-MODIFIED, and SEQUENCE
             event.add("dtstamp", hebrew_date.modified)
             event.add("last-modified", hebrew_date.modified)
-            event.add("sequence", 0)
+            event.add("sequence", EVENT_SEQUENCE)
 
             # Use VALUE=DATE to mark as all-day event (no time component)
             event.add("dtstart", eng_date, parameters={"value": "DATE"})
@@ -187,16 +188,13 @@ def generate_ical_experimental(
             f"{hebrew_date.event_type} {hebrew_date.name}"
         )
         event.add("summary", title)
-        base_description = (
-            f"{title}\n\nKeep your credit cards active. Prevent closures → {CHARJ_URL}"
-        )
-        event.add("description", base_description)
+        event.add("description", f"{title}\n\n{EVENT_NOTE}")
         event.add("url", calendar_url)
 
         # Critical for Google Calendar: DTSTAMP, LAST-MODIFIED, and SEQUENCE
         event.add("dtstamp", hebrew_date.modified)
         event.add("last-modified", hebrew_date.modified)
-        event.add("sequence", 0)
+        event.add("sequence", EVENT_SEQUENCE)
 
         # Use VALUE=DATE to mark as all-day event (no time component)
         event.add("dtstart", eng_date, parameters={"value": "DATE"})
