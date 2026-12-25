@@ -129,3 +129,17 @@ def test_older_calendar_does_not_nag_about_subscribing(client, user, frozen_cloc
     ).content.decode()
 
     assert NEXT_STEP not in content
+
+
+def test_android_is_pointed_to_calferry_first(client, user):
+    calendar = Calendar.objects.create(name="Family", owner=user)
+
+    content = client.get(
+        reverse("hebcal:calendar_detail", args=[calendar.uuid]),
+    ).content.decode()
+
+    [suggested] = re.findall(
+        r'data-suggest="android"\s+data-ph-capture-attribute-calendar-action="(\w+)"',
+        content,
+    )
+    assert suggested == "open_in_calferry"

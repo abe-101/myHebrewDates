@@ -3,14 +3,13 @@
 <div id="calendarLinks">
   <div class="d-flex flex-column gap-2 mb-3">
     <a class="app-option d-flex align-items-center gap-3 p-3 border rounded-3 link-body-emphasis text-decoration-none"
-       data-suggest="android"
        data-ph-capture-attribute-calendar-action="subscribe_google"
        href="https://www.google.com/calendar/render?cid=http%3A%2F%2F{{ domain_name|lower }}{% url 'hebcal:calendar_file' calendar.uuid %}?alarm={{ alarm_time }}"
        target="_blank"
        rel="noopener noreferrer">
       <i class="bi bi-google fs-4" aria-hidden="true"></i>
       <span class="flex-grow-1">
-        <span class="d-block fw-semibold">Google Calendar <span class="suggested-badge badge bg-primary-subtle text-primary-emphasis ms-1">{% translate "Suggested" %}</span></span>
+        <span class="d-block fw-semibold">Google Calendar</span>
         <span class="small text-body-secondary">{% translate "Opens Google Calendar in your browser. Click “Add calendar” there." %}</span>
       </span>
       <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
@@ -52,6 +51,20 @@
       </span>
       <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
     </a>
+    {% url 'hebcal:calendar_file' calendar.uuid as feed_path %}
+    <a class="app-option d-flex align-items-center gap-3 p-3 border rounded-3 link-body-emphasis text-decoration-none"
+       data-suggest="android"
+       data-ph-capture-attribute-calendar-action="open_in_calferry"
+       href="https://calferry.com/c/add/?url=https%3A%2F%2F{{ domain_name|lower|urlencode:"" }}{{ feed_path|urlencode:"" }}%3Falarm%3D{{ alarm_time|urlencode:"" }}%26experimental%3D1&amp;utm_source=myhebrewdates"
+       target="_blank"
+       rel="noopener noreferrer">
+      <i class="bi bi-google fs-4" aria-hidden="true"></i>
+      <span class="flex-grow-1">
+        <span class="d-block fw-semibold">Google Calendar + CalFerry <span class="suggested-badge badge bg-primary-subtle text-primary-emphasis ms-1">{% translate "Suggested" %}</span></span>
+        <span class="small text-body-secondary">{% translate "Let calferry.com put it in Google Calendar for you, even from your phone." %}</span>
+      </span>
+      <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+    </a>
   </div>
   <p class="small text-body-secondary mb-3">
     {% blocktranslate trimmed with link_start='<a href="https://calendar.google.com/calendar/syncselect" target="_blank" rel="noopener noreferrer">' link_end="</a>" %}
@@ -59,21 +72,6 @@
       {{ link_start }}Google’s sync settings{{ link_end }}.
     {% endblocktranslate %}
   </p>
-  <div class="small text-body-secondary mb-3">
-    <p class="mb-2">
-      {% blocktranslate trimmed %}
-        Not showing up in Google Calendar? Let calferry.com put it there for you, even from your phone.
-      {% endblocktranslate %}
-    </p>
-    {% url 'hebcal:calendar_file' calendar.uuid as feed_path %}
-    <a class="btn btn-sm btn-outline-primary"
-       data-ph-capture-attribute-calendar-action="open_in_calferry"
-       href="https://calferry.com/c/add/?url=https%3A%2F%2F{{ domain_name|lower|urlencode:"" }}{{ feed_path|urlencode:"" }}%3Falarm%3D{{ alarm_time|urlencode:"" }}%26experimental%3D1&amp;utm_source=myhebrewdates"
-       target="_blank"
-       rel="noopener noreferrer">
-      {% translate "Open in CalFerry" %} <i class="bi bi-box-arrow-up-right ms-1" aria-hidden="true"></i>
-    </a>
-  </div>
   <details>
     <summary class="small">{% translate "Using a different app, or want a file instead?" %}</summary>
     <div class="pt-3">
