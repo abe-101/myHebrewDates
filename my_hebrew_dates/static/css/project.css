@@ -13,7 +13,7 @@
 
 span.asteriskField {
   color: red;
-  margin-left: 0.25em; /* This adds a space before the asterisk */
+  margin-inline-start: 0.25em; /* This adds a space before the asterisk */
 }
 
 .smooth {
@@ -29,6 +29,10 @@ span.asteriskField {
 .fade-me-in {
   opacity: 1;
   transition: opacity 0.25s ease-out;
+}
+
+[dir="rtl"] .bi-arrow-left::before {
+  transform: scaleX(-1);
 }
 
 .text-pre-line {

@@ -14,8 +14,9 @@ FEED_ROUTES = {"hebcal:calendar_file", "hebcal:legacy_calendar_file"}
 class RequestContextFilter(logging.Filter):
     def filter(self, record):
         context = request_context.get() or {}
-        record.request_id = context.get("request_id")
-        record.user_id = context.get("user_id")
+        for key, value in context.items():
+            if value is not None:
+                setattr(record, key, value)
         return True
 
 

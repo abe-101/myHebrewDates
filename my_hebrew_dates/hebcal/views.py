@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING
 from typing import cast
 
 import posthog
+from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.messages.views import SuccessMessageMixin
@@ -15,7 +16,10 @@ from django.shortcuts import redirect
 from django.shortcuts import render
 from django.urls import reverse_lazy
 from django.utils import timezone
+from django.utils import translation
 from django.utils.http import content_disposition_header
+from django.utils.translation import gettext
+from django.utils.translation import gettext_lazy as _
 from django.views.decorators.cache import cache_control
 from django.views.decorators.http import conditional_page
 from django.views.decorators.http import require_POST
@@ -74,7 +78,10 @@ def create_calendar_view(request: HttpRequest):
             calendar = form.save(commit=False)
             calendar.owner = request.user
             calendar.save()
-            messages.success(request, f"{calendar.name} created successfully.")
+            messages.success(
+                request,
+                gettext("%(name)s created successfully.") % {"name": calendar.name},
+            )
             logger.info(
                 "user: %s created Calendar: %s (%s)",
                 request.user,
@@ -87,7 +94,7 @@ def create_calendar_view(request: HttpRequest):
                 properties={"calendar_uuid": str(calendar.uuid)},
             )
             return redirect("hebcal:calendar_edit", uuid=calendar.uuid)
-        messages.error(request, "Please correct the errors in the form.")
+        messages.error(request, gettext("Please correct the errors in the form."))
         logger.warning(
             "user: %s attempted to create a calendar with invalid form data. "
             "Errors: %s",
@@ -112,9 +119,11 @@ class CalendarUpdateModalView(  # type: ignore[misc]
     modal_size = "md"
     form_class = CalendarForm
     detail_template_name = "hebcal/_calendar_name.html"
-    modal_title = "Calendar settings"
-    success_message = "Calendar settings saved"
+    success_message = _("Calendar settings saved")
     login_url = reverse_lazy("users:redirect")
+
+    def get_modal_title(self):
+        return gettext("Calendar settings")
 
     def get_queryset(self):
         return Calendar.objects.filter(owner=cast("User", self.request.user))
@@ -186,9 +195,15 @@ def hebrew_date_form_view(request: HttpRequest, uuid: UUID, pk: int | None = Non
                 },
             )
             if hebrew_date is None:
-                messages.success(request, f"Added {saved.get_formatted_name()}.")
+                messages.success(
+                    request,
+                    gettext("Added %(name)s.") % {"name": saved.get_formatted_name()},
+                )
             else:
-                messages.success(request, f"Saved {saved.get_formatted_name()}.")
+                messages.success(
+                    request,
+                    gettext("Saved %(name)s.") % {"name": saved.get_formatted_name()},
+                )
             if "add_another" in request.POST:
                 return redirect("hebcal:hebrew_date_new", uuid=calendar.uuid)
             return redirect("hebcal:calendar_edit", uuid=calendar.uuid)
@@ -238,7 +253,7 @@ def delete_hebrew_date_htmx(request: HttpRequest, uuid: UUID, pk: int):
             "event_type": hebrew_date.get_event_type_display(),
         },
     )
-    messages.success(request, f"Removed {formatted_name}.")
+    messages.success(request, gettext("Removed %(name)s.") % {"name": formatted_name})
     return HttpResponse()
 
 
@@ -310,18 +325,21 @@ def calendar_file(request, uuid: UUID):
         disable_geoip=True,
     )
 
-    if experimental:
-        calendar_str = generate_ical_experimental(
-            model_calendar=calendar,
-            alarm_trigger=alarm_trigger,
-        )
-    else:
-        calendar_str = generate_ical(
-            model_calendar=calendar,
-            alarm_trigger=alarm_trigger,
-        )
+    with translation.override(settings.LANGUAGE_CODE):
+        if experimental:
+            calendar_str = generate_ical_experimental(
+                model_calendar=calendar,
+                alarm_trigger=alarm_trigger,
+            )
+        else:
+            calendar_str = generate_ical(
+                model_calendar=calendar,
+                alarm_trigger=alarm_trigger,
+            )
 
     response = HttpResponse(calendar_str, content_type="text/calendar")
+    # LocaleMiddleware only sets this when the view has not.
+    response.headers["Content-Language"] = settings.LANGUAGE_CODE
     response["Content-Disposition"] = content_disposition_header(
         as_attachment=True,
         filename=f"{calendar.name}.ics",

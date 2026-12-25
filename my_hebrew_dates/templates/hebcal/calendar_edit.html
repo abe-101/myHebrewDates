@@ -1,14 +1,16 @@
 {% extends "base.html" %}
 
+{% load i18n %}
+
 {% block title %}
-  Dates in {{ calendar.name }}
+  {% blocktranslate with name=calendar.name %}Dates in {{ name }}{% endblocktranslate %}
 {% endblock title %}
 {% block content %}
   {% include "hebcal/_calendar_header.html" with active_tab="dates" %}
   <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
     <a href="{% url 'hebcal:hebrew_date_new' calendar.uuid %}"
        class="btn btn-primary">
-      <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Add a date
+      <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>{% translate "Add a date" %}
     </a>
     {% if hebrew_dates or search_query %}
       <form method="get"
@@ -23,8 +25,8 @@
                type="search"
                name="search"
                value="{{ search_query }}"
-               placeholder="Search by name"
-               aria-label="Search by name" />
+               placeholder="{% translate "Search by name" %}"
+               aria-label="{% translate "Search by name" %}" />
       </form>
     {% endif %}
   </div>
@@ -35,22 +37,25 @@
           <li class="list-group-item py-3">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
               <div>
-                <div class="fw-semibold">{{ hebrew_date.event_type }} {{ hebrew_date.name }}</div>
+                <div class="fw-semibold">{{ hebrew_date.event_type }} <bdi>{{ hebrew_date.name }}</bdi></div>
                 <div class="small text-body-secondary">
                   <span lang="he" dir="rtl">{{ hebrew_date.get_hebrew_date }}</span>
-                  {% if next_date %}· Next: {{ next_date|date:"D, M j, Y" }}{% endif %}
+                  {% if next_date %}
+                    {% translate "D, M j, Y" context "date format" as next_date_format %}
+                    · {% blocktranslate with date=next_date|date:next_date_format %}Next: {{ date }}{% endblocktranslate %}
+                  {% endif %}
                 </div>
               </div>
               <div class="d-flex gap-2">
                 <a href="{% url 'hebcal:hebrew_date_edit' calendar.uuid hebrew_date.pk %}"
-                   class="btn btn-outline-secondary btn-sm">Edit</a>
+                   class="btn btn-outline-secondary btn-sm">{% translate "Edit" %}</a>
                 <button type="button"
                         class="btn btn-outline-danger btn-sm"
                         hx-post="{% url 'hebcal:delete_hebrew_date_htmx' uuid=calendar.uuid pk=hebrew_date.pk %}"
                         hx-target="closest li"
-                        hx-swap="outerHTML"
-                        hx-confirm="Remove {{ hebrew_date.get_formatted_name }}? It will disappear from everyone's calendar.">
-                  Remove
+                        hx-swap="delete"
+                        hx-confirm="{% blocktranslate with name=hebrew_date.get_formatted_name %}Remove {{ name }}? It will disappear from everyone's calendar.{% endblocktranslate %}">
+                  {% translate "Remove" %}
                 </button>
               </div>
             </div>
@@ -58,9 +63,13 @@
         {% endfor %}
       </ul>
     {% elif search_query %}
-      <p class="text-body-secondary">No dates match “{{ search_query }}”.</p>
+      <p class="text-body-secondary">
+        {% blocktranslate with query=search_query %}No dates match “{{ query }}”.{% endblocktranslate %}
+      </p>
     {% else %}
-      <p class="text-body-secondary">No dates yet. Add a birthday, anniversary, or yahrzeit to get started.</p>
+      <p class="text-body-secondary">
+        {% translate "No dates yet. Add a birthday, anniversary, or yahrzeit to get started." %}
+      </p>
     {% endif %}
   </div>
 {% endblock content %}

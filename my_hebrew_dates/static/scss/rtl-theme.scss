@@ -1,0 +1,164 @@
+// Right-to-left pages load Bootstrap's own RTL build from the CDN, which has
+// Bootstrap's stock theme. This file puts ours back on top: the CSS variables,
+// and every rule where Bootstrap compiles a theme value in directly. None of
+// these rules depends on direction. test_rtl_theme.py fails if a themed rule
+// is missing here.
+@import "bootstrap/functions";
+@import "theme-variables";
+@import "bootstrap/variables";
+@import "bootstrap/variables-dark";
+@import "bootstrap/maps";
+@import "bootstrap/mixins";
+@import "bootstrap/root";
+@import "bootstrap/forms/form-range";
+@import "bootstrap/helpers/colored-links";
+@import "bootstrap/helpers/color-bg";
+
+h1, .h1, h2, .h2, h3, .h3, h4, .h4, h5, .h5, h6, .h6 {
+  font-weight: $headings-font-weight;
+}
+
+a {
+  text-decoration: $link-decoration;
+
+  &:hover {
+    text-decoration: $link-hover-decoration;
+  }
+}
+
+.btn:hover,
+.card-link:hover,
+.dropdown-item:hover,
+.dropdown-item:focus,
+.nav-link:hover,
+.nav-link:focus,
+.navbar-brand:hover,
+.navbar-brand:focus,
+.page-link:hover {
+  text-decoration: if($link-hover-decoration == underline, none, null);
+}
+
+@each $color, $value in $theme-colors {
+  .btn-#{$color} {
+    @if $color == "light" {
+      @include button-variant(
+        $value,
+        $value,
+        $hover-background: shade-color($value, $btn-hover-bg-shade-amount),
+        $hover-border: shade-color($value, $btn-hover-border-shade-amount),
+        $active-background: shade-color($value, $btn-active-bg-shade-amount),
+        $active-border: shade-color($value, $btn-active-border-shade-amount)
+      );
+    } @else if $color == "dark" {
+      @include button-variant(
+        $value,
+        $value,
+        $hover-background: tint-color($value, $btn-hover-bg-tint-amount),
+        $hover-border: tint-color($value, $btn-hover-border-tint-amount),
+        $active-background: tint-color($value, $btn-active-bg-tint-amount),
+        $active-border: tint-color($value, $btn-active-border-tint-amount)
+      );
+    } @else {
+      @include button-variant($value, $value);
+    }
+  }
+
+  .btn-outline-#{$color} {
+    @include button-outline-variant($value);
+  }
+}
+
+.btn-link {
+  --#{$prefix}btn-focus-shadow-rgb: #{$btn-link-focus-shadow-rgb};
+  text-decoration: $link-decoration;
+
+  &:hover,
+  &:focus-visible {
+    text-decoration: $link-hover-decoration;
+  }
+}
+
+.btn-close {
+  --#{$prefix}btn-close-focus-shadow: #{$btn-close-focus-shadow};
+}
+
+.accordion {
+  --#{$prefix}accordion-btn-active-icon: #{escape-svg($accordion-button-active-icon)};
+  --#{$prefix}accordion-btn-focus-box-shadow: #{$accordion-button-focus-box-shadow};
+}
+
+.dropdown-menu {
+  --#{$prefix}dropdown-link-active-bg: #{$dropdown-link-active-bg};
+}
+
+.dropdown-menu-dark {
+  --#{$prefix}dropdown-link-active-bg: #{$dropdown-dark-link-active-bg};
+}
+
+.list-group {
+  --#{$prefix}list-group-active-bg: #{$list-group-active-bg};
+  --#{$prefix}list-group-active-border-color: #{$list-group-active-border-color};
+}
+
+.nav-link:focus-visible {
+  box-shadow: $nav-link-focus-box-shadow;
+}
+
+.nav-pills {
+  --#{$prefix}nav-pills-link-active-bg: #{$nav-pills-link-active-bg};
+}
+
+.pagination {
+  --#{$prefix}pagination-focus-box-shadow: #{$pagination-focus-box-shadow};
+  --#{$prefix}pagination-active-bg: #{$pagination-active-bg};
+  --#{$prefix}pagination-active-border-color: #{$pagination-active-border-color};
+}
+
+.progress,
+.progress-stacked {
+  --#{$prefix}progress-bar-bg: #{$progress-bar-bg};
+}
+
+@each $color, $value in $table-variants {
+  @include table-variant($color, $value);
+}
+
+.form-control:focus {
+  border-color: $input-focus-border-color;
+  box-shadow: $input-focus-box-shadow;
+}
+
+.form-select:focus {
+  border-color: $form-select-focus-border-color;
+  box-shadow: $form-select-focus-box-shadow;
+}
+
+.form-check-input {
+  &:focus {
+    border-color: $form-check-input-focus-border;
+    box-shadow: $form-check-input-focus-box-shadow;
+  }
+
+  &:checked {
+    background-color: $form-check-input-checked-bg-color;
+    border-color: $form-check-input-checked-border-color;
+  }
+
+  &[type="checkbox"]:indeterminate {
+    background-color: $form-check-input-indeterminate-bg-color;
+    border-color: $form-check-input-indeterminate-border-color;
+  }
+}
+
+.form-switch .form-check-input:focus {
+  --#{$prefix}form-switch-bg: #{escape-svg($form-switch-focus-bg-image)};
+}
+
+@include color-mode(dark) {
+  .accordion-button::after {
+    --#{$prefix}accordion-btn-icon: #{escape-svg($accordion-button-icon-dark)};
+    --#{$prefix}accordion-btn-active-icon: #{escape-svg($accordion-button-active-icon-dark)};
+  }
+}
+
+@import "theme-overrides";

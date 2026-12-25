@@ -7,7 +7,7 @@
 {% endblock css %}
 {% block title %}
   {% block head_title %}
-    {% trans "Sign In" %}
+    {% translate "Sign In" %}
   {% endblock head_title %}
 {% endblock title %}
 {% block body %}
@@ -25,7 +25,7 @@
                 <button type="button"
                         class="btn-close"
                         data-bs-dismiss="alert"
-                        aria-label="Close"></button>
+                        aria-label="{% translate "Close" %}"></button>
               </div>
             {% endfor %}
           {% endif %}
