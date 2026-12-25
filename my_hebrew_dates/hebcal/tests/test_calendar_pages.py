@@ -7,6 +7,7 @@ from django.contrib.sites.models import Site
 from django.urls import reverse
 
 from my_hebrew_dates.hebcal.models import Calendar
+from my_hebrew_dates.hebcal.models import HebrewDate
 
 
 def test_owner_sees_settings_tabs_and_sharing(client, user):
@@ -87,3 +88,44 @@ def test_preview_loads_the_hebrew_calendar_locale_in_hebrew(client, user, hebrew
 
     assert HEBREW_CALENDAR_LOCALE in hebrew_page.content.decode()
     assert HEBREW_CALENDAR_LOCALE not in english_page.content.decode()
+
+
+NEXT_STEP = "Subscribe once and every date shows up in your calendar app"
+
+
+def test_new_calendar_with_a_date_points_to_subscribing(client, user):
+    calendar = Calendar.objects.create(name="Family", owner=user)
+    client.force_login(user)
+    url = reverse("hebcal:calendar_edit", args=[calendar.uuid])
+
+    empty = client.get(url).content.decode()
+    HebrewDate.objects.create(
+        calendar=calendar,
+        name="Rivka",
+        month=2,
+        day=23,
+        event_type="🎂",
+    )
+    with_date = client.get(url).content.decode()
+
+    assert NEXT_STEP not in empty
+    assert NEXT_STEP in with_date
+
+
+def test_older_calendar_does_not_nag_about_subscribing(client, user, frozen_clock):
+    calendar = Calendar.objects.create(name="Family", owner=user)
+    HebrewDate.objects.create(
+        calendar=calendar,
+        name="Rivka",
+        month=2,
+        day=23,
+        event_type="🎂",
+    )
+    frozen_clock.move_to("2026-07-02 12:00:00 +0000")
+    client.force_login(user)
+
+    content = client.get(
+        reverse("hebcal:calendar_edit", args=[calendar.uuid]),
+    ).content.decode()
+
+    assert NEXT_STEP not in content

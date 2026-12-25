@@ -164,6 +164,7 @@ def calendar_edit_view(request: HttpRequest, uuid: UUID):
         "calendar": calendar,
         "hebrew_dates": upcoming,
         "search_query": search_query,
+        "is_new": calendar.created > timezone.now() - timedelta(days=30),
     }
     return render(request, "hebcal/calendar_edit.html", context)
 
