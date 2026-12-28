@@ -48,6 +48,11 @@ A subscriber sees a change after two delays:
 The app controls the second delay. Google Calendar uses its own schedule and ignores the refresh interval in the feed.
 Nothing on our side makes Google show a change immediately.
 
+CalFerry skips the second delay too. When a user saves or deletes a date, or changes the calendar's settings, the view
+sends the `.ics` URL to CalFerry (`hebcal/calferry.py`), which then fetches the feed. The ping goes out after the commit,
+because an earlier fetch would still read the old data. Changes from the admin or the CSV import send no ping, and a
+failed ping is not retried. CalFerry's own check every 15 minutes finds those changes.
+
 ## Decisions and their reasons
 
 - **The same feed for every app.** The feed once used a different time zone for Google, based on the User-Agent.

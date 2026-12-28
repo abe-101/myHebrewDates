@@ -10,6 +10,7 @@ from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.messages.views import SuccessMessageMixin
 from django.contrib.sites.models import Site
+from django.db import transaction
 from django.http.response import HttpResponse
 from django.shortcuts import get_object_or_404
 from django.shortcuts import redirect
@@ -27,6 +28,7 @@ from django.views.decorators.http import require_POST
 from django.views.generic.edit import DeleteView
 from django_htmx_modal_forms import HtmxModalUpdateView
 
+from my_hebrew_dates.hebcal.calferry import ping_calferry
 from my_hebrew_dates.hebcal.decorators import requires_htmx
 from my_hebrew_dates.hebcal.forms import CalendarForm
 from my_hebrew_dates.hebcal.forms import HebrewDateForm
@@ -140,6 +142,7 @@ class CalendarUpdateModalView(  # type: ignore[misc]
 
     def form_valid(self, form):
         response = super().form_valid(form)
+        transaction.on_commit(lambda: ping_calferry(self.object))
         posthog.capture(
             "calendar_updated",
             distinct_id=str(self.request.user.pk),
@@ -191,6 +194,7 @@ def hebrew_date_form_view(request: HttpRequest, uuid: UUID, pk: int | None = Non
             saved = form.save(commit=False)
             saved.calendar = calendar
             saved.save()
+            transaction.on_commit(lambda: ping_calferry(calendar))
             logger.info(
                 "user: %s saved HebrewDate: %s (%s)",
                 request.user,
@@ -250,6 +254,7 @@ def delete_hebrew_date_htmx(request: HttpRequest, uuid: UUID, pk: int):
     hebrew_date = get_object_or_404(HebrewDate, calendar=calendar, pk=pk)
     formatted_name = hebrew_date.get_formatted_name()
     hebrew_date.delete()
+    transaction.on_commit(lambda: ping_calferry(calendar))
     logger.info(
         "user: %s deleted HebrewDate: %s (%s)",
         request.user,
