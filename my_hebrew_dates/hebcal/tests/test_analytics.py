@@ -85,6 +85,7 @@ def test_journey_is_captured_under_the_user_then_the_calendar(
         ("macOS/15.1 (24B83) dataaccessd/1.0", "apple"),
         ("Microsoft Exchange (Windows NT 10.0; Win64; x64)", "outlook"),
         ("Mozilla/5.0 (X11; Linux x86_64) Firefox/130.0", "browser"),
+        ("CalFerry/1.0 (+https://calferry.com)", "calferry"),
         ("", "other"),
     ],
 )
