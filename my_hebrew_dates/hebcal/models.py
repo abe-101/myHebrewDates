@@ -107,6 +107,13 @@ class Calendar(TimeStampedModel):
         help_text="Select the timezone that matches your local time. This ensures your events show up at the correct times.",  # noqa: E501
     )
     calendar_file_str = models.TextField(blank=True, null=True)
+    family_link = models.UUIDField(
+        null=True,
+        blank=True,
+        unique=True,
+        editable=False,
+        help_text="Secret in the link where relatives send their own dates.",
+    )
 
     def __str__(self):
         return self.name
@@ -115,7 +122,7 @@ class Calendar(TimeStampedModel):
         return reverse("hebcal:calendar_edit", kwargs={"uuid": self.uuid})
 
 
-class HebrewDate(TimeStampedModel):
+class BaseHebrewDate(TimeStampedModel):
     name = models.CharField(
         max_length=64,
         help_text="Enter the name of the person associated with this event.",
@@ -143,12 +150,8 @@ class HebrewDate(TimeStampedModel):
         "or Yartzeit.",
     )
 
-    calendar = models.ForeignKey(
-        "hebcal.Calendar",
-        on_delete=models.CASCADE,
-        related_name="calendarOf",
-        help_text="Select the calendar to which this event belongs.",
-    )
+    class Meta:
+        abstract = True
 
     def __str__(self):
         return self.name
@@ -173,17 +176,10 @@ class HebrewDate(TimeStampedModel):
                 },
             )
 
-    def get_absolute_url(self):
-        return reverse("hebcal:calendar_edit", kwargs={"uuid": self.calendar.uuid})
-
     def get_hebrew_date(self):
         hebrew_month = self.get_month_display()
         hebrew_day = self.get_day_display()
         return f"{hebrew_day} {hebrew_month}"
-
-    def get_english_dates(self):
-        hebrew_str = f"{self.month}-{self.day}"
-        return hebrew_to_english_dict.get(hebrew_str)
 
     def get_formatted_name(self):
         name = " ".join(word.capitalize() for word in self.name.split())
@@ -194,6 +190,22 @@ class HebrewDate(TimeStampedModel):
             "name": name,
             "event_type": gettext(event_type),
         }
+
+
+class HebrewDate(BaseHebrewDate):
+    calendar = models.ForeignKey(
+        "hebcal.Calendar",
+        on_delete=models.CASCADE,
+        related_name="calendarOf",
+        help_text="Select the calendar to which this event belongs.",
+    )
+
+    def get_absolute_url(self):
+        return reverse("hebcal:calendar_edit", kwargs={"uuid": self.calendar.uuid})
+
+    def get_english_dates(self):
+        hebrew_str = f"{self.month}-{self.day}"
+        return hebrew_to_english_dict.get(hebrew_str)
 
     @staticmethod
     def _month_to_rfc(month: int) -> int | str:
@@ -239,6 +251,19 @@ class HebrewDate(TimeStampedModel):
         if self.day == LONG_MONTH_DAY:
             return "BACKWARD"
         return ""
+
+
+class SuggestedDate(BaseHebrewDate):
+    """
+    A date a relative sent in. It has its own table, so that it cannot reach
+    the feed before the owner adds it.
+    """
+
+    calendar = models.ForeignKey(
+        "hebcal.Calendar",
+        on_delete=models.CASCADE,
+        related_name="suggested_dates",
+    )
 
 
 @receiver(post_delete, sender=HebrewDate)

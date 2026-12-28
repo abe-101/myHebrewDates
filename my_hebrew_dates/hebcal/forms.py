@@ -6,10 +6,12 @@ from django.utils.translation import gettext
 from django.utils.translation import gettext_lazy as _
 from django.utils.translation import pgettext_lazy
 
+from .hebrew_date import hebrew_date_from_english_input
 from .models import Calendar
 from .models import HebrewDate
 from .models import HebrewDayEnum
 from .models import HebrewMonthEnum
+from .models import SuggestedDate
 
 # The names pyluach uses, in this app's month order. Translate each one to the
 # month as HebrewMonthEnum labels it, so the month then shows once.
@@ -91,6 +93,26 @@ class HebrewDateForm(forms.ModelForm):
         ]
         cast("forms.ChoiceField", self.fields["day"]).choices = day_choices()
         cast("forms.ChoiceField", self.fields["month"]).choices = month_choices()
+
+
+def initial_from_query(params):
+    initial: dict[str, object] = {
+        field: params[field] for field in HebrewDateForm.Meta.fields if field in params
+    }
+    from_english = hebrew_date_from_english_input(
+        params.get("english_date", ""),
+        after_sunset="after_sunset" in params,
+    )
+    if from_english:
+        initial["month"], initial["day"] = from_english
+    return initial
+
+
+class SuggestedDateForm(HebrewDateForm):
+    leave_this_empty = forms.CharField(required=False)
+
+    class Meta(HebrewDateForm.Meta):
+        model = SuggestedDate  # type: ignore[assignment]
 
 
 class HebrewDateLookupForm(forms.ModelForm):

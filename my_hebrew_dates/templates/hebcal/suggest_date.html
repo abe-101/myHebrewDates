@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% load i18n %}
+
+{% block title %}
+  {% blocktranslate with name=calendar.name %}Add your dates to {{ name }}{% endblocktranslate %}
+{% endblock title %}
+{% block meta_description %}
+  {% translate "Send your Hebrew birthday, anniversary, or a yahrzeit to your family’s calendar. No account needed." %}
+{% endblock meta_description %}
+{% block content %}
+  <div class="row">
+    <div class="col-md-8 col-lg-6">
+      {% if sent %}
+        <div class="p-3 mb-4 border rounded-3 bg-primary-subtle text-primary-emphasis"
+             role="status">
+          <p class="fw-semibold mb-1">{% translate "Sent. Thank you!" %}</p>
+          <p class="mb-0">
+            {% translate "It will show up once the calendar’s owner adds it. You can send another one below." %}
+          </p>
+        </div>
+      {% endif %}
+      <h1 class="h3 fw-semibold mb-2">
+        {% blocktranslate with name=calendar.name %}Add your dates to <bdi>{{ name }}</bdi>{% endblocktranslate %}
+      </h1>
+      <p class="text-body-secondary mb-4">
+        {% translate "Birthdays, anniversaries, and yahrzeits. Send as many as you like, one at a time. The calendar’s owner checks each one first." %}
+      </p>
+      <form method="post"
+            action="{% url 'hebcal:suggest_date' calendar.family_link %}"
+            id="hebrew-date-form">
+        {% csrf_token %}
+        {% for error in form.non_field_errors %}<div class="alert alert-warning">{{ error }}</div>{% endfor %}
+        {% include "hebcal/_hebrew_date_fields.html" %}
+        <div class="d-none" aria-hidden="true">
+          <label for="id_leave_this_empty">{% translate "Leave this empty" %}</label>
+          <input type="text"
+                 id="id_leave_this_empty"
+                 name="leave_this_empty"
+                 tabindex="-1"
+                 autocomplete="off" />
+        </div>
+        <button type="submit" class="btn btn-primary">{% translate "Send" %}</button>
+      </form>
+      {% if sent and not user.is_authenticated %}
+        <p class="mt-5 mb-2">{% translate "Want Hebrew dates in your own calendar app too?" %}</p>
+        <a href="{% url 'account_signup' %}"
+           class="btn btn-outline-primary">{% translate "Make your own calendar" %}</a>
+      {% endif %}
+    </div>
+  </div>
+{% endblock content %}
