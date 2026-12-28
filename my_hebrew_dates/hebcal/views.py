@@ -314,7 +314,9 @@ def calendar_file(request, uuid: UUID):
     experimental = request.GET.get("experimental", "").lower() not in {"", "0", "false"}
 
     client = "other"
-    if user_agent.startswith("Google-Calendar-Importer"):
+    if user_agent.startswith("CalFerry/"):
+        client = "calferry"
+    elif user_agent.startswith("Google-Calendar-Importer"):
         client = "google"
     elif "dataaccessd" in user_agent or "CalendarAgent" in user_agent:
         client = "apple"
