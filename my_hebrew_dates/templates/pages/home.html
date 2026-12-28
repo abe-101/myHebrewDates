@@ -4,7 +4,7 @@
   Hebrew Birthday and Yahrzeit Calendar | My Hebrew Dates
 {% endblock title %}
 {% block meta_description %}
-  Add Hebrew birthdays, anniversaries, and yahrzeits once, and they show up on the right English date every year in Google Calendar, Apple Calendar, or Outlook.
+  Add Hebrew birthdays, wedding anniversaries, and yahrzeits once. See them every year in Google Calendar, Apple Calendar, or Outlook. Free to share with family.
 {% endblock meta_description %}
 {% block main %}
   <script type="application/ld+json">
@@ -13,7 +13,7 @@
       "@type": "WebApplication",
       "name": "My Hebrew Dates",
       "url": "https://myhebrewdates.com/",
-      "description": "Add Hebrew birthdays, anniversaries, and yahrzeits once, and they show up on the right English date every year in Google Calendar, Apple Calendar, or Outlook.",
+      "description": "Add Hebrew birthdays, wedding anniversaries, and yahrzeits once. See them every year in Google Calendar, Apple Calendar, or Outlook. Free to share with family.",
       "applicationCategory": "LifestyleApplication",
       "operatingSystem": "Any",
       "offers": {
@@ -24,19 +24,18 @@
     }
   </script>
   <section class="bg-body-tertiary border-bottom">
-    <div class="container py-5">
-      <div class="row gy-5 align-items-center py-lg-4">
+    <div class="container py-4 py-lg-5">
+      <div class="row gy-4 align-items-center py-lg-4">
         <div class="col-lg-6">
-          <span class="brand-logo text-primary display-3 mb-3" aria-hidden="true"></span>
-          <h1 class="display-5 fw-semibold mb-3">Hebrew birthdays, anniversaries, and yahrzeits in your calendar</h1>
+          <h1 class="display-5 fw-semibold mb-3">Hebrew birthdays and yahrzeits in your calendar</h1>
           <p class="lead text-body-secondary mb-4">
-            Add each date once, by its Hebrew date. Every year it shows up on the right English day in Google Calendar, Apple Calendar, or Outlook.
+            Add birthdays, anniversaries, and yahrzeits once. See them on the right day every year in Google Calendar, Apple Calendar, or Outlook.
           </p>
           {% if user.is_authenticated %}
             <a href="{% url 'hebcal:calendar_list' %}"
                class="btn btn-primary btn-lg">Go to my calendars</a>
           {% else %}
-            <a href="{% url 'account_signup' %}" class="btn btn-primary btn-lg">Sign up free</a>
+            <a href="{% url 'account_signup' %}" class="btn btn-primary btn-lg">Create a free calendar</a>
             <p class="small text-body-secondary mt-2 mb-0">
               Already have an account? <a href="{% url 'account_login' %}">Sign in</a>
             </p>
@@ -45,10 +44,11 @@
         <div class="col-lg-5 offset-lg-1">
           <div class="card border-0 shadow">
             <div class="card-body p-4">
-              <p class="small text-body-secondary text-uppercase fw-semibold mb-1">One Hebrew date</p>
-              <p class="display-6 fw-semibold mb-0" lang="he" dir="rtl">כ״ג אייר</p>
-              <p class="text-body-secondary mb-4">🎂 Savta Rivka’s birthday</p>
-              <p class="small text-body-secondary text-uppercase fw-semibold mb-2">A different English day each year</p>
+              <p class="fw-semibold mb-1">🎂 Savta Rivka’s birthday</p>
+              <p class="fs-3 fw-semibold mb-3">
+                23 Iyar <bdi lang="he" dir="rtl" class="text-body-secondary">כ״ג אייר</bdi>
+              </p>
+              <p class="text-body-secondary mb-2">One Hebrew date, three years:</p>
               <ul class="list-unstyled mb-0">
                 {% for english_date in example_dates %}
                   <li class="d-flex align-items-center gap-3 border-start border-4 border-primary bg-primary-subtle rounded-end px-3 py-2{% if not forloop.last %} mb-2{% endif %}">
@@ -57,12 +57,11 @@
                   </li>
                 {% endfor %}
               </ul>
+              <p class="mt-3 mb-0">
+                <a href="{% url 'converter' %}">Look up your own Hebrew date</a>
+                <span class="small text-body-secondary d-block">No account needed.</span>
+              </p>
             </div>
-          </div>
-          <div class="d-flex flex-wrap gap-2 mt-3">
-            <span class="badge rounded-pill bg-body text-body border fw-normal px-3 py-2">🎂 Birthdays</span>
-            <span class="badge rounded-pill bg-body text-body border fw-normal px-3 py-2">💍 Anniversaries</span>
-            <span class="badge rounded-pill bg-body text-body border fw-normal px-3 py-2">🕯️ Yahrzeits</span>
           </div>
         </div>
       </div>
@@ -70,20 +69,16 @@
   </section>
   <section class="py-5">
     <div class="container py-lg-4">
-      <div class="col-lg-7 text-center mx-auto mb-5">
-        <p class="small text-primary text-uppercase fw-semibold mb-2">How it works</p>
-        <h2 class="h1 fw-semibold mb-3">Set it up once, and it keeps going</h2>
-        <p class="lead text-body-secondary mb-0">A few minutes today, and every date shows up on time for years to come.</p>
-      </div>
-      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+      <h2 class="h1 fw-semibold text-center mb-4">How it works</h2>
+      <div class="row row-cols-1 row-cols-lg-3 g-4">
         <div class="col">
           <div class="h-100 p-4 rounded-3 border bg-body">
             <div class="step-icon d-inline-flex align-items-center justify-content-center rounded-circle bg-primary-subtle text-primary-emphasis fs-4 mb-3">
               <i class="bi bi-calendar-plus" aria-hidden="true"></i>
             </div>
             <p class="small text-body-secondary fw-semibold mb-1">Step 1</p>
-            <h3 class="h5 fw-semibold">Make a calendar</h3>
-            <p class="text-body-secondary mb-0">One for your family, or one for each side.</p>
+            <h3 class="h5 fw-semibold">Create a family calendar</h3>
+            <p class="text-body-secondary mb-0">Keep everyone’s dates together, or make a separate calendar for each side of the family.</p>
           </div>
         </div>
         <div class="col">
@@ -93,7 +88,9 @@
             </div>
             <p class="small text-body-secondary fw-semibold mb-1">Step 2</p>
             <h3 class="h5 fw-semibold">Add your dates</h3>
-            <p class="text-body-secondary mb-0">Each person’s Hebrew birthday, anniversary, or yahrzeit.</p>
+            <p class="text-body-secondary mb-0">
+              Enter the Hebrew or English date of each birthday, <a href="{% url 'guide_anniversary' %}">wedding anniversary</a>, or <a href="{% url 'guide_yahrzeit' %}">yahrzeit</a>. We work out when it falls each year.
+            </p>
           </div>
         </div>
         <div class="col">
@@ -104,39 +101,25 @@
             <p class="small text-body-secondary fw-semibold mb-1">Step 3</p>
             <h3 class="h5 fw-semibold">Subscribe once</h3>
             <p class="text-body-secondary mb-0">
-              From Google Calendar, Apple Calendar, or Outlook. Dates you add later show up there on their own.
+              Add the calendar link to <a href="{% url 'guide_google_calendar' %}">Google Calendar</a>, <a href="{% url 'guide_iphone' %}">Apple Calendar</a>, or <a href="{% url 'guide_outlook' %}">Outlook</a>. New dates appear automatically.
             </p>
-          </div>
-        </div>
-        <div class="col">
-          <div class="h-100 p-4 rounded-3 border bg-body">
-            <div class="step-icon d-inline-flex align-items-center justify-content-center rounded-circle bg-primary-subtle text-primary-emphasis fs-4 mb-3">
-              <i class="bi bi-share" aria-hidden="true"></i>
-            </div>
-            <p class="small text-body-secondary fw-semibold mb-1">Step 4</p>
-            <h3 class="h5 fw-semibold">Share with family</h3>
-            <p class="text-body-secondary mb-0">Send the link so everyone can subscribe too.</p>
           </div>
         </div>
       </div>
       <p class="text-center text-body-secondary mt-4 mb-0">
-        Want to check a date first? <a href="{% url 'converter' %}">Look up any Hebrew date</a>.
+        <strong>Want to share with family?</strong> Send them one link. They can subscribe without creating an account.
       </p>
     </div>
   </section>
   <section class="py-5 bg-body-tertiary border-top">
     <div class="container py-lg-4">
       <div class="col-lg-8 mx-auto">
-        <div class="text-center mb-5">
-          <p class="small text-primary text-uppercase fw-semibold mb-2">Questions</p>
-          <h2 class="h1 fw-semibold mb-3">Good to know</h2>
-          <p class="lead text-body-secondary mb-0">The things people usually ask before they sign up.</p>
-        </div>
+        <h2 class="h1 fw-semibold text-center mb-4">Frequently asked questions</h2>
         {% include "pages/_home_questions.html" %}
         {% if not user.is_authenticated %}
           <div class="text-center mt-5">
             <p class="fs-5 mb-3">Ready to add your family’s dates?</p>
-            <a href="{% url 'account_signup' %}" class="btn btn-primary btn-lg">Sign up free</a>
+            <a href="{% url 'account_signup' %}" class="btn btn-primary btn-lg">Create a free calendar</a>
           </div>
         {% endif %}
       </div>
