@@ -20,7 +20,7 @@ Cloudflare uses the full URL, with its query string, as the cache key. Thus the 
 only. It must not depend on the User-Agent, cookies, or any other header. If it does, the first app that fetches a URL
 decides the body that all apps receive until the cached copy expires. A contract test checks this rule.
 
-## The Cloudflare rule
+## The Cloudflare rules
 
 The cache rule **calendar mhd** (Caching → Cache Rules) controls the feed cache:
 
@@ -29,14 +29,20 @@ The cache rule **calendar mhd** (Caching → Cache Rules) controls the feed cach
 - It does not cache requests that come from our own calendar pages or from mergecal.org, based on the Referer. Thus a
   user who opens the feed from our site sees their change immediately.
 
-Calendar apps fetch the feed from their own servers and do not send that Referer. Thus subscribers always receive the
-cached copy.
+Calendar apps fetch the feed from their own servers and do not send that Referer. Thus subscribers receive the cached
+copy, except through CalFerry.
+
+The cache rule **CalFerry bypass** makes every CalFerry request skip the cache:
+
+- Its expression is `(http.user_agent contains "CalFerry/")`, and its cache eligibility is **Bypass cache**.
+- It must come after **calendar mhd**. When two cache rules disagree, Cloudflare uses the last one that matches.
+- CalFerry sends `CalFerry/1.0 (+https://calferry.com)`. If CalFerry changes that name, change this rule too.
 
 ## When a subscriber sees a change
 
 A subscriber sees a change after two delays:
 
-1. The Cloudflare copy expires.
+1. The Cloudflare copy expires. CalFerry skips this delay.
 2. The subscriber's app fetches the feed again.
 
 The app controls the second delay. Google Calendar uses its own schedule and ignores the refresh interval in the feed.
@@ -55,6 +61,9 @@ Nothing on our side makes Google show a change immediately.
   answers a matching `If-None-Match` with `304 Not Modified`. Cloudflare and calendar apps that revalidate then skip
   the download. Keep the body free of anything that changes on each request, such as the current time in `DTSTAMP`.
   The view sends no `Last-Modified` header: a deleted date changes the body but would not move that date.
+- **CalFerry always gets current data.** CalFerry is our own paid product, and it checks each feed every 15 minutes. A
+  cached copy could hide a change from it for an hour more. A bypass still follows the rule above, because the body
+  stays the same for every app. Only the age of the copy changes.
 - **No purge after a change, for now.** Cloudflare can purge every feed URL for one calendar with one API call. With
   purges, a much longer edge lifetime is possible. We did not add purges, because the load is low and we want no
   Cloudflare API integration.
@@ -69,4 +78,5 @@ U="https://myhebrewdates.com/calendars/<uuid>.ics?t=check$RANDOM"
 curl -sI "$U" | grep -i cf-cache-status   # MISS
 curl -sI "$U" | grep -i cf-cache-status   # HIT
 curl -sI -e "https://myhebrewdates.com/calendars/<uuid>/" "$U" | grep -i cf-cache-status   # DYNAMIC
+curl -sI -A "CalFerry/1.0 (+https://calferry.com)" "$U" | grep -i cf-cache-status   # DYNAMIC
 ```
