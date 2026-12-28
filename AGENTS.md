@@ -104,6 +104,16 @@ pre-commit run --all-files                                     # ruff, ruff-form
 - History on a feature branch may be rewritten (rebase, squash, reorder, amend) to keep commits atomic before merging.
 - Commit messages and PR descriptions explain *why* the change was made, not *what* changed — the diff already shows
   what.
+- The repo is public, and so are commit messages, PR descriptions, comments and screenshots. A merged commit message
+  can't be edited, and an edited PR keeps its old text in its history. Before you push or post, check that all of them
+  are free of:
+  - User data: names, emails, calendar names, event names and dates, feed URLs, UUIDs or IDs, and log or Sentry
+    excerpts that contain any of these. Take screenshots with made-up data only.
+  - Production numbers: counts, shares or percentages of users, calendars, events, clicks, page views, searches,
+    requests or errors, and revenue. This includes figures from PostHog, Search Console, Stripe, logs or the database,
+    even when they are the reason for the change.
+- In that public text, say "users", never "customers". Describe the reason for a change in words ("some users miss the
+  second option"); if an example helps, make one up.
 
 ## Django Template Guidelines
 
