@@ -52,8 +52,17 @@ span.asteriskField {
   mask: url("../images/logo.png") center / contain no-repeat;
 }
 
-.app-option:hover {
+a.app-option:hover,
+.app-option > summary:hover {
   background-color: var(--bs-tertiary-bg);
+}
+
+.app-option > summary::-webkit-details-marker {
+  display: none;
+}
+
+.app-option[open] .bi-chevron-down {
+  transform: rotate(180deg);
 }
 
 /* project.js sets data-device, so the app a phone most likely uses moves to the top. */

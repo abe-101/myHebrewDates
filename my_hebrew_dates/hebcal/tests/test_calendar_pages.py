@@ -131,6 +131,12 @@ def test_older_calendar_does_not_nag_about_subscribing(client, user, frozen_cloc
     assert NEXT_STEP not in content
 
 
+def google_cards(content: str) -> list[str]:
+    _, group = content.split('data-suggest="android"')
+    group, _ = group.split('data-suggest="ios"')
+    return group.split('<div class="google-option ')[1:]
+
+
 def test_android_is_pointed_to_calferry_first(client, user):
     calendar = Calendar.objects.create(name="Family", owner=user)
 
@@ -138,8 +144,86 @@ def test_android_is_pointed_to_calferry_first(client, user):
         reverse("hebcal:calendar_detail", args=[calendar.uuid]),
     ).content.decode()
 
-    [suggested] = re.findall(
-        r'data-suggest="android"\s+data-ph-capture-attribute-calendar-action="(\w+)"',
+    calferry, link = google_cards(content)
+    assert 'calendar-action="open_in_calferry"' in calferry
+    assert "Suggested" in calferry
+    assert 'calendar-action="subscribe_google"' in link
+    assert "Suggested" not in link
+
+
+def test_google_is_one_closed_row_that_opens_to_the_two_cards(client, user):
+    calendar = Calendar.objects.create(name="Family", owner=user)
+
+    content = client.get(
+        reverse("hebcal:calendar_detail", args=[calendar.uuid]),
+    ).content.decode()
+
+    [(attributes, row)] = re.findall(
+        r'<details([^>]*data-suggest="android"[^>]*)>\s*<summary(.*?)</summary>',
+        content,
+        re.DOTALL,
+    )
+    assert " open" not in attributes
+    assert 'calendar-action="toggle_google_options"' in row
+    assert "Android phone or Gmail" in row
+    assert "CalFerry" not in row
+
+
+def test_google_cards_say_which_one_is_paid_but_not_the_price(client, user):
+    calendar = Calendar.objects.create(name="Family", owner=user)
+
+    content = client.get(
+        reverse("hebcal:calendar_detail", args=[calendar.uuid]),
+    ).content.decode()
+
+    calferry, link = google_cards(content)
+    assert ">Paid<" in calferry
+    assert ">Free<" in link
+    assert "$" not in calferry + link
+
+
+def test_google_cards_say_how_each_one_works(client, user):
+    calendar = Calendar.objects.create(name="Family", owner=user)
+
+    content = client.get(
+        reverse("hebcal:calendar_detail", args=[calendar.uuid]),
+    ).content.decode()
+
+    calferry, link = google_cards(content)
+    assert "Google Calendar API" in calferry
+    assert "iCal (.ics) link" in link
+
+
+def test_every_way_to_subscribe_is_still_tracked(client, user):
+    calendar = Calendar.objects.create(name="Family", owner=user)
+
+    content = client.get(
+        reverse("hebcal:calendar_detail", args=[calendar.uuid]),
+    ).content.decode()
+
+    assert set(re.findall(r'attribute-calendar-action="(\w+)"', content)) >= {
+        "subscribe_google",
+        "subscribe_apple",
+        "subscribe_outlook",
+        "subscribe_outlook_work",
+        "open_in_calferry",
+        "toggle_google_options",
+        "copy_feed_link",
+        "download_ics",
+    }
+
+
+def test_compare_link_opens_the_comparison_in_the_google_guide(client, user):
+    calendar = Calendar.objects.create(name="Family", owner=user)
+
+    content = client.get(
+        reverse("hebcal:calendar_detail", args=[calendar.uuid]),
+    ).content.decode()
+
+    [compare_url] = re.findall(
+        r'<a href="([^"]*)"[^>]*>Compare the two ways</a>',
         content,
     )
-    assert suggested == "open_in_calferry"
+    guide_url, anchor = compare_url.split("#")
+    assert guide_url == reverse("guide_google_calendar")
+    assert f'id="{anchor}"' in client.get(guide_url).content.decode()

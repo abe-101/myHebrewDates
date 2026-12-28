@@ -2,18 +2,79 @@
 
 <div id="calendarLinks">
   <div class="d-flex flex-column gap-2 mb-3">
-    <a class="app-option d-flex align-items-center gap-3 p-3 border rounded-3 link-body-emphasis text-decoration-none"
-       data-ph-capture-attribute-calendar-action="subscribe_google"
-       href="https://www.google.com/calendar/render?cid=http%3A%2F%2F{{ domain_name|lower }}{% url 'hebcal:calendar_file' calendar.uuid %}?alarm={{ alarm_time }}"
-       target="_blank"
-       rel="noopener noreferrer">
-      <i class="bi bi-google fs-4" aria-hidden="true"></i>
-      <span class="flex-grow-1">
-        <span class="d-block fw-semibold">Google Calendar</span>
-        <span class="small text-body-secondary">{% translate "Opens Google Calendar in your browser. Click “Add calendar” there." %}</span>
-      </span>
-      <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
-    </a>
+    {% url 'hebcal:calendar_file' calendar.uuid as feed_path %}
+    <details class="app-option border rounded-3" data-suggest="android">
+      <summary class="d-flex align-items-center gap-3 p-3 rounded-3"
+               data-ph-capture-attribute-calendar-action="toggle_google_options">
+        <i class="bi bi-google fs-4" aria-hidden="true"></i>
+        <span class="flex-grow-1">
+          <span class="d-block fw-semibold">Google Calendar <span class="suggested-badge badge bg-primary-subtle text-primary-emphasis ms-1">{% translate "Suggested" %}</span></span>
+          <span class="small text-body-secondary">{% translate "Android phone or Gmail" %}</span>
+        </span>
+        <i class="bi bi-chevron-down" aria-hidden="true"></i>
+      </summary>
+      <div class="px-3 pb-3">
+        <p class="fw-semibold mb-2">{% translate "How do you want to add it?" %}</p>
+        <div class="google-option p-3 border border-primary rounded-3 mb-2">
+          <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+            <span class="fw-semibold">{% translate "Add it for me" %}</span>
+            <span class="badge bg-warning-subtle text-warning-emphasis">{% translate "Paid" %}</span>
+            <span class="suggested-badge badge bg-primary-subtle text-primary-emphasis">{% translate "Suggested" %}</span>
+          </div>
+          <ul class="list-unstyled small mb-3">
+            <li class="d-flex gap-2 mb-1">
+              <i class="bi bi-lightning-charge-fill text-primary-emphasis"
+                 aria-hidden="true"></i><span>{% translate "Changes show <strong>instantly</strong>" %}</span>
+            </li>
+            <li class="d-flex gap-2 mb-1">
+              <i class="bi bi-phone text-primary-emphasis"
+                 aria-hidden="true"></i><span>{% translate "Works from your phone or computer" %}</span>
+            </li>
+          </ul>
+          <a class="btn btn-primary w-100"
+             data-ph-capture-attribute-calendar-action="open_in_calferry"
+             href="https://calferry.com/c/add/?url=https%3A%2F%2F{{ domain_name|lower|urlencode:"" }}{{ feed_path|urlencode:"" }}%3Falarm%3D{{ alarm_time|urlencode:"" }}%26experimental%3D1&amp;utm_source=myhebrewdates"
+             target="_blank"
+             rel="noopener noreferrer">{% translate "Continue with CalFerry" %} <i class="bi bi-box-arrow-up-right ms-1" aria-hidden="true"></i></a>
+          <p class="small text-body-secondary mt-2 mb-0">
+            {% translate "CalFerry is a separate paid service. It uses the Google Calendar API." %}
+          </p>
+        </div>
+        <div class="google-option p-3 border rounded-3 mb-3">
+          <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+            <span class="fw-semibold">{% translate "I’ll add it myself" %}</span>
+            <span class="badge bg-success-subtle text-success-emphasis">{% translate "Free" %}</span>
+          </div>
+          <ul class="list-unstyled small mb-3">
+            <li class="d-flex gap-2 mb-1">
+              <i class="bi bi-hourglass-split text-body-secondary"
+                 aria-hidden="true"></i><span>{% translate "Changes can take <strong>up to a day</strong>" %}</span>
+            </li>
+            <li class="d-flex gap-2 mb-1">
+              <i class="bi bi-laptop text-body-secondary"
+                 aria-hidden="true"></i><span>{% translate "Easiest from a computer" %}</span>
+            </li>
+          </ul>
+          <a class="btn border text-body-emphasis w-100"
+             data-ph-capture-attribute-calendar-action="subscribe_google"
+             href="https://www.google.com/calendar/render?cid=http%3A%2F%2F{{ domain_name|lower }}{% url 'hebcal:calendar_file' calendar.uuid %}?alarm={{ alarm_time }}"
+             target="_blank"
+             rel="noopener noreferrer">{% translate "Add to Google Calendar" %} <i class="bi bi-box-arrow-up-right ms-1" aria-hidden="true"></i></a>
+          <p class="small text-body-secondary mt-2 mb-0">
+            {% translate "Google reads an iCal (.ics) link on its own schedule." %}
+          </p>
+        </div>
+        <p class="small mb-2">
+          <a href="{% url 'guide_google_calendar' %}#two-ways-to-add-it">{% translate "Compare the two ways" %}</a>
+        </p>
+        <p class="small text-body-secondary mb-0">
+          {% blocktranslate trimmed with link_start='<a href="https://calendar.google.com/calendar/syncselect" target="_blank" rel="noopener noreferrer">' link_end="</a>" %}
+            Added it yourself and don’t see it in the phone app? Turn it on in
+            {{ link_start }}Google’s sync settings{{ link_end }}.
+          {% endblocktranslate %}
+        </p>
+      </div>
+    </details>
     {# djlint:off D018 #}
     <a class="app-option d-flex align-items-center gap-3 p-3 border rounded-3 link-body-emphasis text-decoration-none"
        data-suggest="ios"
@@ -51,27 +112,7 @@
       </span>
       <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
     </a>
-    {% url 'hebcal:calendar_file' calendar.uuid as feed_path %}
-    <a class="app-option d-flex align-items-center gap-3 p-3 border rounded-3 link-body-emphasis text-decoration-none"
-       data-suggest="android"
-       data-ph-capture-attribute-calendar-action="open_in_calferry"
-       href="https://calferry.com/c/add/?url=https%3A%2F%2F{{ domain_name|lower|urlencode:"" }}{{ feed_path|urlencode:"" }}%3Falarm%3D{{ alarm_time|urlencode:"" }}%26experimental%3D1&amp;utm_source=myhebrewdates"
-       target="_blank"
-       rel="noopener noreferrer">
-      <i class="bi bi-google fs-4" aria-hidden="true"></i>
-      <span class="flex-grow-1">
-        <span class="d-block fw-semibold">Google Calendar + CalFerry <span class="suggested-badge badge bg-primary-subtle text-primary-emphasis ms-1">{% translate "Suggested" %}</span></span>
-        <span class="small text-body-secondary">{% translate "Let calferry.com put it in Google Calendar for you, even from your phone." %}</span>
-      </span>
-      <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
-    </a>
   </div>
-  <p class="small text-body-secondary mb-3">
-    {% blocktranslate trimmed with link_start='<a href="https://calendar.google.com/calendar/syncselect" target="_blank" rel="noopener noreferrer">' link_end="</a>" %}
-      Using the Google Calendar phone app? After adding it in the browser, turn it on in
-      {{ link_start }}Google’s sync settings{{ link_end }}.
-    {% endblocktranslate %}
-  </p>
   <details>
     <summary class="small">{% translate "Using a different app, or want a file instead?" %}</summary>
     <div class="pt-3">
