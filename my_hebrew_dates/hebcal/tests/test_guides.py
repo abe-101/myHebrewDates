@@ -53,7 +53,7 @@ def test_guide_stays_english_for_hebrew_users(client, db, hebrew, name):
 @pytest.mark.parametrize(
     ("name", "words"),
     [
-        ("guide_google_calendar", "Hebrew Calendar to Google Calendar"),
+        ("guide_google_calendar", "Hebrew Birthdays in Google Calendar"),
         ("guide_iphone", "Hebrew Calendar to iPhone"),
     ],
 )
@@ -62,3 +62,17 @@ def test_guide_title_leads_with_what_people_search_for(client, db, name, words):
 
     title = content.split("<title>")[1].split("</title>")[0].strip()
     assert words in title[:60]
+
+
+def test_google_guide_compares_the_free_way_with_calferry(client, db):
+    content = client.get(reverse("guide_google_calendar")).content.decode()
+
+    [table] = re.findall(r"<table.*?</table>", content, re.DOTALL)
+    assert re.findall(r'<th scope="row">(.*?)</th>', table) == [
+        "Changes show",
+        "Set up on",
+        "Future years",
+        "How it works",
+    ]
+    assert "Paid" in table
+    assert "$" not in table

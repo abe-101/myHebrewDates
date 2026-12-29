@@ -422,3 +422,6 @@ COMPRESS_PRECOMPILERS = (("text/x-scss", "django_libsass.SassCompiler"),)
 # Read in core.apps.CoreConfig.ready, which loads under every settings module.
 POSTHOG_API_KEY = ""
 POSTHOG_IDENTITY_SECRET = ""
+
+# CalFerry
+CALFERRY_PING_URL = env("CALFERRY_PING_URL", default="")

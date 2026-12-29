@@ -337,8 +337,64 @@ msgid "Suggested"
 msgstr "מומלץ"
 
 #: my_hebrew_dates/templates/hebcal/_calendar_links.html
-msgid "Opens Google Calendar in your browser. Click “Add calendar” there."
-msgstr "פותח את Google Calendar בדפדפן. לחצו שם על ״הוספת יומן״."
+msgid "Android phone or Gmail"
+msgstr "טלפון אנדרואיד או Gmail"
+
+#: my_hebrew_dates/templates/hebcal/_calendar_links.html
+msgid "How do you want to add it?"
+msgstr "איך תרצו להוסיף אותו?"
+
+#: my_hebrew_dates/templates/hebcal/_calendar_links.html
+msgid "Add it for me"
+msgstr "הוסיפו בשבילי"
+
+#: my_hebrew_dates/templates/hebcal/_calendar_links.html
+msgid "Paid"
+msgstr "בתשלום"
+
+#: my_hebrew_dates/templates/hebcal/_calendar_links.html
+msgid "Changes show <strong>instantly</strong>"
+msgstr "שינויים מופיעים <strong>מיד</strong>"
+
+#: my_hebrew_dates/templates/hebcal/_calendar_links.html
+msgid "Works from your phone or computer"
+msgstr "עובד מהטלפון או מהמחשב"
+
+#: my_hebrew_dates/templates/hebcal/_calendar_links.html
+msgid "Continue with CalFerry"
+msgstr "המשיכו עם CalFerry"
+
+#: my_hebrew_dates/templates/hebcal/_calendar_links.html
+msgid "CalFerry is a separate paid service. It uses the Google Calendar API."
+msgstr "CalFerry הוא שירות נפרד בתשלום. הוא משתמש ב-Google Calendar API."
+
+#: my_hebrew_dates/templates/hebcal/_calendar_links.html
+msgid "I’ll add it myself"
+msgstr "אוסיף בעצמי"
+
+#: my_hebrew_dates/templates/hebcal/_calendar_links.html
+msgid "Free"
+msgstr "חינם"
+
+#: my_hebrew_dates/templates/hebcal/_calendar_links.html
+msgid "Changes can take <strong>up to a day</strong>"
+msgstr "שינויים עשויים להופיע רק <strong>בתוך יום</strong>"
+
+#: my_hebrew_dates/templates/hebcal/_calendar_links.html
+msgid "Easiest from a computer"
+msgstr "הכי קל מהמחשב"
+
+#: my_hebrew_dates/templates/hebcal/_calendar_links.html
+msgid "Add to Google Calendar"
+msgstr "הוספה ל-Google Calendar"
+
+#: my_hebrew_dates/templates/hebcal/_calendar_links.html
+msgid "Google reads an iCal (.ics) link on its own schedule."
+msgstr "Google קורא קישור iCal (.ics) לפי לוח הזמנים שלו."
+
+#: my_hebrew_dates/templates/hebcal/_calendar_links.html
+msgid "Compare the two ways"
+msgstr "השוואה בין שתי הדרכים"
 
 #: my_hebrew_dates/templates/hebcal/_calendar_links.html
 msgid "iPhone, iPad, or Mac. The Calendar app opens and asks you to subscribe."
@@ -359,14 +415,9 @@ msgstr "חשבון Office 365"
 #: my_hebrew_dates/templates/hebcal/_calendar_links.html
 #, python-format
 msgid ""
-"Using the Google Calendar phone app? After adding it in the browser, turn it "
-"on in %(link_start)sGoogle’s sync settings%(link_end)s."
-msgstr "משתמשים באפליקציית Google Calendar בטלפון? לאחר ההוספה בדפדפן, הפעילו את היומן ב%(link_start)sהגדרות הסנכרון של Google%(link_end)s."
-
-#: my_hebrew_dates/templates/hebcal/_calendar_links.html
-msgid ""
-"Let calferry.com put it in Google Calendar for you, even from your phone."
-msgstr "אפשר להוסיף אותו ל-Google Calendar דרך calferry.com, גם מהטלפון."
+"Added it yourself and don’t see it in the phone app? Turn it on in "
+"%(link_start)sGoogle’s sync settings%(link_end)s."
+msgstr "הוספתם בעצמכם ולא רואים אותו באפליקציה בטלפון? הפעילו אותו ב%(link_start)sהגדרות הסנכרון של Google%(link_end)s."
 
 #: my_hebrew_dates/templates/hebcal/_calendar_links.html
 msgid "Using a different app, or want a file instead?"

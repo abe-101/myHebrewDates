@@ -1,10 +1,12 @@
 {% extends "base.html" %}
 
+{% load i18n %}
+
 {% block title %}
-  Add a Hebrew Calendar to Google Calendar, with Birthdays | My Hebrew Dates
+  Hebrew Birthdays in Google Calendar: Add a Hebrew Calendar | My Hebrew Dates
 {% endblock title %}
 {% block meta_description %}
-  Google Calendar can show the Hebrew calendar but can't repeat an event by a Jewish date. Here's how to get Hebrew birthdays, anniversaries, and yahrzeits on the right day every year, on the web and on your phone.
+  How to get Hebrew birthdays in Google Calendar on the right day every year, along with anniversaries and yahrzeits. Google can show the Hebrew calendar but can't repeat an event by a Jewish date, so here's what to do instead.
 {% endblock meta_description %}
 {% block page_header %}
   {% include "_page_header.html" with breadcrumb="Google Calendar" title="How to add Hebrew birthdays and yahrzeits to Google Calendar" %}
@@ -33,20 +35,65 @@
         <li class="mb-2">
           Add each person: their name, whether it's a birthday, anniversary, or yahrzeit, and the Hebrew date. If you only know the English date, enter that and the Hebrew date is filled in for you.
         </li>
-        <li class="mb-2">Open the calendar's <strong>Add to your calendar</strong> page and choose <strong>Google Calendar</strong>.</li>
+        <li class="mb-2">Open the calendar's <strong>Add to your calendar</strong> page. Choose <strong>Google Calendar</strong>, then click <strong>Add to Google Calendar</strong> under <strong>I’ll add it myself</strong>.</li>
         <li class="mb-2">Google Calendar opens in your browser and asks whether to add the calendar. Click <strong>Add calendar</strong>.</li>
       </ol>
+      <h2 class="h4 fw-semibold mt-5 mb-3" id="two-ways-to-add-it">{% translate "Two ways to add it" %}</h2>
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <td></td>
+              <th scope="col">
+                {% translate "Add it for me" %}
+                <span class="badge bg-warning-subtle text-warning-emphasis">{% translate "Paid" %}</span>
+              </th>
+              <th scope="col">
+                {% translate "I’ll add it myself" %}
+                <span class="badge bg-success-subtle text-success-emphasis">{% translate "Free" %}</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">{% translate "Changes show" %}</th>
+              <td>{% translate "Instantly" %}</td>
+              <td>{% translate "Often 12 to 24 hours later, on Google’s schedule" %}</td>
+            </tr>
+            <tr>
+              <th scope="row">{% translate "Set up on" %}</th>
+              <td>{% translate "Phone or computer" %}</td>
+              <td>{% translate "Easiest from a computer" %}</td>
+            </tr>
+            <tr>
+              <th scope="row">{% translate "Future years" %}</th>
+              <td>{% translate "Every year, as one event that repeats by the Hebrew date" %}</td>
+              <td>{% translate "Three years at a time, and later years are added as time passes" %}</td>
+            </tr>
+            <tr>
+              <th scope="row">{% translate "How it works" %}</th>
+              <td>{% translate "CalFerry writes the dates into your calendar through the Google Calendar API" %}</td>
+              <td>{% translate "Google subscribes to an iCal (.ics) link and re-reads it" %}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        {% blocktranslate trimmed with link_start='<a href="https://calferry.com/?utm_source=myhebrewdates">' link_end="</a>" %}
+          “Add it for me” is done by {{ link_start }}CalFerry{{ link_end }}, a separate paid service from the maker of My Hebrew Dates.
+        {% endblocktranslate %}
+      </p>
       <h2 class="h4 fw-semibold mt-5 mb-3">Seeing it in the Google Calendar phone app</h2>
       <p>
         A calendar you add on the web usually shows up in the app on its own. If it doesn't, open the app's menu, tap <strong>Refresh</strong>, then go to <strong>Settings</strong>, find the calendar under your Google account, and turn on <strong>Sync</strong>. The <a href="{% url 'guide_android' %}">Android guide</a> has more detail.
       </p>
       <h2 class="h4 fw-semibold mt-5 mb-3">If it still isn't showing up</h2>
       <p>
-        <a href="https://calferry.com/?utm_source=myhebrewdates">CalFerry</a> can put it there for you, even from your phone. On the calendar's <strong>Add to your calendar</strong> page, choose <strong>Google Calendar + CalFerry</strong>. Your calendar link is already filled in. Look over the dates, then sign up and connect your Google account.
+        <a href="https://calferry.com/?utm_source=myhebrewdates">CalFerry</a> can put it there for you, even from your phone. On the calendar's <strong>Add to your calendar</strong> page, choose <strong>Google Calendar</strong>, then <strong>Continue with CalFerry</strong>. Your calendar link is already filled in. Look over the dates, then sign up and connect your Google account.
       </p>
       <h2 class="h4 fw-semibold mt-5 mb-3">Why don't my changes show up straight away?</h2>
       <p>
-        Google Calendar checks subscribed calendars on its own schedule, usually every 12 to 24 hours. When you add or change a date, it appears after Google's next check. CalFerry, from the maker of My Hebrew Dates, usually shows changes within about an hour, and its guide explains <a href="https://calferry.com/guides/google-calendar-ical-not-updating/?utm_source=myhebrewdates">why Google Calendar is slow to update subscribed calendars</a>.
+        Google Calendar checks subscribed calendars on its own schedule, usually every 12 to 24 hours. When you add or change a date, it appears after Google's next check. CalFerry, a separate paid service from the maker of My Hebrew Dates, shows changes instantly, and its guide explains <a href="https://calferry.com/guides/google-calendar-ical-not-updating/?utm_source=myhebrewdates">why Google Calendar is slow to update subscribed calendars</a>.
       </p>
       {% include "pages/guides/_get_started.html" %}
     </div>
