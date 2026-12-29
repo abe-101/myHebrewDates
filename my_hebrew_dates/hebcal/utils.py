@@ -1,5 +1,7 @@
 # ruff: noqa: S324
 from base64 import urlsafe_b64encode
+from datetime import UTC
+from datetime import datetime
 from datetime import timedelta
 from hashlib import sha1
 from typing import TYPE_CHECKING
@@ -11,6 +13,8 @@ from icalendar import Event
 from icalendar import vDuration
 
 if TYPE_CHECKING:
+    from uuid import UUID
+
     from my_hebrew_dates.hebcal.models import Calendar as ModelCalendar
 
 # Constants
@@ -57,6 +61,38 @@ def new_feed_calendar(model_calendar: ModelCalendar) -> Calendar:
     # No VTIMEZONE needed: all-day events (VALUE=DATE) have no time component
     newcal.add("x-wr-timezone", model_calendar.timezone)
     return newcal
+
+
+def generate_deleted_calendar_ical(uuid: UUID) -> str:
+    midnight = datetime.now(tz=UTC).replace(hour=0, minute=0, second=0, microsecond=0)
+    today = midnight.date()
+    newcal = Calendar.new(
+        prodid="-//MyHebrewDates.com//Hebrew Calendar Events//EN",
+        calscale="GREGORIAN",
+        method="PUBLISH",
+        name="Deleted calendar",
+        last_modified=midnight,
+    )
+    # Calendar.new() always adds a random UID, which would change on every fetch
+    del newcal["UID"]
+
+    event = Event()
+    event.add("summary", "This calendar was deleted")
+    event.add(
+        "description",
+        "This calendar no longer exists on MyHebrewDates.com. "
+        "You can remove this subscription from your calendar app.",
+    )
+    event.add("dtstamp", midnight)
+    event.add("last-modified", midnight)
+    # The event moves to a new date each day, so its sequence must rise each day
+    event.add("sequence", today.toordinal())
+    event.add("dtstart", today, parameters={"value": "DATE"})
+    event.add("dtend", today + timedelta(days=1), parameters={"value": "DATE"})
+    event.add("uid", f"deleted-{uuid}{MYHEBREWDATES_DOMAIN}")
+    event.add("transp", "TRANSPARENT")
+    newcal.add_component(event)
+    return newcal.to_ical().decode("utf8")
 
 
 def generate_ical(

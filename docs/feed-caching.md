@@ -66,6 +66,9 @@ failed ping is not retried. CalFerry's own check every 15 minutes finds those ch
   answers a matching `If-None-Match` with `304 Not Modified`. Cloudflare and calendar apps that revalidate then skip
   the download. Keep the body free of anything that changes on each request, such as the current time in `DTSTAMP`.
   The view sends no `Last-Modified` header: a deleted date changes the body but would not move that date.
+- **A notice in place of a 404 for a deleted calendar.** Calendar apps do not tell the subscriber about a 404. Thus a
+  feed URL with a valid `uuid` and no calendar returns one all-day event that says the calendar was deleted. The event
+  uses today's date in UTC, so the body changes once a day and is the same for every app.
 - **CalFerry always gets current data.** CalFerry is our own paid product, and it checks each feed every 15 minutes. A
   cached copy could hide a change from it for an hour more. A bypass still follows the rule above, because the body
   stays the same for every app. Only the age of the copy changes.

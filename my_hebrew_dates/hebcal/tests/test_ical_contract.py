@@ -289,13 +289,6 @@ class TestSubscriptionEndpoints:
         url = reverse("hebcal:calendar_file", args=[calendar.uuid])
         assert client.get(url).status_code == HTTPStatus.OK
 
-    def test_unknown_calendar_is_404(self, db, client):
-        url = reverse(
-            "hebcal:calendar_file",
-            args=["00000000-0000-0000-0000-000000000000"],
-        )
-        assert client.get(url).status_code == HTTPStatus.NOT_FOUND
-
     @pytest.mark.parametrize(
         ("alarm", "expected"),
         [("9", "PT9H"), ("1", "PT1H"), ("", "PT9H"), ("bogus", "PT9H")],
