@@ -35,6 +35,7 @@ from my_hebrew_dates.hebcal.forms import HebrewDateForm
 from my_hebrew_dates.hebcal.hebrew_date import hebrew_date_from_english_input
 from my_hebrew_dates.hebcal.models import Calendar
 from my_hebrew_dates.hebcal.models import HebrewDate
+from my_hebrew_dates.hebcal.utils import generate_deleted_calendar_ical
 from my_hebrew_dates.hebcal.utils import generate_ical
 from my_hebrew_dates.hebcal.utils import generate_ical_experimental
 
@@ -306,18 +307,6 @@ def calendar_file(request, uuid: UUID):
         logger.warning("Invalid alarm trigger value: %s", alarm_trigger_hours)
         alarm_trigger = timedelta(hours=9)
 
-    calendar: Calendar = get_object_or_404(
-        Calendar.objects.filter(uuid=uuid).prefetch_related("calendarOf"),
-    )
-
-    logger.info(
-        "Calendar file requested for %s User-Agent %s, Alarm: %s",
-        calendar.name,
-        user_agent,
-        alarm_trigger,
-    )
-    experimental = request.GET.get("experimental", "").lower() not in {"", "0", "false"}
-
     client = "other"
     if user_agent.startswith("CalFerry/"):
         client = "calferry"
@@ -329,6 +318,35 @@ def calendar_file(request, uuid: UUID):
         client = "outlook"
     elif user_agent.startswith("Mozilla"):
         client = "browser"
+
+    calendar = Calendar.objects.filter(uuid=uuid).prefetch_related("calendarOf").first()
+    if calendar is None:
+        logger.info("Deleted calendar feed requested")
+        posthog.capture(
+            "deleted_calendar_fetched",
+            distinct_id=str(uuid),
+            properties={
+                "$process_person_profile": False,
+                "calendar_uuid": str(uuid),
+                "client": client,
+            },
+            disable_geoip=True,
+        )
+        response = HttpResponse(
+            generate_deleted_calendar_ical(uuid),
+            content_type="text/calendar",
+        )
+        response.headers["Content-Language"] = settings.LANGUAGE_CODE
+        return response
+
+    logger.info(
+        "Calendar file requested for %s User-Agent %s, Alarm: %s",
+        calendar.name,
+        user_agent,
+        alarm_trigger,
+    )
+    experimental = request.GET.get("experimental", "").lower() not in {"", "0", "false"}
+
     posthog.capture(
         "feed_fetched",
         distinct_id=str(calendar.uuid),
