@@ -307,9 +307,31 @@ def calendar_file(request, uuid: UUID):
         logger.warning("Invalid alarm trigger value: %s", alarm_trigger_hours)
         alarm_trigger = timedelta(hours=9)
 
+    client = "other"
+    if user_agent.startswith("CalFerry/"):
+        client = "calferry"
+    elif user_agent.startswith("Google-Calendar-Importer"):
+        client = "google"
+    elif "dataaccessd" in user_agent or "CalendarAgent" in user_agent:
+        client = "apple"
+    elif user_agent.startswith("Microsoft"):
+        client = "outlook"
+    elif user_agent.startswith("Mozilla"):
+        client = "browser"
+
     calendar = Calendar.objects.filter(uuid=uuid).prefetch_related("calendarOf").first()
     if calendar is None:
         logger.info("Deleted calendar feed requested")
+        posthog.capture(
+            "deleted_calendar_fetched",
+            distinct_id=str(uuid),
+            properties={
+                "$process_person_profile": False,
+                "calendar_uuid": str(uuid),
+                "client": client,
+            },
+            disable_geoip=True,
+        )
         response = HttpResponse(
             generate_deleted_calendar_ical(uuid),
             content_type="text/calendar",
@@ -325,17 +347,6 @@ def calendar_file(request, uuid: UUID):
     )
     experimental = request.GET.get("experimental", "").lower() not in {"", "0", "false"}
 
-    client = "other"
-    if user_agent.startswith("CalFerry/"):
-        client = "calferry"
-    elif user_agent.startswith("Google-Calendar-Importer"):
-        client = "google"
-    elif "dataaccessd" in user_agent or "CalendarAgent" in user_agent:
-        client = "apple"
-    elif user_agent.startswith("Microsoft"):
-        client = "outlook"
-    elif user_agent.startswith("Mozilla"):
-        client = "browser"
     posthog.capture(
         "feed_fetched",
         distinct_id=str(calendar.uuid),

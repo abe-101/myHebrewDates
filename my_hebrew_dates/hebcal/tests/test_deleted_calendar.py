@@ -65,17 +65,7 @@ def test_notice_is_unchanged_within_a_day(client, feed_url, frozen_clock):
     assert after.content == before.content
 
 
-def test_fetch_is_logged_at_info_and_not_captured(
-    client,
-    feed_url,
-    caplog,
-    monkeypatch,
-):
-    captured = []
-    monkeypatch.setattr(
-        "posthog.capture",
-        lambda *args, **kwargs: captured.append(args),
-    )
+def test_fetch_is_logged_at_info(client, feed_url, caplog):
     caplog.set_level(logging.INFO)
 
     client.get(feed_url)
@@ -83,7 +73,35 @@ def test_fetch_is_logged_at_info_and_not_captured(
     [line] = [r for r in caplog.records if r.funcName == "calendar_file"]
     assert line.levelno == logging.INFO
     assert line.getMessage() == "Deleted calendar feed requested"
-    assert captured == []
+
+
+def test_fetch_is_captured_apart_from_normal_feed_fetches(
+    client,
+    feed_url,
+    monkeypatch,
+):
+    captured = []
+    monkeypatch.setattr(
+        "posthog.capture",
+        lambda event, **kwargs: captured.append((event, kwargs)),
+    )
+
+    client.get(feed_url, headers={"user-agent": "Google-Calendar-Importer"})
+
+    assert captured == [
+        (
+            "deleted_calendar_fetched",
+            {
+                "distinct_id": MISSING_UUID,
+                "properties": {
+                    "$process_person_profile": False,
+                    "calendar_uuid": MISSING_UUID,
+                    "client": "google",
+                },
+                "disable_geoip": True,
+            },
+        ),
+    ]
 
 
 def test_page_of_a_missing_calendar_is_404(client):
