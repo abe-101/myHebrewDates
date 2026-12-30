@@ -12,6 +12,7 @@ from django.urls import reverse
 from django.utils import timezone
 from django.utils.translation import gettext
 from django.utils.translation import gettext_noop
+from shortuuid.django_fields import ShortUUIDField
 
 from my_hebrew_dates.core.models import TimeStampedModel
 
@@ -149,6 +150,7 @@ class HebrewDate(TimeStampedModel):
         related_name="calendarOf",
         help_text="Select the calendar to which this event belongs.",
     )
+    public_id = ShortUUIDField(length=10, unique=True, editable=False)
 
     def __str__(self):
         return self.name
